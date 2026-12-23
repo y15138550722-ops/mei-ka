@@ -2,6 +2,7 @@ import JSZip from 'jszip';
 
 interface DocxPreviewOptions {
   title?: string;
+  preserveVerticalMerges?: boolean;
 }
 
 const EMPTY_CONTENT = '<p class="docx-empty">未读取到文档内容</p>';
@@ -474,7 +475,7 @@ const hasVisibleTableBorders = (tableElement: Element) => {
   });
 };
 
-const renderDocxTableCell = (cellElement: Element, imageMap: Map<string, string>): string => {
+const renderDocxTableCell = (cellElement: Element, imageMap: Map<string, string>, preserveVerticalMerges: boolean, rowSpan = 1): string => {
   const cellProperties = getDirectChildElement(cellElement, 'tcPr');
   const gridSpan = Number(getAttributeValue(getDirectChildElement(cellProperties, 'gridSpan'), 'w:val'));
   const blocks: string = Array.from(cellElement.childNodes)
@@ -487,7 +488,7 @@ const renderDocxTableCell = (cellElement: Element, imageMap: Map<string, string>
       }
 
       if (localName === 'tbl') {
-        return renderDocxTable(element, imageMap);
+        return renderDocxTable(element, imageMap, preserveVerticalMerges);
       }
 
       return '';
@@ -496,10 +497,10 @@ const renderDocxTableCell = (cellElement: Element, imageMap: Map<string, string>
     .join('');
   const colSpanAttribute = Number.isFinite(gridSpan) && gridSpan > 1 ? ` colspan="${gridSpan}"` : '';
 
-  return `<td${colSpanAttribute}>${blocks || '&nbsp;'}</td>`;
+  return `<td${colSpanAttribute}${rowSpan > 1 ? ` rowspan="${rowSpan}"` : ''}>${blocks || '&nbsp;'}</td>`;
 };
 
-function renderDocxTable(tableElement: Element, imageMap: Map<string, string>): string {
+function renderDocxTable(tableElement: Element, imageMap: Map<string, string>, preserveVerticalMerges = false): string {
   const gridColumns = getDirectChildElements(getDirectChildElement(tableElement, 'tblGrid'), 'gridCol')
     .map((columnElement) => Number(getAttributeValue(columnElement, 'w:w')))
     .filter((width) => Number.isFinite(width) && width > 0);
@@ -510,17 +511,32 @@ function renderDocxTable(tableElement: Element, imageMap: Map<string, string>): 
           .map((width) => `<col style="width:${(width / totalGridWidth) * 100}%" />`)
           .join('')}</colgroup>`
       : '';
-  const rows: string = Array.from(tableElement.childNodes)
-    .filter((node): node is Element => node.nodeType === Node.ELEMENT_NODE && getLocalName(node as Element) === 'tr')
-    .map((rowElement): string => {
-      const cells: string = Array.from(rowElement.childNodes)
-        .filter((node): node is Element => node.nodeType === Node.ELEMENT_NODE && getLocalName(node as Element) === 'tc')
-        .map((cellElement) => renderDocxTableCell(cellElement, imageMap))
-        .join('');
-
-      return `<tr>${cells}</tr>`;
-    })
-    .join('');
+  const tableRows = getDirectChildElements(tableElement, 'tr');
+  const activeMerges = new Map<number, { span: number; width: number }>();
+  const cellsByRow = tableRows.map((row) => {
+    let column = Number(getAttributeValue(getDirectChildElement(getDirectChildElement(row, 'trPr'), 'gridBefore'), 'w:val')) || 0;
+    const nextMerges = new Map<number, { span: number; width: number }>();
+    const cells = getDirectChildElements(row, 'tc').flatMap((element) => {
+      const props = getDirectChildElement(element, 'tcPr');
+      const width = Number(getAttributeValue(getDirectChildElement(props, 'gridSpan'), 'w:val')) || 1;
+      const start = column;
+      column += width;
+      const merge = preserveVerticalMerges ? getDirectChildElement(props, 'vMerge') : null;
+      const previous = activeMerges.get(start);
+      if (merge && getAttributeValue(merge, 'w:val') !== 'restart' && previous?.width === width) {
+        previous.span++;
+        nextMerges.set(start, previous);
+        return [];
+      }
+      const cell = { element, span: 1, width };
+      if (merge) nextMerges.set(start, cell);
+      return [cell];
+    });
+    activeMerges.clear();
+    nextMerges.forEach((merge, start) => activeMerges.set(start, merge));
+    return cells;
+  });
+  const rows = cellsByRow.map((cells) => `<tr>${cells.map(({ element, span }) => renderDocxTableCell(element, imageMap, preserveVerticalMerges, span)).join('')}</tr>`).join('');
 
   if (!rows) {
     return '';
@@ -557,7 +573,7 @@ export const buildDocxPreviewHtml = async (buffer: ArrayBuffer, options: DocxPre
       }
 
       if (localName === 'tbl') {
-        return renderDocxTable(element, imageMap);
+        return renderDocxTable(element, imageMap, options.preserveVerticalMerges);
       }
 
       return '';

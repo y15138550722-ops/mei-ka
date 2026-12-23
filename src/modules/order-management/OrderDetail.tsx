@@ -3,6 +3,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { getOrderById, updateOrder } from '../../services/mockDataService';
 import ResolvedImage from '../../shared/components/ResolvedImage';
 import { formatBeijingTimestamp } from '../../shared/utils/dateTime';
+import { getStoredAuthSession } from '../../shared/utils/auth';
+import { buildMaterialsIssueUpdate, hasOrderMaterialsIssue } from '../../shared/utils/orderMaterials';
 import { orderPreviewAssets } from '../../shared/config/orderPreviewAssets';
 import type { DomesticLicenseInfo, Order, OrderLog, OrderStatus, ProductCategory } from '../../shared/types';
 import { saveDomesticLicenseImages } from '../../shared/utils/localImageStore';
@@ -975,6 +977,8 @@ const OrderDetail: React.FC = () => {
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [previewImage, setPreviewImage] = useState<CertificateImage | null>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [showMaterialsModal, setShowMaterialsModal] = useState(false);
+  const [materialsReason, setMaterialsReason] = useState('');
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<OrderEditForm | null>(fetchedOrder ? buildOrderEditForm(fetchedOrder) : null);
   const [logisticsForm, setLogisticsForm] = useState({
@@ -989,6 +993,8 @@ const OrderDetail: React.FC = () => {
     setShowRejectModal(false);
     setPreviewImage(null);
     setRejectReason('');
+    setShowMaterialsModal(false);
+    setMaterialsReason('');
     setLogisticsForm({
       logisticsCompany: fetchedOrder?.logisticsCompany || '',
       trackingNumber: fetchedOrder?.trackingNumber || '',
@@ -1185,15 +1191,20 @@ const OrderDetail: React.FC = () => {
   };
 
   const handleApprove = () => {
+    const latestOrder = getOrderById(order.orderId);
+    if (!isAuditable || isEditing || !latestOrder || latestOrder.status !== 'pending_review') return;
     const timestamp = getCurrentTimestamp();
     const approvalAction = isDomesticLicenseOrder
       ? '审核通过，进入制作中'
       : '审核通过';
     const nextUpdates: Partial<Order> = {
       status: 'pending_production',
+      materialsIssue: false,
+      materialsIssueReason: undefined,
+      materialsIssueMarkedAt: undefined,
       updatedAt: timestamp,
       logs: [
-        ...order.logs,
+        ...latestOrder.logs,
         {
           time: timestamp,
           operator: '审核员',
@@ -1213,6 +1224,45 @@ const OrderDetail: React.FC = () => {
     window.setTimeout(() => navigate(sourceListPath), 1200);
   };
 
+  const getMaterialsReviewer = () => {
+    const reviewer = getStoredAuthSession();
+    return {
+      operator: reviewer?.displayName?.trim() || reviewer?.username?.trim() || '审核员',
+      operatorAccount: reviewer?.username?.trim() || undefined,
+    };
+  };
+
+  const handleOpenMaterialsIssue = () => {
+    if (!isAuditable || isEditing) return;
+    setMaterialsReason(order.materialsIssueReason || '');
+    setShowMaterialsModal(true);
+  };
+
+  const handleMarkMaterialsIssue = () => {
+    if (!isAuditable || isEditing) return;
+    const latestOrder = getOrderById(order.orderId);
+    if (!latestOrder || latestOrder.status !== 'pending_review') {
+      showToast('error', '订单状态已变更，请刷新后重试');
+      return;
+    }
+    const reason = materialsReason.trim();
+    if (hasOrderMaterialsIssue(latestOrder) && latestOrder.materialsIssueReason === reason) {
+      setOrder(latestOrder);
+      setShowMaterialsModal(false);
+      showToast('info', '补充要求未变更');
+      return;
+    }
+    try {
+      const updates = buildMaterialsIssueUpdate(latestOrder, reason, getMaterialsReviewer(), getCurrentTimestamp());
+      updateOrder(order.orderId, updates);
+      setOrder({ ...latestOrder, ...updates });
+      setShowMaterialsModal(false);
+      showToast('success', '已转为待补充材料，可在列表中单独查看');
+    } catch (error) {
+      showToast('error', error instanceof Error ? error.message : '保存失败，请重试');
+    }
+  };
+
   const handleReject = () => {
     const nextRejectReason = rejectReason.trim();
     if (!nextRejectReason) {
@@ -1221,6 +1271,9 @@ const OrderDetail: React.FC = () => {
 
     updateOrder(order.orderId, {
       status: 'cancelled',
+      materialsIssue: false,
+      materialsIssueReason: undefined,
+      materialsIssueMarkedAt: undefined,
       rejectReason: nextRejectReason,
       remark: nextRejectReason,
       updatedAt: getCurrentTimestamp(),
@@ -1600,6 +1653,21 @@ const OrderDetail: React.FC = () => {
   const idpValidityEnglish = getDisplayValue(
     isEditing ? editForm.idpValidityEnglish : resolvePersistedValue(order.idpValidityEn, formatIdpValidityEnglish(idpValidity)),
   );
+  const materialsIssueCard = hasOrderMaterialsIssue(order) ? (
+    <section className="card order-audit-card order-materials-card" aria-labelledby="order-materials-card-title">
+      <div className="card__header order-audit-card__header">
+        <h2 id="order-materials-card-title" className="order-audit-card__title">补充材料要求</h2>
+        <span className="order-materials-card__status">待补充材料</span>
+      </div>
+      <div className="card__body order-audit-card__body">
+        <div className="order-materials-card__row">
+          <span className="order-audit-field__label">补充要求</span>
+          <p className="order-materials-card__reason">{order.materialsIssueReason || '该订单资料需要补充，请核对订单信息及附件。'}</p>
+        </div>
+      </div>
+    </section>
+  ) : null;
+
   const idpAuditOrderInfoItems: DetailFieldItem[] = [
     {
       label: '\u8ba2\u5355\u53f7',
@@ -1765,7 +1833,9 @@ const OrderDetail: React.FC = () => {
     editForm.domesticForeignCity,
   );
   const orderStatusForDisplay = isDomesticLicenseOrder && order.status === 'completed' ? 'shipped' : order.status;
-  const orderStatusLabel = isDomesticLicenseOrder && LOGISTICS_EDITABLE_STATUSES.has(order.status)
+  const orderStatusLabel = hasOrderMaterialsIssue(order)
+    ? '待补充材料'
+    : isDomesticLicenseOrder && LOGISTICS_EDITABLE_STATUSES.has(order.status)
     ? '制作中'
     : ORDER_STATUS_LABELS[orderStatusForDisplay];
 
@@ -2415,6 +2485,7 @@ const OrderDetail: React.FC = () => {
       {isViewPreview && (
         <div className="app-main order-audit-page order-detail-view-page">
           <div className="order-detail-view-layout">
+            {materialsIssueCard}
               <section className="card order-detail-view-card">
                 <div className="card__header order-audit-card__header order-detail-view-card__header">
                   <h2 className="order-audit-card__title">{isDomesticLicenseOrder ? '商品信息' : '\u6536\u8d27\u4fe1\u606f'}</h2>
@@ -2565,6 +2636,7 @@ const OrderDetail: React.FC = () => {
           }`.trim()}
         >
           <div className="order-audit-main">
+            {materialsIssueCard}
             {isViewPreview ? (
               <>
                 <section className="card order-audit-card order-detail-view-card">
@@ -2986,11 +3058,16 @@ const OrderDetail: React.FC = () => {
               <button type="button" className="btn btn--primary" onClick={handleApprove} disabled={isEditing}>
                 通过
               </button>
-              <button type="button" className="btn btn--danger" onClick={() => setShowRejectModal(true)} disabled={isEditing}>
-                拒绝
-              </button>
+              {!hasOrderMaterialsIssue(order) && (
+                <button type="button" className="btn btn--warning" onClick={handleOpenMaterialsIssue} disabled={isEditing}>
+                  资料有误，补充材料
+                </button>
+              )}
               <button type="button" className="btn btn--warning" onClick={isEditing ? handleSaveEdit : handleModify}>
                 {isEditing ? '保存' : '修改'}
+              </button>
+              <button type="button" className="btn btn--danger" onClick={() => setShowRejectModal(true)} disabled={isEditing}>
+                拒绝
               </button>
               <button
                 type="button"
@@ -3001,6 +3078,29 @@ const OrderDetail: React.FC = () => {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {showMaterialsModal && (
+        <div className="modal-overlay" onClick={() => setShowMaterialsModal(false)}>
+          <section className="modal order-materials-modal" role="dialog" aria-modal="true" aria-labelledby="materials-modal-title" onClick={(event) => event.stopPropagation()}>
+            <div className="modal__header">
+              <h3 id="materials-modal-title" className="modal__title">{hasOrderMaterialsIssue(order) ? '修改补充要求' : '资料有误，补充材料'}</h3>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setShowMaterialsModal(false)}>关闭</button>
+            </div>
+            <div className="modal__body">
+              <p className="order-audit-modal__hint">确认后订单将显示为“待补充材料”，并进入列表中对应的独立页签。</p>
+              <div className="form-group">
+                <label className="form-label form-label--required" htmlFor="materials-issue-reason">资料问题及补充要求</label>
+                <textarea id="materials-issue-reason" className="form-textarea" value={materialsReason} onChange={(event) => setMaterialsReason(event.target.value)} placeholder="例如：驾照背面照片模糊，请重新上传清晰、完整的驾照背面照片。" rows={5} maxLength={1000} autoFocus />
+                <span className="order-materials-modal__count">{materialsReason.length}/1000</span>
+              </div>
+            </div>
+            <div className="modal__footer">
+              <button type="button" className="btn btn--secondary" onClick={() => setShowMaterialsModal(false)}>取消</button>
+              <button type="button" className="btn btn--warning" disabled={!materialsReason.trim() || isEditing} onClick={handleMarkMaterialsIssue}>{hasOrderMaterialsIssue(order) ? '保存补充要求' : '确认待补充材料'}</button>
+            </div>
+          </section>
         </div>
       )}
 

@@ -1,4 +1,4 @@
-﻿// ============================================
+// ============================================
 // ProductList - Product Management
 // ============================================
 import React, { useMemo, useRef, useState } from 'react';
@@ -7,12 +7,12 @@ import { useTranslation } from '../../shared/i18n/config';
 import { addProduct, deleteProduct, getNextProductId, getProducts, updateProduct } from '../../services/mockDataService';
 import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagination';
 import ResolvedImage from '../../shared/components/ResolvedImage';
-import type { AgentLevel, Product, ProductCategory, ProductProcessType } from '../../shared/types';
+import type { PricingAgentLevel as AgentLevel, Product, ProductCategory, ProductProcessType } from '../../shared/types';
 import { saveLocalImageSource } from '../../shared/utils/localImageStore';
 import { getProductProcessTypeLabel } from '../../shared/utils/productProcessType';
 import './ProductList.css';
 
-const PRICE_MATRIX_AGENT_LEVELS: AgentLevel[] = ['l1', 'l2', 'l3', 'self'];
+const PRICE_MATRIX_AGENT_LEVELS: AgentLevel[] = ['l1', 'l2', 'l3', 'self', 'l4', 'ctrip'];
 const PRODUCT_STATUS_PRIORITY: Record<Product['status'], number> = {
   active: 1,
   inactive: 0,
@@ -56,29 +56,24 @@ const getProductDefaultPrice = (product: Product) => {
     return product.defaultPrice;
   }
 
-  return product.processTypes[0]?.pricing[0]?.price || 0;
+  return product.processTypes.length
+    ? Math.min(...product.processTypes.map((type) => type.defaultPrice ?? type.pricing[0]?.price ?? 0))
+    : 0;
 };
 
 const cloneProcessTypesPricing = (processTypes: ProductProcessType[]): PriceMatrixEditorDraft[] =>
   processTypes.map((processType) => ({
     typeId: processType.typeId,
-    pricing: PRICE_MATRIX_AGENT_LEVELS.map((agentLevel) => {
-      const tier = processType.pricing.find((pricing) => pricing.agentLevel === agentLevel);
-
-      return {
-        agentLevel,
-        price: tier?.price || 0,
-      };
-    }),
+    pricing: processType.pricing.map((tier) => ({ ...tier })),
   }));
 
 const getProductDefaultPriceFromProcessTypes = (processTypes: ProductProcessType[]) =>
   processTypes[0]?.pricing.find((pricing) => pricing.agentLevel === 'self')?.price || 0;
 
 const getProcessTypePriceByAgentLevel = (processType: ProductProcessType, agentLevel: AgentLevel) =>
-  processType.pricing.find((pricing) => pricing.agentLevel === agentLevel)?.price || 0;
+  processType.pricing.find((pricing) => pricing.agentLevel === agentLevel)?.price;
 
-const formatPriceValue = (price: number) => price.toFixed(2);
+const formatPriceValue = (price: number | undefined) => price === undefined ? '—' : price.toFixed(2);
 
 const getPriceDetailColumnWidth = (label: string) => {
   const characterCount = Array.from(label).length;
@@ -336,14 +331,10 @@ const ProductList: React.FC = () => {
         processType.typeId === typeId
           ? {
               ...processType,
-              pricing: processType.pricing.map((pricing) =>
-                pricing.agentLevel === agentLevel
-                  ? {
-                      ...pricing,
-                      price: Number.isFinite(numericValue) ? numericValue : 0,
-                    }
-                  : pricing,
-              ),
+              pricing: [
+                ...processType.pricing.filter((pricing) => pricing.agentLevel !== agentLevel),
+                ...(sanitizedValue === '' ? [] : [{ agentLevel, price: Number.isFinite(numericValue) ? numericValue : 0 }]),
+              ],
             }
           : processType,
       ),
@@ -370,7 +361,7 @@ const ProductList: React.FC = () => {
     try {
       updateProduct(priceEditorProduct.productId, {
         processTypes: nextProcessTypes,
-        defaultPrice: nextProcessTypes.length > 0
+        defaultPrice: priceEditorProduct.sourceCategory ? priceEditorProduct.defaultPrice : nextProcessTypes.length > 0
           ? getProductDefaultPriceFromProcessTypes(nextProcessTypes)
           : getProductDefaultPrice(priceEditorProduct),
         updatedAt: getCurrentTimestamp(),
@@ -543,7 +534,7 @@ const ProductList: React.FC = () => {
                           </button>
                         </div>
                       </td>
-                      <td>{t(`product.category.${product.category}`)}</td>
+                      <td>{product.sourceCategory || t(`product.category.${product.category}`)}</td>
                       <td>
                         <span className="product-weight-pill">{product.weight}</span>
                       </td>
@@ -824,7 +815,7 @@ const ProductList: React.FC = () => {
                                       min={0}
                                       step="0.01"
                                       className="product-price-detail-field__input"
-                                      value={tier?.price ?? 0}
+                                      value={tier?.price ?? ''}
                                       onChange={(event) => handlePriceMatrixChange(processType.typeId, agentLevel, event.target.value)}
                                     />
                                     <span className="product-price-detail-field__unit">元</span>

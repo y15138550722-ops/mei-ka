@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getOrders, getProducts } from '../../services/mockDataService';
 import { useTranslation } from '../../shared/i18n/config';
 import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagination';
+import OrderMaterialsIssueTag from '../../shared/components/OrderMaterialsIssueTag';
 import { exportTranslationOrders } from '../../shared/utils/exportTranslationOrders';
 import {
   IDP_STATUS_TABS,
@@ -406,6 +407,7 @@ const IdpOrderList: React.FC = () => {
                             >
                               {visibleStatus === 'pending_review' ? '待审核' : '已完成'}
                             </span>
+                            <OrderMaterialsIssueTag order={order} />
                           </div>
                         </td>
 

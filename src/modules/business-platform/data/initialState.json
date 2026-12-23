@@ -1,0 +1,2744 @@
+{
+  "version": 2,
+  "source": {
+    "url": "https://testagent.sidlglobal.com/mk/",
+    "capturedAt": "2026-12-09",
+    "description": "50 条参考平台订单，编号、金额、状态及访问量为演示数据"
+  },
+  "channels": [
+    {
+      "id": "ctrip",
+      "name": "携程",
+      "en": "Trip.com",
+      "short": "携",
+      "color": "#4285ed",
+      "fee": 0.05,
+      "enabled": true,
+      "configured": false
+    },
+    {
+      "id": "klook",
+      "name": "Klook",
+      "en": "Klook",
+      "short": "K",
+      "color": "#ff7547",
+      "fee": 0.06,
+      "enabled": true,
+      "configured": false
+    },
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "en": "Taobao",
+      "short": "淘",
+      "color": "#f99c37",
+      "fee": 0.03,
+      "enabled": true,
+      "configured": false
+    },
+    {
+      "id": "alipay",
+      "name": "支付宝",
+      "en": "Alipay",
+      "short": "支",
+      "color": "#389bdb",
+      "fee": 0.02,
+      "enabled": true,
+      "configured": false
+    },
+    {
+      "id": "direct",
+      "name": "直营及代理",
+      "en": "Direct & partners",
+      "short": "S",
+      "color": "#668773",
+      "fee": 0,
+      "enabled": true,
+      "configured": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "DEMO202611231001",
+      "externalId": "REF-1001",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "待审核",
+      "paidAt": "2026-11-23 11:12:04",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:12:04",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231002",
+      "externalId": "REF-1002",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "制作中",
+      "paidAt": "2026-11-23 11:10:01",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:10:01",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231003",
+      "externalId": "REF-1003",
+      "customer": "全球驾照翻译认证中心",
+      "product": "IDD国际驾照",
+      "type": "三年有效期",
+      "channel": "direct",
+      "amount": 398,
+      "status": "已发货",
+      "paidAt": "2026-11-23 11:09:11",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:09:11",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231004",
+      "externalId": "REF-1004",
+      "customer": "全球驾照翻译认证中心",
+      "product": "德语宣誓翻译（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 680,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:09:11",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:09:11",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231005",
+      "externalId": "REF-1005",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:08:10",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:08:10",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231006",
+      "externalId": "REF-1006",
+      "customer": "全球驾照翻译认证中心",
+      "product": "德语宣誓翻译（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 680,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:07:06",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:07:06",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231007",
+      "externalId": "REF-1007",
+      "customer": "深空录单账户",
+      "product": "NZTA 新西兰认证（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 480,
+      "status": "待审核",
+      "paidAt": "2026-11-23 11:06:49",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:06:49",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231008",
+      "externalId": "REF-1008",
+      "customer": "全球驾照翻译认证中心",
+      "product": "德语宣誓翻译（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 680,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:06:10",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:06:10",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231009",
+      "externalId": "REF-1009",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "待发货",
+      "paidAt": "2026-11-23 11:06:01",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:06:01",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231010",
+      "externalId": "REF-1010",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:05:58",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 11:05:58",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231011",
+      "externalId": "REF-1011",
+      "customer": "全球驾照翻译认证中心",
+      "product": "德语宣誓翻译（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 680,
+      "status": "待审核",
+      "paidAt": "2026-11-23 11:04:51",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:04:51",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231012",
+      "externalId": "REF-1012",
+      "customer": "全球驾照翻译认证中心",
+      "product": "IDD国际驾照",
+      "type": "一年有效期",
+      "channel": "direct",
+      "amount": 398,
+      "status": "制作中",
+      "paidAt": "2026-11-23 11:04:21",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:04:21",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231013",
+      "externalId": "REF-1013",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "已发货",
+      "paidAt": "2026-11-23 11:03:52",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:03:52",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231014",
+      "externalId": "REF-1014",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:03:50",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:03:50",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231015",
+      "externalId": "REF-1015",
+      "customer": "全球驾照翻译认证中心",
+      "product": "德语宣誓翻译（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 680,
+      "status": "已完成",
+      "paidAt": "2026-11-23 11:00:04",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 11:00:04",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231016",
+      "externalId": "REF-1016",
+      "customer": "全球驾照翻译认证中心",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:58:18",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:58:18",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231017",
+      "externalId": "REF-1017",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:46:58",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:46:58",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231018",
+      "externalId": "REF-1018",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "特急办理",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:44:47",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:44:47",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231019",
+      "externalId": "REF-1019",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待发货",
+      "paidAt": "2026-11-23 10:35:02",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:35:02",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231020",
+      "externalId": "REF-1020",
+      "customer": "全球驾照翻译认证中心",
+      "product": "法语宣誓翻译（电子版）",
+      "type": "加急办理",
+      "channel": "direct",
+      "amount": 640,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:33:20",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:33:20",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231021",
+      "externalId": "REF-1021",
+      "customer": "山东译沃教育科技有限公司",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-加急配送",
+      "channel": "direct",
+      "amount": 258,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:30:28",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:30:28",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231022",
+      "externalId": "REF-1022",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "制作中",
+      "paidAt": "2026-11-23 10:30:00",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:30:00",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231023",
+      "externalId": "REF-1023",
+      "customer": "厦门鑫美译翻译服务有限公司",
+      "product": "ATIO 加拿大认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 360,
+      "status": "已发货",
+      "paidAt": "2026-11-23 10:27:22",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:27:22",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231024",
+      "externalId": "REF-1024",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:26:48",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:26:48",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231025",
+      "externalId": "REF-1025",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:24:59",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:24:59",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231026",
+      "externalId": "REF-1026",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:24:34",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:24:34",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231027",
+      "externalId": "REF-1027",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:24:33",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:24:33",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231028",
+      "externalId": "REF-1028",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:19:18",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:19:18",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231029",
+      "externalId": "REF-1029",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待发货",
+      "paidAt": "2026-11-23 10:19:18",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:19:18",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231030",
+      "externalId": "REF-1030",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:15:10",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:15:10",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231031",
+      "externalId": "REF-1031",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:13:32",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:13:32",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231032",
+      "externalId": "REF-1032",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "制作中",
+      "paidAt": "2026-11-23 10:13:27",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:13:27",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231033",
+      "externalId": "REF-1033",
+      "customer": "全球驾照翻译认证中心",
+      "product": "法语宣誓翻译（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 580,
+      "status": "已发货",
+      "paidAt": "2026-11-23 10:12:40",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:12:40",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231034",
+      "externalId": "REF-1034",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:12:20",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:12:20",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231035",
+      "externalId": "REF-1035",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:11:23",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:11:23",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231036",
+      "externalId": "REF-1036",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:11:23",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:11:23",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231037",
+      "externalId": "REF-1037",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NAATI 澳大利亚认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:11:06",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:11:06",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231038",
+      "externalId": "REF-1038",
+      "customer": "全球驾照翻译认证中心",
+      "product": "公证海牙双号",
+      "type": "加急办理",
+      "channel": "direct",
+      "amount": 1340,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:09:53",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:09:53",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231039",
+      "externalId": "REF-1039",
+      "customer": "karlowen旗舰店",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "taobao",
+      "amount": 258,
+      "status": "待发货",
+      "paidAt": "2026-11-23 10:06:47",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "taobao",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 7.74,
+      "history": [
+        {
+          "time": "2026-11-23 10:06:47",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231040",
+      "externalId": "REF-1040",
+      "customer": "深空录单账户",
+      "product": "NZTA 新西兰认证（原件）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 480,
+      "status": "已完成",
+      "paidAt": "2026-11-23 10:03:40",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 10:03:40",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231041",
+      "externalId": "REF-1041",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "待审核",
+      "paidAt": "2026-11-23 10:02:41",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:02:41",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231042",
+      "externalId": "REF-1042",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "制作中",
+      "paidAt": "2026-11-23 10:02:40",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:02:40",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231043",
+      "externalId": "REF-1043",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已发货",
+      "paidAt": "2026-11-23 10:02:40",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 10:02:40",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231044",
+      "externalId": "REF-1044",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "优先办理-加急配送",
+      "channel": "ctrip",
+      "amount": 258,
+      "status": "已完成",
+      "paidAt": "2026-11-23 09:59:50",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 12.9,
+      "history": [
+        {
+          "time": "2026-11-23 09:59:50",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231045",
+      "externalId": "REF-1045",
+      "customer": "深空录单账户",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "已完成",
+      "paidAt": "2026-11-23 09:58:53",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 09:58:53",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231046",
+      "externalId": "REF-1046",
+      "customer": "全球驾照翻译认证中心",
+      "product": "公证海牙单号",
+      "type": "加急办理",
+      "channel": "direct",
+      "amount": 1040,
+      "status": "已完成",
+      "paidAt": "2026-11-23 09:58:40",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 09:58:40",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231047",
+      "externalId": "REF-1047",
+      "customer": "klook",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "klook",
+      "amount": 198,
+      "status": "待审核",
+      "paidAt": "2026-11-23 09:56:44",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "klook",
+      "clientId": "CLIENT-klook",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 11.88,
+      "history": [
+        {
+          "time": "2026-11-23 09:56:44",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231048",
+      "externalId": "REF-1048",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-普通配送",
+      "channel": "ctrip",
+      "amount": 198,
+      "status": "已完成",
+      "paidAt": "2026-11-23 09:55:43",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 9.9,
+      "history": [
+        {
+          "time": "2026-11-23 09:55:43",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231049",
+      "externalId": "REF-1049",
+      "customer": "携程",
+      "product": "驾照翻译国际认证件（小白本）",
+      "type": "正常办理-加急配送",
+      "channel": "ctrip",
+      "amount": 258,
+      "status": "待发货",
+      "paidAt": "2026-11-23 09:55:26",
+      "settled": true,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "ctrip",
+      "clientId": "CLIENT-ctrip",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 12.9,
+      "history": [
+        {
+          "time": "2026-11-23 09:55:26",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    },
+    {
+      "id": "DEMO202611231050",
+      "externalId": "REF-1050",
+      "customer": "全球驾照翻译认证中心",
+      "product": "NZTA 新西兰认证（电子版）",
+      "type": "正常办理",
+      "channel": "direct",
+      "amount": 280,
+      "status": "已完成",
+      "paidAt": "2026-11-23 09:55:13",
+      "settled": false,
+      "remark": "参考平台业务记录；金额及状态为演示",
+      "demo": true,
+      "sourcePlatform": "direct",
+      "clientId": "",
+      "partnerId": "",
+      "applicant": "",
+      "refund": 0,
+      "fee": 0,
+      "history": [
+        {
+          "time": "2026-11-23 09:55:13",
+          "actor": "参考导入",
+          "message": "建立演示记录；当前履约状态为预设"
+        }
+      ]
+    }
+  ],
+  "statements": [],
+  "activity": [
+    {
+      "time": "2026-12-10T06:56:16.476Z",
+      "message": "检查 携程 接入条件",
+      "actor": "本地管理员"
+    },
+    {
+      "time": "2026-12-10T06:55:30.270Z",
+      "message": "模拟上报 page_view：缺少 sessionId",
+      "actor": "本地管理员"
+    },
+    {
+      "time": "2026-12-10T06:55:14.022Z",
+      "message": "生成 60 条模拟事件（20 个会话）",
+      "actor": "本地管理员"
+    }
+  ],
+  "visits": 1250,
+  "platforms": [
+    {
+      "id": "ctrip",
+      "name": "携程",
+      "en": "Trip.com",
+      "short": "携",
+      "color": "#4285ed",
+      "fee": 0.05,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "klook",
+      "name": "Klook",
+      "en": "Klook",
+      "short": "K",
+      "color": "#ff7547",
+      "fee": 0.06,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "en": "Taobao",
+      "short": "淘",
+      "color": "#f99c37",
+      "fee": 0.03,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "alipay",
+      "name": "支付宝",
+      "en": "Alipay",
+      "short": "支",
+      "color": "#389bdb",
+      "fee": 0.02,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "hello",
+      "name": "哈啰",
+      "en": "哈啰",
+      "short": "哈",
+      "color": "#40bcb8",
+      "fee": 0,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "tongcheng",
+      "name": "同程",
+      "en": "同程",
+      "short": "同",
+      "color": "#abbb42",
+      "fee": 0,
+      "enabled": true,
+      "configured": false,
+      "status": "待评估",
+      "lastSync": null
+    },
+    {
+      "id": "direct",
+      "name": "直营及代理",
+      "en": "Direct & partners",
+      "short": "S",
+      "color": "#668773",
+      "fee": 0,
+      "enabled": true,
+      "configured": false,
+      "status": "手工录入",
+      "lastSync": null
+    }
+  ],
+  "clients": [
+    {
+      "id": "CLIENT-ctrip",
+      "code": "MK-C001",
+      "name": "携程",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    },
+    {
+      "id": "CLIENT-klook",
+      "code": "MK-C002",
+      "name": "Klook",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    },
+    {
+      "id": "CLIENT-taobao",
+      "code": "MK-C003",
+      "name": "淘宝",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    },
+    {
+      "id": "CLIENT-alipay",
+      "code": "MK-C004",
+      "name": "支付宝",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    },
+    {
+      "id": "CLIENT-hello",
+      "code": "MK-C005",
+      "name": "哈啰",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    },
+    {
+      "id": "CLIENT-tongcheng",
+      "code": "MK-C006",
+      "name": "同程",
+      "owner": "",
+      "contact": "",
+      "phone": "",
+      "remark": "文档初始平台客户，联系方式待补充"
+    }
+  ],
+  "partners": [
+    {
+      "id": "PARTNER-1",
+      "name": "Sixt 国际租车",
+      "type": "车行",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-2",
+      "name": "AVIS",
+      "type": "车行",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-3",
+      "name": "Enterprise",
+      "type": "车行",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-4",
+      "name": "Europcar",
+      "type": "车行",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-5",
+      "name": "常州语联",
+      "type": "大客户",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-6",
+      "name": "万腾",
+      "type": "大客户",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    },
+    {
+      "id": "PARTNER-7",
+      "name": "译沃",
+      "type": "大客户",
+      "owner": "",
+      "status": "待确认",
+      "businessRule": "待确认",
+      "settlementRule": "待确认",
+      "remark": "文档初始名单，尚未确认合作信息"
+    }
+  ],
+  "products": [
+    "驾照翻译国际认证件（小白本）",
+    "IDD国际驾照",
+    "德语宣誓翻译（原件）",
+    "NZTA 新西兰认证（原件）",
+    "法语宣誓翻译（电子版）",
+    "NZTA 新西兰认证（电子版）",
+    "ATIO 加拿大认证（电子版）",
+    "NAATI 澳大利亚认证（电子版）",
+    "公证海牙双号",
+    "公证海牙单号",
+    "驾照公证",
+    "香港公证件"
+  ],
+  "mappings": [],
+  "syncLogs": [
+    {
+      "id": "SYNC-f8266b83-147",
+      "platform": "ctrip",
+      "time": "2026-12-10T06:56:16.475Z",
+      "result": "待授权",
+      "reason": "尚未获得接口授权，未执行远程同步",
+      "attempts": 1,
+      "history": [
+        {
+          "time": "2026-12-10T06:56:16.475Z",
+          "message": "检查接入条件：等待平台授权"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "EVENT-069a2cb2-897",
+      "code": "page_view",
+      "props": {
+        "platform": "direct",
+        "sessionId": "",
+        "visitorId": "demo-visitor",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端",
+        "orderId": ""
+      },
+      "time": "2026-12-10T06:55:30.269Z",
+      "valid": false,
+      "errors": [
+        "缺少 sessionId"
+      ],
+      "demo": true
+    },
+    {
+      "id": "EVENT-8118da9e-232",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-0",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:35:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-f1e7c09b-9c3",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-0",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:35:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-5aef62a5-dfc",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-0",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:35:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-237f3163-bab",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-0",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:35:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-884fc59e-355",
+      "code": "payment_success",
+      "props": {
+        "sessionId": "demo-2bc7b7-0",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端",
+        "orderId": "demo-payment-2bc7b7-0"
+      },
+      "time": "2026-12-10T06:35:18.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-f52906d4-ce5",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-1",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:36:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c77a4862-da5",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-1",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:36:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-ef1dca68-e02",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-1",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:36:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-9c82361b-862",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-1",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:36:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-b0427d41-caa",
+      "code": "payment_success",
+      "props": {
+        "sessionId": "demo-2bc7b7-1",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端",
+        "orderId": "demo-payment-2bc7b7-1"
+      },
+      "time": "2026-12-10T06:36:18.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-41644540-573",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-2",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:37:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-fe7aa2aa-591",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-2",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:37:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-5d396e21-1d1",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-2",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:37:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-4ff62a62-ec2",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-2",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:37:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-7975fb60-e27",
+      "code": "payment_success",
+      "props": {
+        "sessionId": "demo-2bc7b7-2",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端",
+        "orderId": "demo-payment-2bc7b7-2"
+      },
+      "time": "2026-12-10T06:37:18.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c8936726-b97",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-3",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:38:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-a66c7784-2ff",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-3",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:38:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-2af0b608-b65",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-3",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:38:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-e1e29f03-da6",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-3",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:38:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-3465394a-68a",
+      "code": "payment_success",
+      "props": {
+        "sessionId": "demo-2bc7b7-3",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端",
+        "orderId": "demo-payment-2bc7b7-3"
+      },
+      "time": "2026-12-10T06:38:18.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-d4b918c6-335",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-4",
+        "visitorId": "visitor-2bc7b7-4",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:39:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-6d3338c9-5c4",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-4",
+        "visitorId": "visitor-2bc7b7-4",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:39:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-35b3132f-56f",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-4",
+        "visitorId": "visitor-2bc7b7-4",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:39:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-50e006a3-a31",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-4",
+        "visitorId": "visitor-2bc7b7-4",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:39:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c9a562ba-ab5",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-5",
+        "visitorId": "visitor-2bc7b7-5",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:40:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-77d0c72e-1ab",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-5",
+        "visitorId": "visitor-2bc7b7-5",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:40:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-32374ceb-079",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-5",
+        "visitorId": "visitor-2bc7b7-5",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:40:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c0031a60-26d",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-5",
+        "visitorId": "visitor-2bc7b7-5",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:40:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-4f59cb63-44c",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-6",
+        "visitorId": "visitor-2bc7b7-6",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:41:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-ec6bb62d-efa",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-6",
+        "visitorId": "visitor-2bc7b7-6",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:41:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-84ab4eea-b9d",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-6",
+        "visitorId": "visitor-2bc7b7-6",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:41:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-f56ecb70-14b",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-6",
+        "visitorId": "visitor-2bc7b7-6",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:41:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-a992e11f-73c",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-7",
+        "visitorId": "visitor-2bc7b7-7",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:42:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-2c74bcbf-e4c",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-7",
+        "visitorId": "visitor-2bc7b7-7",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:42:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-acbae583-d5d",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-7",
+        "visitorId": "visitor-2bc7b7-7",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:42:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-33bcce8d-976",
+      "code": "order_submit",
+      "props": {
+        "sessionId": "demo-2bc7b7-7",
+        "visitorId": "visitor-2bc7b7-7",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:42:17.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-28955061-856",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-8",
+        "visitorId": "visitor-2bc7b7-8",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:43:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-037809c1-6c4",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-8",
+        "visitorId": "visitor-2bc7b7-8",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:43:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-2878af8e-678",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-8",
+        "visitorId": "visitor-2bc7b7-8",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:43:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-e895f3c4-7bd",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-9",
+        "visitorId": "visitor-2bc7b7-9",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:44:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-5bbe349b-f94",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-9",
+        "visitorId": "visitor-2bc7b7-9",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:44:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-7d1af660-978",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-9",
+        "visitorId": "visitor-2bc7b7-9",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:44:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-eb075aac-4ea",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-10",
+        "visitorId": "visitor-2bc7b7-10",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:45:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-76d55ba3-b2b",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-10",
+        "visitorId": "visitor-2bc7b7-10",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:45:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-a4d1092d-1a5",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-10",
+        "visitorId": "visitor-2bc7b7-10",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:45:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-cbf80147-67a",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-11",
+        "visitorId": "visitor-2bc7b7-11",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:46:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-7ffc186d-dc0",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-11",
+        "visitorId": "visitor-2bc7b7-11",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:46:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-7a3c0e9f-51d",
+      "code": "application_start",
+      "props": {
+        "sessionId": "demo-2bc7b7-11",
+        "visitorId": "visitor-2bc7b7-11",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:46:16.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c6974295-b32",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-12",
+        "visitorId": "visitor-2bc7b7-12",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:47:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-d0a42eae-6bd",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-12",
+        "visitorId": "visitor-2bc7b7-12",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:47:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-3093890d-19e",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-13",
+        "visitorId": "visitor-2bc7b7-13",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:48:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-c6dc91fb-358",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-13",
+        "visitorId": "visitor-2bc7b7-13",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:48:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-13996f5f-8d8",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-14",
+        "visitorId": "visitor-2bc7b7-14",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:49:14.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-f0193a34-134",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-14",
+        "visitorId": "visitor-2bc7b7-14",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:49:15.021Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-a25f6a5a-7c0",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-15",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:50:14.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-632f54ea-e1c",
+      "code": "product_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-15",
+        "visitorId": "visitor-2bc7b7-0",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:50:15.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-16bda3c3-a31",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-16",
+        "visitorId": "visitor-2bc7b7-1",
+        "platform": "ctrip",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:51:14.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-6e8a0868-329",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-17",
+        "visitorId": "visitor-2bc7b7-2",
+        "platform": "klook",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:52:14.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-995b4bf5-94c",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-18",
+        "visitorId": "visitor-2bc7b7-3",
+        "platform": "direct",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "桌面端"
+      },
+      "time": "2026-12-10T06:53:14.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    },
+    {
+      "id": "EVENT-6ba5da92-e73",
+      "code": "page_view",
+      "props": {
+        "sessionId": "demo-2bc7b7-19",
+        "visitorId": "visitor-2bc7b7-4",
+        "platform": "taobao",
+        "partnerId": "",
+        "product": "驾照翻译国际认证件（小白本）",
+        "device": "移动端"
+      },
+      "time": "2026-12-10T06:54:14.022Z",
+      "valid": true,
+      "errors": [],
+      "demo": true
+    }
+  ],
+  "eventConfigs": [
+    {
+      "id": "page_view",
+      "code": "page_view",
+      "name": "访问落地页",
+      "category": "访问",
+      "trigger": "落地页加载",
+      "page": "/service",
+      "required": [
+        "sessionId",
+        "visitorId",
+        "platform",
+        "device"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "product_view",
+      "code": "product_view",
+      "name": "浏览产品",
+      "category": "浏览",
+      "trigger": "商品详情展示",
+      "page": "/product",
+      "required": [
+        "sessionId",
+        "visitorId",
+        "platform",
+        "device",
+        "product"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "application_start",
+      "code": "application_start",
+      "name": "开始办理",
+      "category": "办理",
+      "trigger": "点击开始办理",
+      "page": "/apply",
+      "required": [
+        "sessionId",
+        "visitorId",
+        "platform",
+        "device",
+        "product"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "order_submit",
+      "code": "order_submit",
+      "name": "提交订单",
+      "category": "订单",
+      "trigger": "订单提交成功",
+      "page": "/order",
+      "required": [
+        "sessionId",
+        "visitorId",
+        "platform",
+        "device",
+        "product"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "payment_success",
+      "code": "payment_success",
+      "name": "支付成功",
+      "category": "支付",
+      "trigger": "服务端支付结果确认",
+      "page": "/payment",
+      "required": [
+        "sessionId",
+        "visitorId",
+        "platform",
+        "device",
+        "product",
+        "orderId"
+      ],
+      "enabled": true
+    }
+  ],
+  "updatedAt": "2026-12-10T06:56:16.476Z"
+}

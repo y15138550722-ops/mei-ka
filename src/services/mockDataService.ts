@@ -1,3 +1,4 @@
+import referenceProducts from './data/referenceProducts.json';
 import type {
   AgentLevel,
   Channel,
@@ -10,6 +11,7 @@ import type {
   ProductCategory,
   ProductProcessType,
   PriceTier,
+  PricingAgentLevel,
 } from '../shared/types';
 import {
   BUILT_IN_PROCESS_TYPE_KEYS,
@@ -19,10 +21,12 @@ import {
   isDefaultProcessTypeProfileProduct,
 } from '../shared/utils/productProcessType';
 import { formatBeijingTimestamp } from '../shared/utils/dateTime';
-import { migrateDomesticLicenseOrderImages } from '../shared/utils/localImageStore';
+import { migrateDomesticLicenseOrderImages, saveDomesticLicenseImages } from '../shared/utils/localImageStore';
 import { buildSmallbookDemoOrders } from './smallbookDemoOrders';
 
 const PRODUCT_STORAGE_KEY = 'meika-products';
+const REFERENCE_CATALOG_VERSION_KEY = 'meika-reference-products-2026-11-30-v1';
+const PRODUCT_PRICING_LEVELS: PricingAgentLevel[] = ['l1', 'l2', 'l3', 'self', 'l4', 'ctrip'];
 const PRODUCT_NEXT_ID_STORAGE_KEY = 'meika-products-next-id';
 const PRODUCT_PROCESS_TYPES_REMOVAL_VERSION_STORAGE_KEY = 'meika-product-process-types-removal-v1';
 const ORDER_STORAGE_KEY = 'meika-orders';
@@ -677,22 +681,7 @@ const buildProcessTypeWithPricing = (
 });
 
 function createProducts(): Product[] {
-  return PRODUCT_SEEDS.map((seed, index) => {
-    const processTypes: ProductProcessType[] = [];
-
-    return {
-      productId: `MK-${index + 1}`,
-      title: seed.title,
-      category: seed.category,
-      description: `${seed.title}，覆盖多语种与多国家地区场景。`,
-      defaultPrice: 289 + (index % 4) * 20,
-      weight: seed.weight,
-      status: seed.status,
-      processTypes,
-      createdAt: randomDate(180),
-      updatedAt: randomDate(30),
-    };
-  });
+  return referenceProducts.map((product) => cloneProduct(product as Product));
 }
 
 const normalizePricing = (pricing: unknown, fallbackBasePrice: number): PriceTier[] => {
@@ -725,7 +714,10 @@ const normalizeProcessType = (value: unknown, productId: string, index: number):
     description: toStringOrFallback(record.description, getDefaultProcessTypeDescription(estimatedDays)),
     weight: toNonNegativeInteger(record.weight, 0),
     estimatedDays,
-    pricing: normalizePricing(record.pricing, defaultPrice),
+    ...(typeof record.defaultPrice === 'number' ? { defaultPrice: record.defaultPrice } : {}),
+    pricing: typeof record.defaultPrice === 'number'
+      ? (Array.isArray(record.pricing) ? record.pricing : []).filter((tier) => PRODUCT_PRICING_LEVELS.includes(tier.agentLevel) && typeof tier.price === 'number' && Number.isFinite(tier.price) && tier.price >= 0).map((tier) => ({ ...tier }))
+      : normalizePricing(record.pricing, defaultPrice),
   };
 };
 
@@ -873,13 +865,14 @@ const normalizeProduct = (value: unknown, index: number): Product => {
     title,
     category,
     description: toStringOrFallback(record.description, `${title}，覆盖多语种与多国家地区场景。`),
+    sourceCategory: record.sourceCategory,
     coverImage: typeof record.coverImage === 'string' && record.coverImage ? record.coverImage : undefined,
-    defaultPrice: toNonNegativeNumber(record.defaultPrice, getPriceByAgentLevel(processTypes[0]?.pricing || [], 'self')),
+    defaultPrice: record.sourceCategory && record.defaultPrice === undefined ? undefined : toNonNegativeNumber(record.defaultPrice, getPriceByAgentLevel(processTypes[0]?.pricing || [], 'self')),
     weight,
     status,
     processTypes,
-    createdAt: toStringOrFallback(record.createdAt, getCurrentTimestamp()),
-    updatedAt: toStringOrFallback(record.updatedAt, getCurrentTimestamp()),
+    createdAt: record.sourceCategory ? record.createdAt || '' : toStringOrFallback(record.createdAt, getCurrentTimestamp()),
+    updatedAt: record.sourceCategory ? record.updatedAt || '' : toStringOrFallback(record.updatedAt, getCurrentTimestamp()),
   };
 };
 
@@ -898,62 +891,25 @@ const persistOrders = () => {
 
 const loadProducts = (): Product[] => {
   const defaultProducts = createProducts();
-
-  if (!isBrowser()) {
-    return defaultProducts;
-  }
+  if (!isBrowser()) return defaultProducts;
 
   try {
     const rawValue = window.localStorage.getItem(PRODUCT_STORAGE_KEY);
-    if (!rawValue) {
+    if (window.localStorage.getItem(REFERENCE_CATALOG_VERSION_KEY) !== 'done') {
+      // Keep the previous catalog recoverable before replacing the demo dataset.
+      if (rawValue) window.localStorage.setItem(`${PRODUCT_STORAGE_KEY}-before-reference-import`, rawValue);
       window.localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(defaultProducts));
+      window.localStorage.setItem(REFERENCE_CATALOG_VERSION_KEY, 'done');
       persistNextProductNumericId(defaultProducts);
       return defaultProducts;
     }
-
-    const parsedValue = JSON.parse(rawValue) as unknown;
-    if (!Array.isArray(parsedValue)) {
-      return defaultProducts;
-    }
-
-    const normalizedProducts = ensureUniqueProductIds(
-      parsedValue
-        .map((product, index) => normalizeProduct(product, index))
-        .filter((product) => !isRemovedProduct(product)),
-    );
-    const requiredProductTitles = [DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE, HONG_KONG_NOTARY_PRODUCT_TITLE];
-    const productsWithRequiredSeeds = requiredProductTitles.reduce((products, requiredTitle) => {
-      const requiredSeed = PRODUCT_SEEDS.find((seed) => seed.title === requiredTitle);
-      if (!requiredSeed || products.some((product) => product.title === requiredTitle)) {
-        return products;
-      }
-
-      return [
-        ...products,
-        normalizeProduct(
-          {
-            ...requiredSeed,
-            productId: `MK-${getNextProductNumericIdFromProducts(products)}`,
-          },
-          products.length,
-        ),
-      ];
-    }, normalizedProducts);
-    const shouldRemoveSeedProcessTypes =
-      window.localStorage.getItem(PRODUCT_PROCESS_TYPES_REMOVAL_VERSION_STORAGE_KEY) !== 'done';
-    const productsWithoutDefaultProcessTypes = shouldRemoveSeedProcessTypes
-      ? productsWithRequiredSeeds.map((product) =>
-          PRODUCT_SEED_IDENTITY_SET.has(`${product.category}::${product.title}`)
-            ? { ...product, processTypes: [] }
-            : product,
-        )
-      : productsWithRequiredSeeds;
-    window.localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(productsWithoutDefaultProcessTypes));
-    if (shouldRemoveSeedProcessTypes) {
-      window.localStorage.setItem(PRODUCT_PROCESS_TYPES_REMOVAL_VERSION_STORAGE_KEY, 'done');
-    }
-    persistNextProductNumericId(productsWithoutDefaultProcessTypes);
-    return productsWithoutDefaultProcessTypes;
+    if (!rawValue) return defaultProducts;
+    const parsedValue: unknown = JSON.parse(rawValue);
+    if (!Array.isArray(parsedValue)) return defaultProducts;
+    const products = ensureUniqueProductIds(parsedValue.map(normalizeProduct));
+    window.localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(products));
+    persistNextProductNumericId(products);
+    return products;
   } catch {
     return defaultProducts;
   }
@@ -1319,7 +1275,24 @@ const loadOrders = (products: Product[]): Order[] => {
     const normalizedMergedOrders = dedupeOrdersById(
       mergedOrders.map((order) => backfillLegacyNamePinyin(normalizeDomesticLicenseAuditState(order))),
     );
+    const resetProductionKey = 'meika-MK2690016-reset-unmade-20261214';
+    const resetProductionOrder = normalizedMergedOrders.find((order) => order.orderId === 'MK2690016');
+    if (resetProductionOrder && !window.localStorage.getItem(resetProductionKey)) {
+      const timestamp = getCurrentTimestamp();
+      resetProductionOrder.status = 'pending_production';
+      resetProductionOrder.logs = resetProductionOrder.logs.map((log) =>
+        log.action === '已制作' || log.action === '已发货'
+          ? { ...log, action: `${log.action}（已回退）` }
+          : log,
+      );
+      if (!resetProductionOrder.logs.some((log) => log.action === '已翻译')) {
+        resetProductionOrder.logs.push({ time: timestamp, operator: '管理员', action: '已翻译' });
+      }
+      resetProductionOrder.logs.push({ time: timestamp, operator: '管理员', action: '按要求将生产状态修改为未制作' });
+      resetProductionOrder.updatedAt = timestamp;
+    }
     window.localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(normalizedMergedOrders));
+    if (resetProductionOrder) window.localStorage.setItem(resetProductionKey, 'done');
     window.localStorage.setItem(ORDER_DATA_VERSION_STORAGE_KEY, ORDER_DATA_VERSION);
     return normalizedMergedOrders;
   } catch {
@@ -1341,6 +1314,13 @@ const findMatchingProcessType = (product: Product, order: Pick<Order, 'processTy
 const syncOrderWithProduct = (order: Order, productsById: Map<string, Product>): Order => {
   const product = productsById.get(order.productId);
   if (!product || (order.productCategory === 'domestic_license' && product.category !== 'domestic_license')) {
+    return order;
+  }
+
+  // Imported source IDs can overlap older demo IDs belonging to different products.
+  // Only synchronize an imported product when the order actually refers to it.
+  if (product.sourceCategory && product.title !== order.productName &&
+      !product.processTypes.some((type) => type.typeId === order.processTypeId)) {
     return order;
   }
 
@@ -1796,6 +1776,34 @@ const migratePersistedOrderImages = () => {
 };
 
 migratePersistedOrderImages();
+
+// Optional local test batch. Personal attachments stay outside public/ and the production bundle.
+if (import.meta.env.DEV && isBrowser()) {
+  void (async () => {
+    const batchKey = 'meika-local-test-orders-20261123-imported';
+    if (window.localStorage.getItem(batchKey)) return;
+    const response = await fetch('/api/project-files/content?path=.local-test-orders%2Forders.json');
+    if (!response.ok) return;
+    const orders = await response.json() as Order[];
+    if (!Array.isArray(orders)) return;
+    for (const order of orders) {
+      if (_orders.some((existing) => existing.orderId === order.orderId)) continue;
+      const product = _products.find((item) => item.title === order.productName);
+      const processType = product?.processTypes.find((item) => /正常|普通/.test(item.name)) || product?.processTypes[0];
+      addOrder({
+        ...order,
+        productId: product?.productId || order.productId,
+        processType: processType?.name || order.processType,
+        processTypeId: processType?.typeId,
+        lockedPrice: processType?.pricing.find((item) => item.agentLevel === 'self')?.price || product?.defaultPrice || order.lockedPrice,
+        domesticLicenseInfo: order.domesticLicenseInfo
+          ? await saveDomesticLicenseImages(order.domesticLicenseInfo, order.orderId)
+          : undefined,
+      });
+    }
+    window.localStorage.setItem(batchKey, 'done');
+  })().catch((error) => console.error('本地测试订单导入失败', error));
+}
 
 export function getOrders() {
   if (syncOrdersWithProducts()) {

@@ -1,0 +1,53 @@
+.entry-orders-layout { min-height: 100vh; background: #f6f9fc; }
+.entry-orders-topbar { position: sticky; top: 0; height: 60px; padding: 0 24px; background: #fff; border-bottom: 1px solid #e7edf4; box-shadow: none; gap: 20px; }
+.entry-orders-collapse { width: 22px; height: 28px; border: 0; background: transparent; color: #3794e8; font-size: 18px; cursor: pointer; }
+.entry-orders-user { margin-left: auto; color: #445064; font-size: 13px; white-space: nowrap; }
+.entry-orders-page.app-main { padding: 52px; background: #f6f9fc; }
+.entry-orders-content { width: 100%; max-width: 1440px; margin: 0 auto; }
+.entry-orders-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.entry-orders-stat { min-height: 106px; display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 1px solid #e8edf3; border-radius: 9px; background: #fff; box-shadow: 0 2px 8px rgba(26, 48, 78, .03); }
+.entry-orders-stat__icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 8px; background: #eaf4ff; color: #358bd7; font-size: 18px; font-weight: 700; }
+.entry-orders-stat:nth-child(2) .entry-orders-stat__icon { background: #fff5dc; color: #d49420; }
+.entry-orders-stat:nth-child(3) .entry-orders-stat__icon { background: #edf6ff; color: #4590ce; }
+.entry-orders-stat:nth-child(4) .entry-orders-stat__icon { background: #e9f8f0; color: #43a578; }
+.entry-orders-stat__body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.entry-orders-stat__body > span { color: #657184; font-size: 13px; }
+.entry-orders-stat__body strong { color: #202b3c; font-size: 25px; line-height: 1.12; font-weight: 650; }
+.entry-orders-stat__body small { color: #8d98a8; font-size: 11px; white-space: nowrap; }
+.entry-orders-page .card { overflow: hidden; border: 1px solid #e8edf3; border-radius: 10px; box-shadow: 0 2px 8px rgba(26, 48, 78, .035); }
+.entry-orders-page .card-header { padding: 15px 18px 13px; }
+.entry-orders-page .card-header h2 { margin: 0 0 4px; color: #252f3f; font-size: 15px; font-weight: 650; }
+.entry-orders-page .card-header p { margin: 0; font-size: 12px; }
+.entry-orders-page .card-body { padding: 17px 18px; }
+.entry-orders-page .form-grid { display: grid; gap: 14px; }
+.entry-orders-page .form-field { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: #657184; font-size: 12px; }
+.entry-orders-page .form-input { width: 100%; min-width: 0; height: 34px; padding: 0 11px; border-color: #d9e0e9; border-radius: 4px; background-color: #fff; color: #39465a; font-size: 12px; }
+.entry-orders-page .btn { min-height: 33px; padding: 0 14px; border-radius: 4px; font-size: 12px; }
+.entry-orders-filter-actions { display: flex; justify-content: flex-start; gap: 10px; margin-top: 18px; }
+.entry-orders-row-action { display: block; padding: 3px 0; border: 0; background: transparent; color: #328bd1; font-size: 12px; cursor: pointer; }
+.entry-orders-page .tabs { min-height: 64px; display: flex; align-items: stretch; gap: 0; padding: 0 18px !important; border-top: 1px solid #edf0f4; overflow-x: auto; }
+.entry-orders-page .tabs__item { position: relative; flex: 0 0 auto; padding: 0 13px; border: 0; border-radius: 0; background: #fff; color: #697486; font-size: 13px; white-space: nowrap; }
+.entry-orders-page .tabs__item:hover { background: #fff; color: #358bd7; }
+.entry-orders-page .tabs__item--active { color: #358bd7; background: #fff; }
+.entry-orders-page .tabs__item--active::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 3px; background: #3696ec; content: ''; }
+.entry-orders-page .table-container { overflow: auto; border-top: 1px solid #f0f2f5; }
+.entry-orders-page .data-table { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.entry-orders-page .data-table th { padding: 13px 11px; background: #f6f7f9; border-bottom: 1px solid #edf0f4; color: #475467; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.entry-orders-page .data-table td { padding: 14px 11px; border-bottom: 1px solid #eef1f5; color: #344054; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.entry-orders-page .data-table th:nth-child(1) { width: 22%; }
+.entry-orders-page .data-table th:nth-child(2) { width: 14%; }
+.entry-orders-page .data-table th:nth-child(3) { width: 13%; }
+.entry-orders-page .data-table th:nth-child(4) { width: 11%; }
+.entry-orders-page .data-table th:nth-child(5) { width: 15%; }
+.entry-orders-page .data-table th:nth-child(6) { width: 10%; }
+.entry-orders-page .data-table th:nth-child(7) { width: 10%; }
+.entry-orders-page .data-table th:nth-child(8) { width: 5%; }
+.entry-orders-page .link-button { max-width: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; color: #287bc0; font-size: 12px; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.entry-orders-page .status-badge { display: inline-flex; padding: 3px 8px; border-radius: 12px; font-size: 11px; white-space: nowrap; }
+.entry-orders-page .status-badge--warning { background: #fff4d7; color: #a97108; }
+.entry-orders-page .status-badge--info { background: #e8f3ff; color: #337fc0; }
+.entry-orders-page .status-badge--success { background: #e5f7ed; color: #2d8e62; }
+.entry-orders-page .status-badge--muted { background: #f0f2f5; color: #7d8795; }
+.entry-orders-page .pagination { padding: 12px 18px; }
+@media (max-width: 1100px) { .entry-orders-page.app-main { padding: 28px 20px; } .entry-orders-content { max-width: none; } .entry-orders-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .entry-orders-page .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; } }
+@media (max-width: 600px) { .entry-orders-page.app-main { padding: 18px 12px; } .entry-orders-stats { grid-template-columns: 1fr 1fr; gap: 8px; } .entry-orders-stat { gap: 8px; padding: 12px 9px; } .entry-orders-stat__icon { width: 34px; height: 34px; flex-basis: 34px; } .entry-orders-stat__body strong { font-size: 21px; } .entry-orders-page .form-grid { grid-template-columns: 1fr !important; } }

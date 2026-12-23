@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { FRENCH_LICENSE_TRANSLATION_GUIDE } from '../api/ocr/french-license-guide.js'
 import {
   DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
   getReferenceDomesticLicenseResult,
@@ -13,7 +14,7 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(currentDir, '..')
 const OCR_REQUEST_TIMEOUT_MS = 180_000
 
-const appRoutePrefixes = ['/login', '/agent-system', '/license-officer', '/orders', '/order-management', '/products', '/file-preview', '/notary']
+const appRoutePrefixes = ['/login', '/agent-system', '/license-officer', '/orders', '/order-management', '/products', '/users', '/file-preview', '/notary', '/business-platform']
 
 function shouldFallbackToIndex(url = '') {
   const { pathname } = new URL(url, 'http://meika.local')
@@ -212,35 +213,6 @@ const domesticLicenseOcrRowFieldKeys = [
   'other',
 ]
 
-const domesticLicenseOcrOutputSchema = {
-  type: 'object',
-  additionalProperties: false,
-  properties: {
-    fields: {
-      type: 'object',
-      additionalProperties: false,
-      properties: Object.fromEntries(domesticLicenseOcrFieldKeys.map((key) => [key, { type: 'string' }])),
-      required: domesticLicenseOcrFieldKeys,
-    },
-    rows: {
-      type: 'array',
-      items: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          fieldKey: { type: 'string', enum: domesticLicenseOcrRowFieldKeys },
-          side: { type: 'string', enum: ['front', 'back'] },
-          label: { type: 'string' },
-          originalText: { type: 'string' },
-          translatedText: { type: 'string' },
-        },
-        required: ['fieldKey', 'side', 'label', 'originalText', 'translatedText'],
-      },
-    },
-  },
-  required: ['fields', 'rows'],
-}
-
 const projectPreviewDocumentExtensions = new Set([
   '.doc',
   '.docx',
@@ -399,7 +371,7 @@ function localImageTextRecognitionPlugin() {
             return
           }
 
-          const referenceResult = getReferenceDomesticLicenseResult(images.map((image) => image.url))
+          const referenceResult = body.country === '法国' ? null : getReferenceDomesticLicenseResult(images.map((image) => image.url))
           if (referenceResult) {
             sendJson(res, 200, {
               provider: 'document-template',
@@ -410,78 +382,99 @@ function localImageTextRecognitionPlugin() {
             return
           }
 
-          const ocrResponse = await fetch(`${apiBaseUrl}/chat/completions`, {
-            method: 'POST',
-            signal: AbortSignal.timeout(OCR_REQUEST_TIMEOUT_MS),
-            headers: {
-              Authorization: `Bearer ${apiKey}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: loadLocalEnvValue('OPENAI_OCR_MODEL') || 'gpt-4.1-mini',
-              messages: [
-                {
-                  role: 'user',
-                  content: [
-                    {
-                      type: 'text',
-                      text: [
-                        'You are an OCR extraction engine for foreign driver license images.',
-                        'Strictly read ONLY the visible text from the uploaded front and back driver license images.',
-                        'Do not invent values. Do not use any order metadata or fallback values.',
-                        'Zoom in mentally and verify every character, digit, date, and abbreviation before returning it.',
-                        'Create exactly one row per logical field. Combine the visible field label and its value in the SAME originalText row, for example "ISS 08/21/2024" or "LN LI".',
-                        'Never create separate rows for a label and its value. Never repeat the same visible text in multiple rows.',
-                        'Use the printed label and layout to distinguish ISS (issue date), EXP (expiry), DOB (birth date), DD (document discriminator), CLASS, ENDORSEMENTS, and RESTRICTIONS.',
-                        'Names, document numbers, codes, dates, URLs, and postal codes must be copied exactly and must not be translated or reformatted; translate only their labels.',
-                        'Translate addresses and prose into Simplified Chinese while preserving all house, apartment, and postal numbers.',
-                        'For long notices, keep each complete sentence or paragraph together instead of splitting it into fragments.',
-                        'The label property must be a concise Simplified Chinese field name. fieldKey must describe that logical field.',
-                        'The originalText must preserve the exact language and wording visible in the image.',
-                        'The translatedText must be the one-to-one Simplified Chinese rendering of that same originalText.',
-                        'Use empty strings for fields that are not visible.',
-                        'If a character cannot be verified from the image, leave that value empty instead of guessing.',
-                        DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
-                      ].join('\n'),
-                    },
-                    ...images.flatMap((image) => [
-                      { type: 'text', text: `The next image is the driver license ${image.side} side.` },
+          const imageResults: Array<{
+            side: 'front' | 'back'
+            fields: Record<string, unknown>
+            rows: Array<Record<string, unknown>>
+            rawOutput: string
+          }> = []
+
+          for (const image of images) {
+            const ocrResponse = await fetch(`${apiBaseUrl}/chat/completions`, {
+              method: 'POST',
+              signal: AbortSignal.timeout(OCR_REQUEST_TIMEOUT_MS),
+              headers: {
+                Authorization: `Bearer ${apiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: loadLocalEnvValue('OPENAI_OCR_MODEL') || 'gpt-4.1-mini',
+                messages: [
+                  {
+                    role: 'user',
+                    content: [
+                      {
+                        type: 'text',
+                        text: [
+                          'You are an OCR extraction engine for foreign driver license images.',
+                          `The uploaded image shows the ${image.side} side of the driver license. Extract only text visible on this side.`,
+                          'Do not invent values. Do not use any order metadata or fallback values.',
+                          'Zoom in mentally and verify every character, digit, date, and abbreviation before returning it.',
+                          'Create exactly one row per logical field. Combine the visible field label and its value in the SAME originalText row, for example "ISS 08/21/2024" or "LN LI".',
+                          'Never create separate rows for a label and its value. Never repeat the same visible text in multiple rows.',
+                          'Use the printed label and layout to distinguish ISS (issue date), EXP (expiry), DOB (birth date), DD (document discriminator), CLASS, ENDORSEMENTS, and RESTRICTIONS.',
+                          'Names, document numbers, codes, dates, URLs, and postal codes must be copied exactly and must not be translated or reformatted; translate only their labels.',
+                          'Translate addresses and prose into Simplified Chinese while preserving all house, apartment, and postal numbers.',
+                          'For long notices, keep each complete sentence or paragraph together instead of splitting them into fragments.',
+                          'The label property must be a concise Simplified Chinese field name. fieldKey must describe that logical field.',
+                          'The originalText must preserve the exact language and wording visible in the image.',
+                          'The translatedText must be the one-to-one Simplified Chinese rendering of that same originalText.',
+                          'Use empty strings for fields that are not visible.',
+                          'If a character cannot be verified from the image, leave that value empty instead of guessing.',
+                          'Return exactly one valid JSON object with "fields" and "rows" properties. Do not include Markdown or text outside the JSON object.',
+                          `The fields object must contain these keys with string values: ${[...domesticLicenseOcrFieldKeys, ...(body.country === '法国' ? ['frontPortraitBox', 'frontSignatureBox'] : [])].join(', ')}.`,
+                          `The rows property must be an array of objects with string properties fieldKey, side, label, originalText, and translatedText. fieldKey must be one of: ${domesticLicenseOcrRowFieldKeys.join(', ')}. Set side to "${image.side}" for every row.`,
+                          body.country === '法国' ? FRENCH_LICENSE_TRANSLATION_GUIDE : DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
+                        ].join('\n'),
+                      },
                       {
                         type: 'image_url',
-                        image_url: {
-                          url: image.url,
-                          detail: loadLocalEnvValue('OPENAI_OCR_IMAGE_DETAIL') === 'low' ? 'low' : 'high',
-                        },
+                        image_url: { url: image.url, detail: 'low' },
                       },
-                    ]),
-                  ],
-                },
-              ],
-              response_format: {
-                type: 'json_schema',
-                json_schema: {
-                  name: 'domestic_license_ocr_translation',
-                  strict: true,
-                  schema: domesticLicenseOcrOutputSchema,
-                },
-              },
-            }),
-          })
-          const result = await ocrResponse.json()
+                    ],
+                  },
+                ],
+                response_format: { type: 'json_object' },
+              }),
+            })
+            const responseText = await ocrResponse.text()
+            let result: any
 
-          if (!ocrResponse.ok) {
-            sendJson(res, ocrResponse.status, { error: result?.error?.message || '图片文案识别请求失败' })
-            return
+            try {
+              result = responseText ? JSON.parse(responseText) : {}
+            } catch {
+              throw new Error(`OCR 服务返回了不可识别的响应（HTTP ${ocrResponse.status}），请检查识别服务后重试`)
+            }
+
+            if (!ocrResponse.ok) {
+              throw new Error(result?.error?.message || '图片文案识别请求失败')
+            }
+
+            const outputText = getChatCompletionOutputText(result)
+            const parsedOutput = parseJsonFromText(outputText)
+            imageResults.push({
+              side: image.side as 'front' | 'back',
+              fields: parsedOutput.fields && typeof parsedOutput.fields === 'object' ? parsedOutput.fields : {},
+              rows: Array.isArray(parsedOutput.rows) ? parsedOutput.rows : [],
+              rawOutput: outputText,
+            })
           }
 
-          const outputText = getChatCompletionOutputText(result)
-          const parsedOutput = parseJsonFromText(outputText)
-          const normalizedOutput = normalizeDomesticLicenseOcrResult(parsedOutput)
+          const fieldKeys = [...domesticLicenseOcrFieldKeys, ...(body.country === '法国' ? ['frontPortraitBox', 'frontSignatureBox'] : [])]
+          const fields = Object.fromEntries(fieldKeys.map((key) => [
+            key,
+            imageResults.map((result) => result.fields[key]).find((value) => typeof value === 'string' && value.trim()) || '',
+          ]))
+          const rows = imageResults.flatMap((result) => result.rows
+            .filter((row) => row && typeof row === 'object' && !Array.isArray(row))
+            .map((row) => ({ ...row, side: result.side })))
+          const parsedOutput = { fields, rows }
+          const normalizedOutput = body.country === '法国' ? parsedOutput : normalizeDomesticLicenseOcrResult(parsedOutput)
           sendJson(res, 200, {
             provider: 'openai',
             fields: normalizedOutput.fields,
             rows: normalizedOutput.rows,
-            rawOutput: outputText,
+            rawOutput: imageResults.map((result) => result.rawOutput).join('\n'),
           })
         } catch (error) {
           sendJson(res, 502, { error: getOcrRequestError(error) })

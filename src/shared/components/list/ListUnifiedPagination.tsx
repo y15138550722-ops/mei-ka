@@ -8,6 +8,7 @@ interface PaginationProps {
   total: number;
   currentPage: number;
   pageSize: number;
+  pageSizeOptions?: number[];
   onPageChange: (page: number) => void;
   onPageSizeChange: (size: number) => void;
 }
@@ -18,6 +19,7 @@ const ListUnifiedPagination: React.FC<PaginationProps> = ({
   total,
   currentPage,
   pageSize,
+  pageSizeOptions = PAGE_SIZE_OPTIONS,
   onPageChange,
   onPageSizeChange,
 }) => {
@@ -73,7 +75,7 @@ const ListUnifiedPagination: React.FC<PaginationProps> = ({
           value={pageSize}
           onChange={e => onPageSizeChange(Number(e.target.value))}
         >
-          {PAGE_SIZE_OPTIONS.map(s => (
+          {pageSizeOptions.map(s => (
             <option key={s} value={s}>{s} {t('common.perPage')}</option>
           ))}
         </select>

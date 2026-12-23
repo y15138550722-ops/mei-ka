@@ -1,0 +1,4 @@
+.reference-topbar { height: 60px; flex: 0 0 60px; padding: 0 22px; box-shadow: none; border-bottom-color: #e7edf4; gap: 20px; }
+.reference-topbar__menu { width: 22px; height: 28px; padding: 0; border: 0; background: transparent; color: #3194e8; font-size: 18px; cursor: pointer; }
+.reference-topbar__user { margin-left: auto; display: flex; align-items: center; gap: 6px; color: #455265; font-size: 13px; white-space: nowrap; }
+.reference-topbar__user span { color: #8390a1; }

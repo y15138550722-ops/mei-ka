@@ -48,7 +48,7 @@ const getCurrentTimestamp = () => new Date().toISOString().replace('T', ' ').sub
 const normalizeTextValue = (value: string) => value.trim().replace(/\s+/g, ' ');
 
 const getDefaultPrice = (processType: ProductProcessType) =>
-  processType.pricing.find((pricing) => pricing.agentLevel === 'self')?.price || processType.pricing[0]?.price || 0;
+  processType.defaultPrice ?? processType.pricing.find((pricing) => pricing.agentLevel === 'self')?.price ?? processType.pricing[0]?.price ?? 0;
 
 const getProcessTypeDescription = (processType: ProductProcessType) => {
   if (processType.description?.trim()) {
@@ -138,7 +138,7 @@ const ProductProcessTypeManagement: React.FC = () => {
     const sourceOrder = new Map(product.processTypes.map((processType, index) => [processType.typeId, index]));
 
     return [...product.processTypes].sort((a, b) => {
-      const weightDiff = (a.weight ?? 0) - (b.weight ?? 0);
+      const weightDiff = product.sourceCategory ? (b.weight ?? 0) - (a.weight ?? 0) : (a.weight ?? 0) - (b.weight ?? 0);
       if (weightDiff !== 0) return weightDiff;
 
       const sortIndexDiff = getProcessTypeSortIndex(a.name) - getProcessTypeSortIndex(b.name);
@@ -267,7 +267,7 @@ const ProductProcessTypeManagement: React.FC = () => {
     const weight = Number(editorDraft.weight);
     const defaultPrice = Number(editorDraft.defaultPrice);
 
-    if (!normalizedName || !normalizedDescription || !Number.isFinite(weight) || weight < 0 || !Number.isFinite(defaultPrice) || defaultPrice <= 0) {
+    if (!normalizedName || !normalizedDescription || !Number.isFinite(weight) || weight < 0 || !Number.isFinite(defaultPrice) || defaultPrice < 0) {
       showToast('error', '请完整填写办理类型名称、描述、默认价格和权重');
       return;
     }
@@ -291,7 +291,8 @@ const ProductProcessTypeManagement: React.FC = () => {
                   name: normalizedName,
                   description: normalizedDescription,
                   weight,
-                  pricing: createPricingFromBasePrice(defaultPrice, processType.pricing),
+                  ...(processType.defaultPrice !== undefined ? { defaultPrice } : {}),
+                  pricing: processType.defaultPrice !== undefined ? processType.pricing : createPricingFromBasePrice(defaultPrice, processType.pricing),
                 }
               : processType,
           )

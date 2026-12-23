@@ -4,6 +4,7 @@ import { syncBuiltinESMExports } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
 const originalExec = childProcess.exec
 childProcess.exec = (command, options, callback) => {
@@ -30,6 +31,7 @@ syncBuiltinESMExports()
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(currentDir, '..')
+const singleFileBuild = process.env.MEIKA_SINGLE_FILE_BUILD === '1'
 
 function loadLocalEnvValue(key) {
   const envFiles = [
@@ -184,7 +186,14 @@ function typescriptTransformPlugin() {
         return null
       }
 
-      const result = ts.transpileModule(code, {
+      const sourceCode = singleFileBuild && path.basename(cleanId) === 'index.tsx'
+        ? code
+          .replace("import { BrowserRouter } from 'react-router-dom';", "import { HashRouter } from 'react-router-dom';")
+          .replaceAll('<BrowserRouter>', '<HashRouter>')
+          .replaceAll('</BrowserRouter>', '</HashRouter>')
+        : code
+
+      const result = ts.transpileModule(sourceCode, {
         fileName: cleanId,
         compilerOptions: {
           target: ts.ScriptTarget.ES2020,
@@ -208,8 +217,12 @@ const { build } = await import('vite')
 
 await build({
   configFile: false,
-  plugins: [localImageTextRecognitionPlugin(), typescriptTransformPlugin()],
-  publicDir: '../docs',
+  plugins: [
+    localImageTextRecognitionPlugin(),
+    typescriptTransformPlugin(),
+    ...(singleFileBuild ? [viteSingleFile()] : []),
+  ],
+  publicDir: singleFileBuild ? false : '../docs',
   oxc: false,
   build: {
     minify: false,

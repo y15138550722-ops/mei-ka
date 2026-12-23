@@ -1,3 +1,4 @@
+import { FRENCH_LICENSE_TRANSLATION_GUIDE, withFrenchLicenseImageFields } from './french-license-guide.js';
 import {
   DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
   getReferenceDomesticLicenseResult,
@@ -170,7 +171,7 @@ export default async function handler(request, response) {
       return;
     }
 
-    const referenceResult = getReferenceDomesticLicenseResult(images.map((image) => image.url));
+    const referenceResult = body.country === '法国' ? null : getReferenceDomesticLicenseResult(images.map((image) => image.url));
     if (referenceResult) {
       sendJson(response, 200, {
         provider: 'document-template',
@@ -212,7 +213,7 @@ export default async function handler(request, response) {
                   'The translatedText must be the one-to-one Simplified Chinese rendering of that same originalText.',
                   'Use empty strings for fields that are not visible.',
                   'If a character cannot be verified from the image, leave that value empty instead of guessing.',
-                  DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
+                  body.country === '法国' ? FRENCH_LICENSE_TRANSLATION_GUIDE : DOMESTIC_LICENSE_TEMPLATE_TRANSLATION_GUIDE,
                 ].join('\n'),
               },
               ...images.flatMap((image) => [
@@ -233,7 +234,7 @@ export default async function handler(request, response) {
           json_schema: {
             name: 'domestic_license_ocr_translation',
             strict: true,
-            schema: OCR_OUTPUT_SCHEMA,
+            schema: body.country === '法国' ? withFrenchLicenseImageFields(OCR_OUTPUT_SCHEMA) : OCR_OUTPUT_SCHEMA,
           },
         },
       }),
@@ -250,7 +251,7 @@ export default async function handler(request, response) {
 
     const outputText = getChatCompletionOutputText(result);
     const parsedOutput = parseJsonFromText(outputText);
-    const normalizedOutput = normalizeDomesticLicenseOcrResult(parsedOutput);
+    const normalizedOutput = body.country === '法国' ? parsedOutput : normalizeDomesticLicenseOcrResult(parsedOutput);
 
     sendJson(response, 200, {
       provider: 'openai',

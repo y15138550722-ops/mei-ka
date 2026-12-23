@@ -1,8 +1,10 @@
+import './TranslationOrderList.css';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ORDER_DATA_CHANGED_EVENT, getOrders, getProducts } from '../../services/mockDataService';
 import { useTranslation } from '../../shared/i18n/config';
 import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagination';
+import OrderMaterialsIssueTag from '../../shared/components/OrderMaterialsIssueTag';
 import { exportTranslationOrders } from '../../shared/utils/exportTranslationOrders';
 import { getProcessTypeTone, getProductProcessTypeLabel } from '../../shared/utils/productProcessType';
 import type { Order, ProductCategory } from '../../shared/types';
@@ -336,8 +338,9 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
 
       <div className="order-list-shell">
         <div className="order-filter-panel">
-          <div className="translation-order-filter-layout">
-            <div className="order-filter-grid translation-order-filter-grid">
+          <div className="translation-order-panel-heading"><h1>{pageTitle}</h1></div>
+          <div className="translation-orders-filters">
+            <div className="translation-orders-filters__grid">
             <div className="form-group order-filter-field">
               <label className="form-label">选择代理商</label>
               <input
@@ -391,7 +394,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
             </div>
 
             {isDomesticLicenseProductSelected && (
-              <div className="form-group order-filter-field">
+              <div className="form-group order-filter-field translation-orders-filters__location">
                 <label className="form-label">驾驶证发放国家及城市</label>
                 <div className="order-filter-linked-selects">
                   <select
@@ -430,7 +433,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
               </div>
             )}
 
-            <div className="form-group order-filter-field order-filter-field--span-2">
+            <div className="form-group order-filter-field translation-orders-filters__dates">
               <label className="form-label">创建时间</label>
               <div className="order-filter-range">
                 <input
@@ -449,7 +452,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
               </div>
             </div>
 
-            <div className="form-group order-filter-field order-filter-field--keyword order-filter-field--span-2">
+            <div className="form-group order-filter-field translation-orders-filters__keyword">
               <label className="form-label">精准搜索</label>
               <input
                 className="form-input"
@@ -459,9 +462,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
               />
             </div>
 
-            </div>
-
-            <div className="order-filter-actions order-filter-actions--inline translation-order-filter-actions">
+            <div className="order-filter-actions order-filter-actions--inline translation-orders-filters__actions">
               <button className="btn btn--primary" onClick={() => setCurrentPage(1)}>
                 搜索
               </button>
@@ -474,6 +475,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
               <button className="btn btn--secondary" type="button">
                 导入
               </button>
+            </div>
             </div>
           </div>
         </div>
@@ -646,6 +648,7 @@ const TranslationOrderList: React.FC<TranslationOrderListProps> = ({
                             <span className={`${statusTagClass(order.status)} order-list-status-tag`}>
                               {t(`order.status.${translationStatus}`)}
                             </span>
+                            <OrderMaterialsIssueTag order={order} />
                             {translationStatus === 'shipped' && order.trackingNumber && (
                               <div className="order-logistics-inline order-logistics-inline--status">
                                 <span>{order.logisticsCompany || '物流已发出'}</span>

@@ -1,0 +1,21 @@
+.reference-admin-main.app-main { min-height: calc(100vh - 60px); padding: 20px; background: #f6f9fc; }
+.reference-admin-main .page-header { position: relative; min-height: 62px; margin: 0; padding: 0 20px 14px; background: #fff; border: 1px solid #e9edf2; border-bottom: 0; border-radius: 8px 8px 0 0; align-items: center; }
+.reference-admin-main .page-header__eyebrow { display: none; }
+.reference-admin-main .page-header h1 { margin: 0; font-size: 20px; font-weight: 650; }
+.reference-admin-main .page-header p { display: none; }
+.reference-admin-main > .card { margin: 0; border-color: #e9edf2; border-radius: 0 0 8px 8px; box-shadow: 0 2px 8px rgba(26, 48, 78, .035); }
+.reference-admin-main > .tabs { margin: 0; padding: 12px 20px 0; background: #fff; border: 1px solid #e9edf2; border-bottom: 0; }
+.reference-admin-main > .tabs + .card { border-radius: 0 0 8px 8px; }
+.reference-admin-main .card-body { padding: 14px 18px; }
+.reference-admin-main .form-input { min-height: 36px; border-radius: 4px; font-size: 13px; }
+.reference-admin-main .data-table { table-layout: auto; }
+.reference-admin-main .data-table th { background: #f7f8fa; color: #7c8797; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.reference-admin-main .data-table td { font-size: 12px; }
+.reference-admin-main .btn { border-radius: 4px; }
+.reference-admin-main .card-footer { border-top: 0; }
+.reference-admin-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.reference-admin-filters .form-input { width: 220px; }
+.reference-admin-filters .btn { min-width: 70px; }
+.reference-admin-main .page-header > .btn { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); }
+.reference-admin-main .page-header h1 { padding-top: 16px; }
+.reference-admin-filters .btn-primary { background: #258de3; color: #fff; border-color: #258de3; }

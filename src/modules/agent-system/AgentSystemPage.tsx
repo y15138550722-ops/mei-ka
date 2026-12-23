@@ -114,6 +114,7 @@ const domesticLicenseForeignLocationOptions = [
   { country: '澳大利亚', cities: ['新南威尔士州', '维多利亚州', '昆士兰州', '西澳大利亚州'] },
   { country: '新西兰', cities: ['奥克兰', '惠灵顿', '基督城'] },
   { country: '英国', cities: ['伦敦', '曼彻斯特', '伯明翰'] },
+  { country: '法国', cities: ['巴黎'] },
   { country: '日本', cities: ['东京', '大阪', '名古屋'] },
 ] as const;
 
@@ -578,11 +579,6 @@ const AgentSystemPage: React.FC = () => {
     [deliveryCity, deliveryCityOptions],
   );
   const companionAppointmentLocationOptions = COMPANION_APPOINTMENT_LOCATIONS[companionArrivalCity] || [];
-  const earliestAppointmentDate = useMemo(() => {
-    const date = new Date();
-    date.setDate(date.getDate() + 5);
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-  }, []);
   const selectedOrderListProductNames = useMemo(
     () =>
       orderListProducts
@@ -592,6 +588,7 @@ const AgentSystemPage: React.FC = () => {
   );
   const [toast, setToast] = useState<string | null>(null);
   const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
+  const [hasAcknowledgedImageNotice, setHasAcknowledgedImageNotice] = useState(false);
   const [orderDetailModalOrder, setOrderDetailModalOrder] = useState<Order | null>(null);
   const [licenseInfoModalOrder, setLicenseInfoModalOrder] = useState<Order | null>(null);
   const [allAgentOrders, setAllAgentOrders] = useState<Order[]>(() =>
@@ -909,6 +906,7 @@ const AgentSystemPage: React.FC = () => {
     setOrderEntryType(value);
     setActiveView('orderEntry');
     setIsOrderEntryDropdownOpen(false);
+    setHasAcknowledgedImageNotice(false);
   };
 
   const handleSystemSwitch = (targetPath: string) => {
@@ -965,6 +963,7 @@ const AgentSystemPage: React.FC = () => {
     setCustomPrice('');
     setDomesticLicenseForm(createDomesticLicenseFormState());
     setUploadedCertificates({});
+    setHasAcknowledgedImageNotice(false);
     setActiveSectionIndex(0);
     setSelectedProductId('');
     setSelectedProcessTypeId('');
@@ -974,6 +973,11 @@ const AgentSystemPage: React.FC = () => {
 
   const handleConfirmSubmitOrder = async () => {
     if (isSubmittingOrder) {
+      return;
+    }
+
+    if (!isDomesticLicenseEntry && !hasAcknowledgedImageNotice) {
+      showToast('请先核对图片并确认已知悉说明');
       return;
     }
 
@@ -1031,8 +1035,7 @@ const AgentSystemPage: React.FC = () => {
           !readFormValue(deliveryData, 'customerPhone') ? '请填写联系电话' :
           !companionArrivalCity ? '请选择到达城市' :
           !companionAppointmentLocation ? '请选择约定地点' :
-          !appointmentDateTime ? '请选择预约时间' :
-          appointmentDateTime.slice(0, 10) < earliestAppointmentDate ? `最早可预约 ${earliestAppointmentDate}` : '';
+          !appointmentDateTime ? '请选择预约时间' : '';
         if (companionMissingMessage) {
           showToast(companionMissingMessage);
           return;
@@ -1333,6 +1336,9 @@ const AgentSystemPage: React.FC = () => {
 
     const order = orderDetailModalOrder;
     const shouldShowNotaryFields = isNotaryOrder(order);
+    const shouldHideLicenseIdentifiers =
+      order.productName.startsWith(DOMESTIC_LICENSE_PRODUCT_TITLE) ||
+      order.productName.startsWith(DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE);
     const domesticInfo = order.domesticLicenseInfo;
 
     return (
@@ -1425,10 +1431,12 @@ const AgentSystemPage: React.FC = () => {
                   <span>{domesticInfo ? '中文姓名：' : '姓名：'}</span>
                   <strong>{domesticInfo?.chineseName || order.licenseName || order.customerName}</strong>
                 </div>
-                <div className="agent-modal__detail-item">
-                  <span>准驾车型：</span>
-                  <strong>{domesticInfo?.classType || order.licenseCategory || 'C1'}</strong>
-                </div>
+                {!shouldHideLicenseIdentifiers && (
+                  <div className="agent-modal__detail-item">
+                    <span>准驾车型：</span>
+                    <strong>{domesticInfo?.classType || order.licenseCategory || 'C1'}</strong>
+                  </div>
+                )}
                 {domesticInfo && (
                   <>
                     <div className="agent-modal__detail-item">
@@ -1439,17 +1447,21 @@ const AgentSystemPage: React.FC = () => {
                       <span>驾照签发地：</span>
                       <strong>{getDomesticForeignLocation(order) || '-'}</strong>
                     </div>
-                    <div className="agent-modal__detail-item">
-                      <span>DL/驾驶证编号：</span>
-                      <strong>{domesticInfo.licenseNumber || order.licenseNo || order.customerPassport}</strong>
-                    </div>
-                    <div className="agent-modal__detail-item">
-                      <span>有效期至：</span>
-                      <strong>{domesticInfo.expiryDate || '-'}</strong>
-                    </div>
+                    {!shouldHideLicenseIdentifiers && (
+                      <>
+                        <div className="agent-modal__detail-item">
+                          <span>DL/驾驶证编号：</span>
+                          <strong>{domesticInfo.licenseNumber || order.licenseNo || order.customerPassport}</strong>
+                        </div>
+                        <div className="agent-modal__detail-item">
+                          <span>有效期至：</span>
+                          <strong>{domesticInfo.expiryDate || '-'}</strong>
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
-                {!domesticInfo && (
+                {!domesticInfo && !shouldHideLicenseIdentifiers && (
                   <div className="agent-modal__detail-item">
                     <span>驾照编号：</span>
                     <strong>{order.licenseNo || order.customerPassport}</strong>
@@ -1471,10 +1483,6 @@ const AgentSystemPage: React.FC = () => {
                   <span>下单时间：</span>
                   <strong>{order.createdAt.replace('T', ' ').slice(0, 19)}</strong>
                 </div>
-                <div>
-                  <span>办理类型：</span>
-                  <strong className="agent-modal__static-pill">{order.processType || '正常办理'}</strong>
-                </div>
               </div>
             </div>
           </div>
@@ -1493,6 +1501,7 @@ const AgentSystemPage: React.FC = () => {
     if (!licenseInfoModalOrder) return null;
 
     const order = licenseInfoModalOrder;
+    const isDomesticLicenseTranslation = order.productName.startsWith(DOMESTIC_LICENSE_PRODUCT_TITLE);
     const domesticInfo = order.domesticLicenseInfo;
     const domesticLicensePhotoItems = domesticInfo
       ? [
@@ -1502,7 +1511,13 @@ const AgentSystemPage: React.FC = () => {
         ]
       : [];
     const notaryAttachmentPhotoItems = domesticInfo ? [] : getNotaryAttachmentPhotoItems(order);
-    const domesticLicenseFieldItems: Array<[string, string | undefined]> = domesticInfo
+    const domesticLicenseFieldItems: Array<[string, string | undefined]> = isDomesticLicenseTranslation
+      ? [
+          ['中文姓名', domesticInfo?.chineseName || order.licenseName || order.customerName],
+          ['换证城市', getDomesticExchangeCity(order)],
+          ['驾照签发地', getDomesticForeignLocation(order)],
+        ]
+      : domesticInfo
       ? [
           ['中文姓名', domesticInfo.chineseName || order.licenseName || order.customerName],
           ['换证城市', getDomesticExchangeCity(order)],
@@ -1530,14 +1545,19 @@ const AgentSystemPage: React.FC = () => {
     return (
       <div className="agent-modal-backdrop" role="presentation" onMouseDown={() => setLicenseInfoModalOrder(null)}>
         <section
-          className="agent-modal agent-license-modal"
+          className={`agent-modal agent-license-modal ${isDomesticLicenseTranslation ? 'agent-license-modal--translation' : ''}`.trim()}
           role="dialog"
           aria-modal="true"
           aria-label="驾照信息"
           onMouseDown={(event) => event.stopPropagation()}
         >
           <header className="agent-modal__header">
-            <h2>驾照信息</h2>
+            <div>
+              <h2>驾照信息</h2>
+              {isDomesticLicenseTranslation && (
+                <p className="agent-license-modal__subtitle">{order.orderId} · {order.productName}</p>
+              )}
+            </div>
             <button type="button" className="agent-modal__close" onClick={() => setLicenseInfoModalOrder(null)}>
               ×
             </button>
@@ -1546,9 +1566,9 @@ const AgentSystemPage: React.FC = () => {
           <div className="agent-modal__content">
             <div className="agent-license-modal__layout">
               <section className={`agent-license-modal__panel ${domesticInfo ? '' : 'agent-license-modal__panel--full'}`.trim()}>
-                <h3>驾照信息</h3>
+                <h3>{isDomesticLicenseTranslation ? '换证信息' : '驾照信息'}</h3>
                 <div className="agent-license-modal__fields">
-                  {domesticInfo ? (
+                  {domesticInfo || isDomesticLicenseTranslation ? (
                     <>
                       {domesticLicenseFieldItems.map(([label, value]) => (
                         <div key={label}>
@@ -1731,6 +1751,9 @@ const AgentSystemPage: React.FC = () => {
               {paginatedAgentOrders.map((order) => {
                 const productionRecords = getProductionOrderRecords(order);
                 const shouldShowNotaryFields = isNotaryOrder(order);
+                const shouldHideLicenseIdentifiers =
+                  order.productName.startsWith(DOMESTIC_LICENSE_PRODUCT_TITLE) ||
+                  order.productName.startsWith(DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE);
                 const domesticInfo = order.domesticLicenseInfo;
                 const agentOrderStatus = getAgentOrderStatus(order.status);
                 const shouldShowShippingInfo =
@@ -1769,18 +1792,22 @@ const AgentSystemPage: React.FC = () => {
                     </td>
                     <td>
                       <div className="agent-order-table__meta agent-order-table__license-meta">
-                        <div>
-                          <span>准驾车型</span>
-                          <strong>{domesticInfo?.classType || order.licenseCategory || 'C1'}</strong>
-                        </div>
+                        {!shouldHideLicenseIdentifiers && (
+                          <div>
+                            <span>准驾车型</span>
+                            <strong>{domesticInfo?.classType || order.licenseCategory || 'C1'}</strong>
+                          </div>
+                        )}
                         <div>
                           <span>{domesticInfo ? '中文姓名' : '姓名'}</span>
                           <strong>{domesticInfo?.chineseName || order.licenseName || order.customerName}</strong>
                         </div>
-                        <div>
-                          <span>驾照编号</span>
-                          <strong>{domesticInfo?.licenseNumber || order.licenseNo || order.customerPassport}</strong>
-                        </div>
+                        {!shouldHideLicenseIdentifiers && (
+                          <div>
+                            <span>驾照编号</span>
+                            <strong>{domesticInfo?.licenseNumber || order.licenseNo || order.customerPassport}</strong>
+                          </div>
+                        )}
                         {domesticInfo && (
                           <>
                             <div>
@@ -2466,8 +2493,7 @@ const AgentSystemPage: React.FC = () => {
                   <label className="agent-field agent-companion-time-field">
                     <span>预约时间 <em className="agent-required">*</em></span>
                     <span className="agent-companion-time-field__control">
-                      <input name="arrivalDateTime" type="datetime-local" min={`${earliestAppointmentDate}T00:00`} />
-                      <small>最早可预约 {earliestAppointmentDate}</small>
+                      <input name="arrivalDateTime" type="datetime-local" />
                     </span>
                   </label>
                   <label className="agent-field">
@@ -2616,12 +2642,29 @@ const AgentSystemPage: React.FC = () => {
               </div>
             </div>
 
+            {!isDomesticLicenseEntry && <div className="agent-image-notice" role="note" aria-labelledby="agent-image-notice-title">
+              <div className="agent-image-notice__content">
+                <span className="agent-image-notice__icon" aria-hidden="true">!</span>
+                <p id="agent-image-notice-title">
+                  请仔细核对上传图片的内容与清晰度；因图片错误、模糊、缺失或信息不符等导致售后的，需自费重新下单。
+                </p>
+              </div>
+              <label className="agent-image-notice__confirmation">
+                <input
+                  type="checkbox"
+                  checked={hasAcknowledgedImageNotice}
+                  onChange={(event) => setHasAcknowledgedImageNotice(event.target.checked)}
+                />
+                <span>我已核对图片并知悉上述说明</span>
+              </label>
+            </div>}
+
             <div className="agent-checkout-submit">
               <div className="agent-checkout-actions">
                 <button
                   type="button"
                   className="agent-checkout-action agent-checkout-action--confirm"
-                  disabled={isSubmittingOrder}
+                  disabled={isSubmittingOrder || (!isDomesticLicenseEntry && !hasAcknowledgedImageNotice)}
                   onClick={handleConfirmSubmitOrder}
                 >
                   <span aria-hidden="true">✓</span>

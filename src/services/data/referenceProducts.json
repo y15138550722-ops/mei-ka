@@ -1,0 +1,2453 @@
+[
+  {
+    "productId": "MK-29",
+    "title": "驾照翻译国际认证件（小白本）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251118/412d4817ef3d7fea74d63aaf6078ce95.png",
+    "weight": 29,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-29-1",
+        "name": "正常办理-普通配送",
+        "description": "3-7个工作日普通快递发货",
+        "defaultPrice": 18,
+        "weight": 0,
+        "estimatedDays": 7,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 18
+          },
+          {
+            "agentLevel": "l2",
+            "price": 18
+          },
+          {
+            "agentLevel": "l3",
+            "price": 18
+          },
+          {
+            "agentLevel": "self",
+            "price": 18
+          },
+          {
+            "agentLevel": "l4",
+            "price": 19
+          },
+          {
+            "agentLevel": "ctrip",
+            "price": 16.5
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-29-2",
+        "name": "正常办理-加急配送",
+        "description": "3-7个工作日京东发货",
+        "defaultPrice": 28,
+        "weight": 0,
+        "estimatedDays": 7,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 28
+          },
+          {
+            "agentLevel": "l2",
+            "price": 28
+          },
+          {
+            "agentLevel": "l3",
+            "price": 28
+          },
+          {
+            "agentLevel": "self",
+            "price": 68
+          },
+          {
+            "agentLevel": "l4",
+            "price": 29
+          },
+          {
+            "agentLevel": "ctrip",
+            "price": 26.5
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-29-3",
+        "name": "优先办理-普通配送",
+        "description": "2个工作日普通快递发货",
+        "defaultPrice": 99,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 58
+          },
+          {
+            "agentLevel": "l2",
+            "price": 58
+          },
+          {
+            "agentLevel": "l3",
+            "price": 99
+          },
+          {
+            "agentLevel": "self",
+            "price": 70
+          },
+          {
+            "agentLevel": "l4",
+            "price": 99
+          },
+          {
+            "agentLevel": "ctrip",
+            "price": 50
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-29-4",
+        "name": "优先办理-加急配送",
+        "description": "1-2个工作日顺丰发货",
+        "defaultPrice": 109,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 68
+          },
+          {
+            "agentLevel": "l2",
+            "price": 68
+          },
+          {
+            "agentLevel": "l3",
+            "price": 109
+          },
+          {
+            "agentLevel": "self",
+            "price": 78
+          },
+          {
+            "agentLevel": "l4",
+            "price": 109
+          },
+          {
+            "agentLevel": "ctrip",
+            "price": 60
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-29-5",
+        "name": "特急办理",
+        "description": "17:00前订单当天顺丰发货",
+        "defaultPrice": 199,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 128
+          },
+          {
+            "agentLevel": "l2",
+            "price": 128
+          },
+          {
+            "agentLevel": "l3",
+            "price": 199
+          },
+          {
+            "agentLevel": "self",
+            "price": 108
+          },
+          {
+            "agentLevel": "l4",
+            "price": 199
+          },
+          {
+            "agentLevel": "ctrip",
+            "price": 109
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-2",
+    "title": "NAATI 澳大利亚认证(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/cd3b0bee72e7fd87f2df3ccde0a85ea3.jpg",
+    "weight": 28,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-2-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 20
+          },
+          {
+            "agentLevel": "l2",
+            "price": 25
+          },
+          {
+            "agentLevel": "self",
+            "price": 60
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-2-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 70
+          },
+          {
+            "agentLevel": "l2",
+            "price": 75
+          },
+          {
+            "agentLevel": "self",
+            "price": 160
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-1",
+    "title": "NAATI 澳大利亚认证(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/cd3b0bee72e7fd87f2df3ccde0a85ea3.jpg",
+    "weight": 27,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-1-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 40
+          },
+          {
+            "agentLevel": "l2",
+            "price": 45
+          },
+          {
+            "agentLevel": "self",
+            "price": 70
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-1-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 90
+          },
+          {
+            "agentLevel": "l2",
+            "price": 95
+          },
+          {
+            "agentLevel": "self",
+            "price": 170
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-15",
+    "title": "NZTA 新西兰认证(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/634ca3b477e24a7fa960e5c5eb2a3961.jpg",
+    "weight": 26,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-15-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 25
+          },
+          {
+            "agentLevel": "l2",
+            "price": 30
+          },
+          {
+            "agentLevel": "self",
+            "price": 60
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-15-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 75
+          },
+          {
+            "agentLevel": "l2",
+            "price": 80
+          },
+          {
+            "agentLevel": "self",
+            "price": 160
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-14",
+    "title": "NZTA 新西兰认证(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/634ca3b477e24a7fa960e5c5eb2a3961.jpg",
+    "weight": 25,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-14-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 45
+          },
+          {
+            "agentLevel": "l2",
+            "price": 50
+          },
+          {
+            "agentLevel": "self",
+            "price": 70
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-14-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 95
+          },
+          {
+            "agentLevel": "l2",
+            "price": 100
+          },
+          {
+            "agentLevel": "self",
+            "price": 170
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-24",
+    "title": "西班牙语宣誓翻译(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/e8e5f31bfb6f441ad8f7283e2c85fa65.jpg",
+    "weight": 24,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-24-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 110
+          },
+          {
+            "agentLevel": "l2",
+            "price": 120
+          },
+          {
+            "agentLevel": "self",
+            "price": 330
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-24-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 160
+          },
+          {
+            "agentLevel": "l2",
+            "price": 170
+          },
+          {
+            "agentLevel": "self",
+            "price": 430
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-23",
+    "title": "西班牙语宣誓翻译(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/e8e5f31bfb6f441ad8f7283e2c85fa65.jpg",
+    "weight": 23,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-23-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 150
+          },
+          {
+            "agentLevel": "l2",
+            "price": 160
+          },
+          {
+            "agentLevel": "self",
+            "price": 340
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-23-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 200
+          },
+          {
+            "agentLevel": "l2",
+            "price": 210
+          },
+          {
+            "agentLevel": "self",
+            "price": 440
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-22",
+    "title": "德语宣誓翻译(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/3badbd31a251ce84cbc3e3fc4c2e4273.jpg",
+    "weight": 22,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-22-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 110
+          },
+          {
+            "agentLevel": "l2",
+            "price": 120
+          },
+          {
+            "agentLevel": "l3",
+            "price": 120
+          },
+          {
+            "agentLevel": "self",
+            "price": 158
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-22-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 160
+          },
+          {
+            "agentLevel": "l2",
+            "price": 170
+          },
+          {
+            "agentLevel": "l3",
+            "price": 170
+          },
+          {
+            "agentLevel": "self",
+            "price": 258
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-21",
+    "title": "德语宣誓翻译(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/3badbd31a251ce84cbc3e3fc4c2e4273.jpg",
+    "weight": 21,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-21-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 150
+          },
+          {
+            "agentLevel": "l2",
+            "price": 160
+          },
+          {
+            "agentLevel": "self",
+            "price": 188
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-21-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 200
+          },
+          {
+            "agentLevel": "l2",
+            "price": 210
+          },
+          {
+            "agentLevel": "self",
+            "price": 288
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-19",
+    "title": "法语宣誓翻译(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/0116d60e92cd4c68132b3b79b4f90c90.jpg",
+    "weight": 20,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-19-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 110
+          },
+          {
+            "agentLevel": "l2",
+            "price": 120
+          },
+          {
+            "agentLevel": "self",
+            "price": 200
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-19-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 160
+          },
+          {
+            "agentLevel": "l2",
+            "price": 170
+          },
+          {
+            "agentLevel": "self",
+            "price": 300
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-18",
+    "title": "法语宣誓翻译(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/0116d60e92cd4c68132b3b79b4f90c90.jpg",
+    "weight": 19,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-18-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 150
+          },
+          {
+            "agentLevel": "l2",
+            "price": 160
+          },
+          {
+            "agentLevel": "self",
+            "price": 200
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-18-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 200
+          },
+          {
+            "agentLevel": "l2",
+            "price": 210
+          },
+          {
+            "agentLevel": "self",
+            "price": 300
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-17",
+    "title": "意大利语宣誓翻译(电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/52da56be95cdd429dfa957f63ad276b0.jpg",
+    "weight": 18,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-17-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 170
+          },
+          {
+            "agentLevel": "l2",
+            "price": 180
+          },
+          {
+            "agentLevel": "self",
+            "price": 270
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-17-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 220
+          },
+          {
+            "agentLevel": "l2",
+            "price": 230
+          },
+          {
+            "agentLevel": "self",
+            "price": 370
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-16",
+    "title": "意大利语宣誓翻译(原件)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/52da56be95cdd429dfa957f63ad276b0.jpg",
+    "weight": 17,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-16-1",
+        "name": "正常办理",
+        "description": "3个工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 210
+          },
+          {
+            "agentLevel": "l2",
+            "price": 220
+          },
+          {
+            "agentLevel": "self",
+            "price": 280
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-16-2",
+        "name": "加急办理",
+        "description": "1个工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 260
+          },
+          {
+            "agentLevel": "l2",
+            "price": 270
+          },
+          {
+            "agentLevel": "self",
+            "price": 380
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-25",
+    "title": "公证单号",
+    "category": "notary",
+    "sourceCategory": "公证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/0a5aa32add69d158193ad7140f8e8d39.jpg",
+    "weight": 16,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-25-1",
+        "name": "正常办理",
+        "description": "3-4个工作日顺丰发货 运费到付",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 4,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 210
+          },
+          {
+            "agentLevel": "l2",
+            "price": 240
+          },
+          {
+            "agentLevel": "l3",
+            "price": 308
+          },
+          {
+            "agentLevel": "self",
+            "price": 308
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-25-2",
+        "name": "加急办理",
+        "description": "1-2 个工作日顺丰发货 运费到付",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 360
+          },
+          {
+            "agentLevel": "l2",
+            "price": 390
+          },
+          {
+            "agentLevel": "l3",
+            "price": 508
+          },
+          {
+            "agentLevel": "self",
+            "price": 508
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-26",
+    "title": "公证双号",
+    "category": "notary",
+    "sourceCategory": "公证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/d612502da5762d277e5f916c4d59fb7a.jpg",
+    "weight": 15,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-26-1",
+        "name": "正常办理",
+        "description": "3-4 个工作日顺丰发货 运费到付",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 4,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 370
+          },
+          {
+            "agentLevel": "l2",
+            "price": 400
+          },
+          {
+            "agentLevel": "l3",
+            "price": 488
+          },
+          {
+            "agentLevel": "self",
+            "price": 488
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-26-2",
+        "name": "加急办理",
+        "description": "1-2个工作日顺丰发货 运费到付",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 520
+          },
+          {
+            "agentLevel": "l2",
+            "price": 550
+          },
+          {
+            "agentLevel": "l3",
+            "price": 688
+          },
+          {
+            "agentLevel": "self",
+            "price": 688
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-27",
+    "title": "公证海牙单号",
+    "category": "notary",
+    "sourceCategory": "公证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/2e2a7ec225f963287d101c302cd974c5.jpg",
+    "weight": 14,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-27-1",
+        "name": "正常办理",
+        "description": "7-8 个工作日顺丰发货 运费到付",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 8,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 360
+          },
+          {
+            "agentLevel": "l2",
+            "price": 390
+          },
+          {
+            "agentLevel": "l3",
+            "price": 468
+          },
+          {
+            "agentLevel": "self",
+            "price": 468
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-27-2",
+        "name": "优先办理",
+        "description": "5-6 个工作日顺丰发货 运费到付",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 6,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 510
+          },
+          {
+            "agentLevel": "l2",
+            "price": 540
+          },
+          {
+            "agentLevel": "l3",
+            "price": 668
+          },
+          {
+            "agentLevel": "self",
+            "price": 668
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-27-3",
+        "name": "加急办理",
+        "description": "3-4 个工作日顺丰发货 运费到付",
+        "defaultPrice": 300,
+        "weight": 0,
+        "estimatedDays": 4,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 660
+          },
+          {
+            "agentLevel": "l2",
+            "price": 690
+          },
+          {
+            "agentLevel": "l3",
+            "price": 868
+          },
+          {
+            "agentLevel": "self",
+            "price": 868
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-27-4",
+        "name": "特急办理",
+        "description": "1-2 个工作日顺丰发货 运费到付",
+        "defaultPrice": 500,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 860
+          },
+          {
+            "agentLevel": "l2",
+            "price": 890
+          },
+          {
+            "agentLevel": "l3",
+            "price": 1168
+          },
+          {
+            "agentLevel": "self",
+            "price": 1168
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-28",
+    "title": "公证海牙双号",
+    "category": "notary",
+    "sourceCategory": "公证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/f0160cb8b583c116a6f4a91f2d351cf9.jpg",
+    "weight": 13,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-28-1",
+        "name": "正常办理",
+        "description": "7-8 个工作日顺丰发货 运费到付",
+        "defaultPrice": 0,
+        "weight": 4,
+        "estimatedDays": 8,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 570
+          },
+          {
+            "agentLevel": "l2",
+            "price": 600
+          },
+          {
+            "agentLevel": "l3",
+            "price": 668
+          },
+          {
+            "agentLevel": "self",
+            "price": 668
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-28-2",
+        "name": "优先办理",
+        "description": "5-6 个工作日顺丰发货 运费到付",
+        "defaultPrice": 200,
+        "weight": 3,
+        "estimatedDays": 6,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 770
+          },
+          {
+            "agentLevel": "l2",
+            "price": 800
+          },
+          {
+            "agentLevel": "l3",
+            "price": 868
+          },
+          {
+            "agentLevel": "self",
+            "price": 868
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-28-3",
+        "name": "加急办理",
+        "description": "3-4 个工作日顺丰发货 运费到付",
+        "defaultPrice": 350,
+        "weight": 2,
+        "estimatedDays": 4,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 920
+          },
+          {
+            "agentLevel": "l2",
+            "price": 950
+          },
+          {
+            "agentLevel": "l3",
+            "price": 1068
+          },
+          {
+            "agentLevel": "self",
+            "price": 1068
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-28-4",
+        "name": "特急办理",
+        "description": "1-2 个工作日顺丰发货 运费到付",
+        "defaultPrice": 550,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 1120
+          },
+          {
+            "agentLevel": "l2",
+            "price": 1150
+          },
+          {
+            "agentLevel": "l3",
+            "price": 1368
+          },
+          {
+            "agentLevel": "self",
+            "price": 1368
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-30",
+    "title": "IDP",
+    "category": "idp",
+    "sourceCategory": "IDP",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/b436720753318b1af49d5ff43d625c84.jpg",
+    "weight": 12,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-30-1",
+        "name": "一年有效期",
+        "description": "一年有效期",
+        "defaultPrice": 0,
+        "weight": 55,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 148
+          },
+          {
+            "agentLevel": "l2",
+            "price": 168
+          },
+          {
+            "agentLevel": "l3",
+            "price": 198
+          },
+          {
+            "agentLevel": "self",
+            "price": 198
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-30-2",
+        "name": "两年有效期",
+        "description": "两年有效期",
+        "defaultPrice": 0,
+        "weight": 54,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 158
+          },
+          {
+            "agentLevel": "l2",
+            "price": 178
+          },
+          {
+            "agentLevel": "l3",
+            "price": 218
+          },
+          {
+            "agentLevel": "self",
+            "price": 218
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-30-3",
+        "name": "三年有效期",
+        "description": "三年有效期",
+        "defaultPrice": 0,
+        "weight": 53,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 168
+          },
+          {
+            "agentLevel": "l2",
+            "price": 188
+          },
+          {
+            "agentLevel": "l3",
+            "price": 228
+          },
+          {
+            "agentLevel": "self",
+            "price": 228
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-30-4",
+        "name": "五年有效期",
+        "description": "五年有效期",
+        "defaultPrice": 0,
+        "weight": 52,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 188
+          },
+          {
+            "agentLevel": "l2",
+            "price": 208
+          },
+          {
+            "agentLevel": "l3",
+            "price": 258
+          },
+          {
+            "agentLevel": "self",
+            "price": 258
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-30-5",
+        "name": "十年有效期",
+        "description": "十年有效期",
+        "defaultPrice": 0,
+        "weight": 51,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 228
+          },
+          {
+            "agentLevel": "l2",
+            "price": 248
+          },
+          {
+            "agentLevel": "l3",
+            "price": 298
+          },
+          {
+            "agentLevel": "self",
+            "price": 298
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-30-6",
+        "name": "二十年有效期",
+        "description": "二十年有效期",
+        "defaultPrice": 0,
+        "weight": 50,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 368
+          },
+          {
+            "agentLevel": "l2",
+            "price": 388
+          },
+          {
+            "agentLevel": "l3",
+            "price": 498
+          },
+          {
+            "agentLevel": "self",
+            "price": 498
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-36",
+    "title": "IDP（加急）",
+    "category": "idp",
+    "sourceCategory": "IDP",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/b436720753318b1af49d5ff43d625c84.jpg",
+    "weight": 11,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-36-1",
+        "name": "一年有效期",
+        "description": "一年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 248
+          },
+          {
+            "agentLevel": "l2",
+            "price": 268
+          },
+          {
+            "agentLevel": "self",
+            "price": 298
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-36-2",
+        "name": "三年有效期",
+        "description": "三年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 268
+          },
+          {
+            "agentLevel": "l2",
+            "price": 288
+          },
+          {
+            "agentLevel": "self",
+            "price": 328
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-36-3",
+        "name": "五年有效期",
+        "description": "五年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 288
+          },
+          {
+            "agentLevel": "l2",
+            "price": 308
+          },
+          {
+            "agentLevel": "self",
+            "price": 358
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-36-4",
+        "name": "十年有效期",
+        "description": "十年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 328
+          },
+          {
+            "agentLevel": "l2",
+            "price": 348
+          },
+          {
+            "agentLevel": "self",
+            "price": 398
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-36-5",
+        "name": "两年有效期",
+        "description": "两年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 258
+          },
+          {
+            "agentLevel": "l2",
+            "price": 278
+          },
+          {
+            "agentLevel": "self",
+            "price": 318
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-36-6",
+        "name": "二十年有效期",
+        "description": "二十年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 468
+          },
+          {
+            "agentLevel": "l2",
+            "price": 488
+          },
+          {
+            "agentLevel": "self",
+            "price": 598
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-31",
+    "title": "IDD国际驾照",
+    "category": "idp",
+    "sourceCategory": "IDP",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/b94540cc4d076711a5d3e0fb43ba6be5.jpg",
+    "weight": 10,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-31-1",
+        "name": "一年有效期",
+        "description": "一年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 148
+          },
+          {
+            "agentLevel": "l2",
+            "price": 168
+          },
+          {
+            "agentLevel": "self",
+            "price": 198
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-31-2",
+        "name": "三年有效期",
+        "description": "三年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 168
+          },
+          {
+            "agentLevel": "l2",
+            "price": 188
+          },
+          {
+            "agentLevel": "self",
+            "price": 228
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-31-3",
+        "name": "五年有效期",
+        "description": "五年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 188
+          },
+          {
+            "agentLevel": "l2",
+            "price": 208
+          },
+          {
+            "agentLevel": "self",
+            "price": 258
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-31-4",
+        "name": "十年有效期",
+        "description": "十年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 228
+          },
+          {
+            "agentLevel": "l2",
+            "price": 248
+          },
+          {
+            "agentLevel": "self",
+            "price": 298
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-31-5",
+        "name": "两年有效期",
+        "description": "两年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 158
+          },
+          {
+            "agentLevel": "l2",
+            "price": 178
+          },
+          {
+            "agentLevel": "self",
+            "price": 218
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-31-6",
+        "name": "二十年有效期",
+        "description": "二十年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 368
+          },
+          {
+            "agentLevel": "l2",
+            "price": 388
+          },
+          {
+            "agentLevel": "self",
+            "price": 498
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-35",
+    "title": "IDD国际驾照（加急）",
+    "category": "idp",
+    "sourceCategory": "IDP",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/b94540cc4d076711a5d3e0fb43ba6be5.jpg",
+    "weight": 9,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-35-1",
+        "name": "一年有效期",
+        "description": "一年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 248
+          },
+          {
+            "agentLevel": "l2",
+            "price": 268
+          },
+          {
+            "agentLevel": "self",
+            "price": 298
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-35-2",
+        "name": "三年有效期",
+        "description": "三年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 268
+          },
+          {
+            "agentLevel": "l2",
+            "price": 288
+          },
+          {
+            "agentLevel": "self",
+            "price": 328
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-35-3",
+        "name": "五年有效期",
+        "description": "五年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 288
+          },
+          {
+            "agentLevel": "l2",
+            "price": 308
+          },
+          {
+            "agentLevel": "self",
+            "price": 358
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-35-4",
+        "name": "十年有效期",
+        "description": "十年有效期",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 328
+          },
+          {
+            "agentLevel": "l2",
+            "price": 348
+          },
+          {
+            "agentLevel": "self",
+            "price": 398
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-35-5",
+        "name": "两年有效期",
+        "description": "两年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 258
+          },
+          {
+            "agentLevel": "l2",
+            "price": 278
+          },
+          {
+            "agentLevel": "self",
+            "price": 318
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-35-6",
+        "name": "二十年有效期",
+        "description": "二十年有效期",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 468
+          },
+          {
+            "agentLevel": "l2",
+            "price": 488
+          },
+          {
+            "agentLevel": "self",
+            "price": 598
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-42",
+    "title": "NAATI 澳大利亚认证(换证电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/cd3b0bee72e7fd87f2df3ccde0a85ea3.jpg",
+    "weight": 8,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-42-1",
+        "name": "正常办理",
+        "description": "3 个工作日",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 30
+          },
+          {
+            "agentLevel": "l2",
+            "price": 35
+          },
+          {
+            "agentLevel": "self",
+            "price": 70
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-42-2",
+        "name": "加急办理",
+        "description": "1 个工作日",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 80
+          },
+          {
+            "agentLevel": "l2",
+            "price": 85
+          },
+          {
+            "agentLevel": "self",
+            "price": 170
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-43",
+    "title": "NZTA 新西兰认证(换证电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/634ca3b477e24a7fa960e5c5eb2a3961.jpg",
+    "weight": 7,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-43-1",
+        "name": "正常办理",
+        "description": "3 个工作日",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 35
+          },
+          {
+            "agentLevel": "l2",
+            "price": 40
+          },
+          {
+            "agentLevel": "self",
+            "price": 70
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-43-2",
+        "name": "加急办理",
+        "description": "1 个工作日",
+        "defaultPrice": 1,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 85
+          },
+          {
+            "agentLevel": "l2",
+            "price": 90
+          },
+          {
+            "agentLevel": "self",
+            "price": 170
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-44",
+    "title": "法语宣誓翻译(换证电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/0116d60e92cd4c68132b3b79b4f90c90.jpg",
+    "weight": 6,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-44-1",
+        "name": "正常办理",
+        "description": "3 个工作日",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 150
+          },
+          {
+            "agentLevel": "l2",
+            "price": 160
+          },
+          {
+            "agentLevel": "self",
+            "price": 220
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-44-2",
+        "name": "加急办理",
+        "description": "1 个工作日",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 200
+          },
+          {
+            "agentLevel": "l2",
+            "price": 210
+          },
+          {
+            "agentLevel": "self",
+            "price": 270
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-45",
+    "title": "德语宣誓翻译(换证电子版)",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20251210/3badbd31a251ce84cbc3e3fc4c2e4273.jpg",
+    "weight": 5,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-45-1",
+        "name": "正常办理",
+        "description": "3 个工作日",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 150
+          },
+          {
+            "agentLevel": "l2",
+            "price": 160
+          },
+          {
+            "agentLevel": "self",
+            "price": 188
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-45-2",
+        "name": "加急办理",
+        "description": "1 个工作日",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 200
+          },
+          {
+            "agentLevel": "l2",
+            "price": 210
+          },
+          {
+            "agentLevel": "self",
+            "price": 238
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-20",
+    "title": "法语安全驾驶记录",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "https://back.mculture.cn/uploads/20250925/1af47fb992cf8d2104bf3fe7b29b1e2f.jpg",
+    "weight": 4,
+    "status": "inactive",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-20-1",
+        "name": "正常办理",
+        "description": "3-5工作日",
+        "defaultPrice": 50,
+        "weight": 0,
+        "estimatedDays": 5,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 130
+          },
+          {
+            "agentLevel": "l2",
+            "price": 140
+          },
+          {
+            "agentLevel": "self",
+            "price": 300
+          }
+        ]
+      },
+      {
+        "typeId": "PT-SOURCE-20-2",
+        "name": "加急办理",
+        "description": "1-3工作日",
+        "defaultPrice": 150,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": [
+          {
+            "agentLevel": "l1",
+            "price": 180
+          },
+          {
+            "agentLevel": "l2",
+            "price": 190
+          },
+          {
+            "agentLevel": "self",
+            "price": 400
+          }
+        ]
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-55",
+    "title": "指定车行翻译件（电子版）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-55-1",
+        "name": "加急办理",
+        "description": "24h内",
+        "defaultPrice": 10,
+        "weight": 1,
+        "estimatedDays": 1,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-55-2",
+        "name": "正常办理",
+        "description": "2-3工作日",
+        "defaultPrice": 0,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-54",
+    "title": "波兰语宣誓翻译（电子版）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-54-1",
+        "name": "加急办理",
+        "description": "1-2天工作日",
+        "defaultPrice": 620,
+        "weight": 1,
+        "estimatedDays": 2,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-54-2",
+        "name": "正常办理",
+        "description": "3-4天工作日",
+        "defaultPrice": 520,
+        "weight": 0,
+        "estimatedDays": 4,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-53",
+    "title": "波兰语宣誓翻译（原件）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-53-1",
+        "name": "加急办理",
+        "description": "1-2工作日",
+        "defaultPrice": 660,
+        "weight": 1,
+        "estimatedDays": 2,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-53-2",
+        "name": "正常办理",
+        "description": "3-4工作日",
+        "defaultPrice": 560,
+        "weight": 0,
+        "estimatedDays": 4,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-52",
+    "title": "ATIO 加拿大认证（电子版）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-52-1",
+        "name": "加急办理",
+        "description": "24h",
+        "defaultPrice": 280,
+        "weight": 1,
+        "estimatedDays": 1,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-52-2",
+        "name": "正常办理",
+        "description": "2-3工作日",
+        "defaultPrice": 180,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-51",
+    "title": "ATIO 加拿大认证（原件）",
+    "category": "translation",
+    "sourceCategory": "翻译认证",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-51-1",
+        "name": "正常办理--平邮",
+        "description": "2-3工作日",
+        "defaultPrice": 230,
+        "weight": 3,
+        "estimatedDays": 3,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-51-2",
+        "name": "正常办理--挂号信",
+        "description": "2-3工作日",
+        "defaultPrice": 280,
+        "weight": 2,
+        "estimatedDays": 3,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-51-3",
+        "name": "加急办理--平邮",
+        "description": "24h",
+        "defaultPrice": 330,
+        "weight": 1,
+        "estimatedDays": 1,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-51-4",
+        "name": "加急办理--挂号信",
+        "description": "24h",
+        "defaultPrice": 380,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-50",
+    "title": "换国内驾照翻译件-纸质",
+    "category": "domestic_license",
+    "sourceCategory": "其他",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-50-1",
+        "name": "普通办理",
+        "description": "翻译件制作时长 2-3工作日",
+        "defaultPrice": 150,
+        "weight": 1,
+        "estimatedDays": 3,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-50-2",
+        "name": "加急办理",
+        "description": "翻译件制作时长 1-2 工作日",
+        "defaultPrice": 250,
+        "weight": 0,
+        "estimatedDays": 2,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-49",
+    "title": "换国内驾照翻译件-卡式-小语种",
+    "category": "domestic_license",
+    "sourceCategory": "其他",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-49-1",
+        "name": "加急办理",
+        "description": "翻译件制作时长 1-2 工作日",
+        "defaultPrice": 200,
+        "weight": 1,
+        "estimatedDays": 2,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-49-2",
+        "name": "普通办理",
+        "description": "翻译件制作时长 2-3 工作日",
+        "defaultPrice": 100,
+        "weight": 0,
+        "estimatedDays": 3,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-48",
+    "title": "换国内驾照翻译件-卡式-常用语种",
+    "category": "domestic_license",
+    "sourceCategory": "其他",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-48-1",
+        "name": "加急办理",
+        "description": "翻译件制作时长 1-2工作日",
+        "defaultPrice": 180,
+        "weight": 2,
+        "estimatedDays": 2,
+        "pricing": []
+      },
+      {
+        "typeId": "PT-SOURCE-48-2",
+        "name": "普通办理",
+        "description": "翻译件制作时长 2-3工作日",
+        "defaultPrice": 80,
+        "weight": 1,
+        "estimatedDays": 3,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  },
+  {
+    "productId": "MK-47",
+    "title": "陪同换证",
+    "category": "domestic_license",
+    "sourceCategory": "其他",
+    "description": "",
+    "coverImage": "",
+    "weight": 1,
+    "status": "active",
+    "processTypes": [
+      {
+        "typeId": "PT-SOURCE-47-1",
+        "name": "正常办理",
+        "description": "受理时间需提前一周预约",
+        "defaultPrice": 900,
+        "weight": 0,
+        "estimatedDays": 1,
+        "pricing": []
+      }
+    ],
+    "createdAt": "",
+    "updatedAt": ""
+  }
+]

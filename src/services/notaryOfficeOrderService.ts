@@ -5,7 +5,7 @@ import { getOrderById, getOrders, updateOrder } from './mockDataService';
 
 const NOTARY_OFFICE_ORDER_STORAGE_KEY = 'meika-notary-office-orders';
 const NOTARY_OFFICE_ORDER_DATA_VERSION_STORAGE_KEY = 'meika-notary-office-orders-version';
-const NOTARY_OFFICE_ORDER_DATA_VERSION = 'v7-clear-notary-office-orders';
+const NOTARY_OFFICE_ORDER_DATA_VERSION = 'v8-notary-office-status-demo-orders';
 const REMOVED_NOTARY_OFFICE_ORDER_IDS = new Set(['MK2600057', 'MK2600061']);
 const MANAGEMENT_ORDER_ID_PATTERN = /^MK\d+$/;
 const EXTERNAL_NOTARY_SOURCE_EMAIL_PREFIX = 'external-notary-order-';
@@ -350,7 +350,33 @@ const buildSeedNotaryOfficeOrders = (templateOrders: Order[]): Order[] =>
   });
 
 const buildDefaultNotaryOfficeOrders = (): Order[] => {
-  return [];
+  const statusSamples: Array<{ status: OrderStatus; action: string; rejectReason?: string }> = [
+    { status: 'pending_review', action: '公证处演示订单，待审核' },
+    { status: 'in_production', action: '公证处审核通过，进入制作中' },
+    { status: 'completed', action: '公证处制作完成' },
+    { status: 'rejected', action: '公证处审核驳回：演示驳回原因', rejectReason: '演示驳回原因' },
+  ];
+
+  return buildSeedNotaryOfficeOrders(getOrders())
+    .slice(0, statusSamples.length)
+    .map((order, index) => {
+      const sample = statusSamples[index];
+      const eventTime = order.updatedAt;
+      return {
+        ...order,
+        status: sample.status,
+        rejectReason: sample.rejectReason,
+        remark: sample.rejectReason || order.remark,
+        logs: [
+          ...order.logs,
+          {
+            time: eventTime,
+            operator: order.pushedNotaryOfficeName || '公证处',
+            action: sample.action,
+          },
+        ],
+      };
+    });
 };
 
 const persistNotaryOfficeOrders = () => {

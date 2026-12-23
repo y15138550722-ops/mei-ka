@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=../.env.local --use-env-proxy ./dev-server.mjs",
     "build": "tsc && node ./build-vite-inline.mjs",
+    "build:html": "tsc && MEIKA_SINGLE_FILE_BUILD=1 node ./build-vite-inline.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,7 +21,8 @@
     "@types/react-dom": "^18.2.17",
     "@vitejs/plugin-react": "^6.0.4",
     "typescript": "^5.2.2",
-    "vite": "^8.1.5"
+    "vite": "^8.1.5",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "overrides": {
     "brace-expansion": "^5.0.3",

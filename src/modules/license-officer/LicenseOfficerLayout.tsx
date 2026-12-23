@@ -127,7 +127,7 @@ const LicenseOfficerLayout: React.FC<LicenseOfficerLayoutProps> = ({ children, c
                 className={`license-officer-menu__item license-officer-menu__item--child ${isChineseTranslationActive ? 'license-officer-menu__item--active' : ''}`}
                 onClick={() => navigate('/license-officer/orders/chinese-translation')}
               >
-                中文翻译件
+                换国内驾照翻译件
               </button>
               <button
                 type="button"

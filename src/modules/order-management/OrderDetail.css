@@ -1010,6 +1010,68 @@
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-materials-card {
+  grid-column: 1 / -1;
+}
+
+.order-materials-card .order-audit-card__header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.order-materials-card__status {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #faf5e9;
+  color: #9b7a40;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.order-materials-card__row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 18px;
+}
+
+.order-materials-card__reason {
+  min-width: 0;
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .order-materials-card__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+.order-materials-modal {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.order-materials-modal .form-textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.order-materials-modal__count {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: right;
 }
 
 .order-audit-footer__actions .btn:disabled {

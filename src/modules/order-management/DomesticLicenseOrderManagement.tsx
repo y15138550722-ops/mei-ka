@@ -5,15 +5,18 @@ import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagin
 import { useTranslation } from '../../shared/i18n/config';
 import { getProcessTypeTone, getProductProcessTypeLabel } from '../../shared/utils/productProcessType';
 import type { Channel, Order, Product } from '../../shared/types';
-import { getAgentName, getLicenseName, statusTagClass } from './orderListShared';
+import { getAgentName, getLicenseName } from './orderListShared';
+import { hasOrderMaterialsIssue } from '../../shared/utils/orderMaterials';
+import './DomesticLicenseOrderManagement.css';
 
 const DOMESTIC_LICENSE_PRODUCT_TITLE = '换国内驾照翻译件';
 const DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE = '陪同换证';
-type DomesticOrderVisibleStatus = 'pending_review' | 'in_production' | 'shipped' | 'cancelled';
+type DomesticOrderVisibleStatus = 'pending_review' | 'materials_issue' | 'in_production' | 'shipped' | 'cancelled';
 
 const DOMESTIC_ORDER_STATUS_TABS: Array<{ label: string; value: DomesticOrderVisibleStatus | '' }> = [
   { label: '全部订单', value: '' },
   { label: '待审核', value: 'pending_review' },
+  { label: '待补充材料', value: 'materials_issue' },
   { label: '制作中', value: 'in_production' },
   { label: '已发货', value: 'shipped' },
   { label: '已取消', value: 'cancelled' },
@@ -45,7 +48,7 @@ const getDomesticOrderStatusValue = (order: Order): DomesticOrderVisibleStatus =
   }
 
   if (order.status === 'pending_review') {
-    return 'pending_review';
+    return hasOrderMaterialsIssue(order) ? 'materials_issue' : 'pending_review';
   }
 
   if (order.status === 'shipped' || order.status === 'completed') {
@@ -59,6 +62,7 @@ const getDomesticOrderStatusLabel = (order: Order) => {
   const visibleStatus = getDomesticOrderStatusValue(order);
   if (visibleStatus === 'cancelled') return '已取消';
   if (visibleStatus === 'pending_review') return '待审核';
+  if (visibleStatus === 'materials_issue') return '待补充材料';
   if (visibleStatus === 'in_production') return '制作中';
   return '已发货';
 };
@@ -222,6 +226,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
           order.deliveryAddress,
           order.logisticsCompany,
           order.trackingNumber,
+          order.materialsIssueReason,
         ]
           .filter(Boolean)
           .join(' ')
@@ -255,6 +260,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
     const counts: Record<DomesticOrderVisibleStatus | '', number> = {
       '': ordersMatchingNonStatusFilters.length,
       pending_review: 0,
+      materials_issue: 0,
       in_production: 0,
       shipped: 0,
       cancelled: 0,
@@ -285,7 +291,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
   };
 
   return (
-    <div className="app-main animate-fadeIn order-list-page">
+    <div className="app-main animate-fadeIn order-list-page domestic-orders-page">
       <div className="app-topbar">
         <div className="order-list-topbar">
           <div className="app-topbar__breadcrumb">
@@ -293,7 +299,10 @@ const DomesticLicenseOrderManagement: React.FC = () => {
             <span>/</span>
             换国内驾照翻译件订单管理
           </div>
-          <div className="order-list-topbar__accent" />
+          <div className="domestic-orders-heading">
+            <h1>换国内驾照翻译件订单</h1>
+            <span>订单审核与管理</span>
+          </div>
         </div>
       </div>
 
@@ -302,8 +311,9 @@ const DomesticLicenseOrderManagement: React.FC = () => {
           <div className="translation-order-filter-layout domestic-license-filter-layout">
             <div className="order-filter-grid translation-order-filter-grid domestic-license-filter-grid">
               <div className="form-group order-filter-field domestic-license-filter-field domestic-license-filter-field--agent">
-                <label className="form-label">选择代理商</label>
+                <label className="form-label" htmlFor="domestic-filter-agent">选择代理商</label>
                 <input
+                  id="domestic-filter-agent"
                   className="form-input"
                   style={FILTER_CONTROL_STYLE}
                   value={filterAgent}
@@ -316,8 +326,9 @@ const DomesticLicenseOrderManagement: React.FC = () => {
               </div>
 
               <div className="form-group order-filter-field domestic-license-filter-field domestic-license-filter-field--product">
-                <label className="form-label">选择产品</label>
+                <label className="form-label" htmlFor="domestic-filter-product">选择产品</label>
                 <select
+                  id="domestic-filter-product"
                   className={`form-select ${!filterProduct ? 'domestic-license-filter-control--placeholder' : ''}`}
                   style={FILTER_CONTROL_STYLE}
                   value={filterProduct}
@@ -337,8 +348,9 @@ const DomesticLicenseOrderManagement: React.FC = () => {
               </div>
 
               <div className="form-group order-filter-field domestic-license-filter-field domestic-license-filter-field--process">
-                <label className="form-label">办理类型</label>
+                <label className="form-label" htmlFor="domestic-filter-process">办理类型</label>
                 <select
+                  id="domestic-filter-process"
                   className={`form-select ${!filterProcessType ? 'domestic-license-filter-control--placeholder' : ''}`}
                   style={FILTER_CONTROL_STYLE}
                   value={filterProcessType}
@@ -358,8 +370,9 @@ const DomesticLicenseOrderManagement: React.FC = () => {
               </div>
 
               <div className="form-group order-filter-field domestic-license-filter-field domestic-license-filter-field--location">
-                <label className="form-label">驾照签发地</label>
+                <label className="form-label" htmlFor="domestic-filter-country">驾照签发地</label>
                 <select
+                  id="domestic-filter-country"
                   className={`form-select ${!filterForeignCountry ? 'domestic-license-filter-control--placeholder' : ''}`}
                   style={FILTER_CONTROL_STYLE}
                   value={filterForeignCountry}
@@ -381,6 +394,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                 <label className="form-label">下单时间</label>
                 <div className="order-filter-range">
                   <input
+                    aria-label="下单开始日期"
                     className={`form-input ${!filterStartDate ? 'domestic-license-filter-control--placeholder' : ''}`}
                     style={FILTER_CONTROL_STYLE}
                     type="date"
@@ -392,6 +406,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                   />
                   <span className="order-filter-range__divider">至</span>
                   <input
+                    aria-label="下单结束日期"
                     className={`form-input ${!filterEndDate ? 'domestic-license-filter-control--placeholder' : ''}`}
                     style={FILTER_CONTROL_STYLE}
                     type="date"
@@ -405,8 +420,9 @@ const DomesticLicenseOrderManagement: React.FC = () => {
               </div>
 
               <div className="form-group order-filter-field domestic-license-filter-field domestic-license-filter-field--keyword">
-                <label className="form-label">精准搜索</label>
+                <label className="form-label" htmlFor="domestic-filter-keyword">综合搜索</label>
                 <input
+                  id="domestic-filter-keyword"
                   className="form-input"
                   style={FILTER_CONTROL_STYLE}
                   value={filterKeyword}
@@ -414,7 +430,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                     setFilterKeyword(event.target.value);
                     setCurrentPage(1);
                   }}
-                  placeholder="订单号、姓名、手机号、邮箱、收货地址、快递单号"
+                  placeholder="订单号、姓名、手机号或资料问题"
                 />
               </div>
 
@@ -434,9 +450,12 @@ const DomesticLicenseOrderManagement: React.FC = () => {
           <div className="order-list-card__tabs-row domestic-license-list-tabs-row">
             <div className="tabs order-list-tabs">
               {DOMESTIC_ORDER_STATUS_TABS.map((tab) => (
-                <div
+                <button
+                  type="button"
                   key={tab.value || 'all'}
-                  className={`tabs__item ${filterStatus === tab.value ? 'tabs__item--active' : ''}`}
+                  className={`tabs__item ${tab.value === 'materials_issue' ? 'domestic-orders-materials-tab' : ''} ${filterStatus === tab.value ? 'tabs__item--active' : ''}`}
+                  aria-pressed={filterStatus === tab.value}
+                  aria-label={`${tab.label}（${statusCounts[tab.value]}）`}
                   onClick={() => {
                     setFilterStatus(tab.value);
                     setCurrentPage(1);
@@ -444,30 +463,33 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                 >
                   {tab.label}
                   <span className="order-list-tabs__count">{statusCounts[tab.value]}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
-          <div className="table-wrapper">
+          <div className="domestic-orders-scroll-hint">左右滑动查看完整信息，操作栏固定在右侧</div>
+          <div className="table-wrapper" role="region" aria-label="换证订单列表" tabIndex={0}>
             <table className="data-table order-list-table">
               <thead>
                 <tr>
-                  <th style={{ width: 120 }}>订单号</th>
-                  <th style={{ minWidth: 160 }}>下单时间</th>
-                  <th style={{ minWidth: 240 }}>产品及办理类型</th>
-                  <th style={{ minWidth: 180 }}>代理商</th>
-                  <th style={{ minWidth: 280 }}>基本信息</th>
-                  <th style={{ minWidth: 260 }}>补充信息</th>
-                  <th style={{ minWidth: 140 }}>订单状态</th>
-                  <th style={{ minWidth: 168 }}>操作项</th>
+                  <th>订单信息</th>
+                  <th>产品及办理类型</th>
+                  <th>代理商</th>
+                  <th>基本信息</th>
+                  <th>补充信息</th>
+                  <th>订单状态</th>
+                  <th>操作</th>
                 </tr>
               </thead>
               <tbody>
                 {paginatedOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="empty-state">
-                      <div className="empty-state__icon">暂无</div>
-                      <div className="empty-state__text">暂无数据</div>
+                    <td colSpan={7} className="empty-state">
+                      <div className="domestic-orders-empty">
+                        <strong>未找到匹配的订单</strong>
+                        <span>请调整筛选条件，或重置后查看全部订单</span>
+                        <button type="button" className="btn btn--secondary" onClick={handleReset}>重置筛选</button>
+                      </div>
                     </td>
                   </tr>
                 ) : (
@@ -481,7 +503,7 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                     const isCompanionOrder = getOrderProductTitle(order) === DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE;
 
                     return (
-                      <tr key={order.orderId} className="order-list-row">
+                      <tr key={order.orderId} className={`order-list-row ${hasOrderMaterialsIssue(order) ? 'domestic-order-row--materials-issue' : ''}`}>
                         <td>
                           <div className="order-cell-stack order-cell-stack--tight order-id-cell">
                             <button
@@ -490,9 +512,10 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                             >
                               {order.orderId}
                             </button>
+                            <span className="domestic-order-created-label">下单时间</span>
+                            <time className="domestic-order-created-time" dateTime={order.createdAt}>{order.createdAt.replace('T', ' ')}</time>
                           </div>
                         </td>
-                        <td className="order-time-cell">{order.createdAt}</td>
                         <td>
                           <div className="order-cell-stack">
                             <div className="order-cell-primary">{getOrderProductTitle(order)}</div>
@@ -521,14 +544,14 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                                 </div>
                                 <div>
                                   <span className="order-cell-label">联系邮箱：</span>
-                                  <span className="order-cell-value">{order.customerEmail || '--'}</span>
+                                  <span className="order-cell-value domestic-order-email">{order.customerEmail || '--'}</span>
                                 </div>
                               </>
                             ) : (
                               <>
                                 <div>
                                   <span className="order-cell-label">联系邮箱：</span>
-                                  <span className="order-cell-value">{order.customerEmail || '--'}</span>
+                                  <span className="order-cell-value domestic-order-email">{order.customerEmail || '--'}</span>
                                 </div>
                                 <div>
                                   <span className="order-cell-label">换证城市：</span>
@@ -588,10 +611,15 @@ const DomesticLicenseOrderManagement: React.FC = () => {
                         <td>
                           <div className="order-status-cell">
                             <span
-                              className={`${statusTagClass(getDomesticOrderStatusValue(order))} order-list-status-tag`}
+                              className={`domestic-order-status domestic-order-status--${getDomesticOrderStatusValue(order)}`}
                             >
                               {getDomesticOrderStatusLabel(order)}
                             </span>
+                            {hasOrderMaterialsIssue(order) && (
+                              <div className="domestic-order-issue-reason" title={order.materialsIssueReason || '请在审核页补充具体要求'}>
+                                {order.materialsIssueReason || '待补充具体要求'}
+                              </div>
+                            )}
                             {order.logisticsCompany && order.trackingNumber && (
                               <div className="order-logistics-inline order-logistics-inline--status">
                                 <span>{order.logisticsCompany}</span>

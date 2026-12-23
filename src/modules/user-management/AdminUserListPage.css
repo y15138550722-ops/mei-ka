@@ -1,0 +1,65 @@
+.app-content:has(> .admin-users) { min-width: 0; }
+.admin-users { min-width: 0; padding: 0 24px 28px; background: #f5f7fb; min-height: 100vh; color: #303133; }
+.admin-users__breadcrumb { display: flex; gap: 12px; align-items: center; min-height: 60px; font-size: 14px; color: #606266; }
+.admin-users__breadcrumb span { color: #c0c4cc; }
+.admin-users__card { padding: 24px; background: white; border-radius: 8px; border: 1px solid #ebeef5; }
+.admin-users h1 { font-size: 22px; margin: 0 0 22px; font-weight: 600; color: #17191c; }
+.admin-users button { background: white; border: 1px solid #dcdfe6; border-radius: 4px; color: #606266; padding: 9px 18px; line-height: 20px; transition: background .15s; }
+.admin-users button:hover { background: #ecf5ff; border-color: #b3d8ff; color: #409eff; }
+.admin-users button:disabled { cursor: not-allowed; opacity: .45; }
+.admin-users button.primary { background: #1890ff; border-color: #1890ff; color: white; }
+.admin-users button.primary:hover { background: #46a6ff; }
+.admin-users input, .admin-users select { min-width: 0; height: 40px; border: 1px solid #dcdfe6; border-radius: 4px; padding: 0 12px; color: #606266; background: white; }
+.admin-users input::placeholder { color: #b4b8bf; }
+.admin-users input:focus, .admin-users select:focus { border-color: #409eff; }
+.admin-users button:focus-visible, .admin-users__table-wrap:focus-visible { outline: 2px solid #409eff; outline-offset: 2px; }
+.admin-users__filters { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; margin-bottom: 16px; }
+.admin-users__filters > input { width: 250px; }
+.admin-users__filters label { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.admin-users__filters label input { width: 280px; }
+.admin-users__filters select { width: 200px; }
+.admin-users__buttons { display: flex; flex-wrap: nowrap; gap: 12px; }
+.admin-users__buttons button { flex-shrink: 0; white-space: nowrap; }
+.admin-users__data-hint, .admin-users__hint { font-size: 12px; color: #909399; }
+.admin-users__data-hint { text-align: right; margin-bottom: 16px; }
+.admin-users__notice { padding: 10px 14px; background: #f0f9eb; color: #529b2e; margin-bottom: 16px; border-radius: 4px; }
+.admin-users__table-wrap { max-width: 100%; overflow-x: auto; }
+.admin-users table { width: 100%; min-width: 1440px; border-collapse: separate; border-spacing: 0; font-size: 13px; text-align: left; }
+.admin-users th { background: #f7f8fa; font-weight: 600; color: #303133; }
+.admin-users th, .admin-users td { padding: 15px 14px; white-space: nowrap; border-bottom: 1px solid #ebeef5; }
+.admin-users tbody tr:hover td { background: #f5f9ff; }
+.admin-users th:last-child, .admin-users td:last-child { position: sticky; right: 0; border-left: 1px solid #ebeef5; box-shadow: -6px 0 8px -8px #909399; }
+.admin-users td:last-child { background: white; }
+.admin-users th:last-child { background: #f7f8fa; }
+.admin-users .text { border: 0; background: none; padding: 0; color: #409eff; font-size: 13px; white-space: nowrap; }
+.admin-users button.admin-users__level-button { --level-color: #1d4ed8; --level-border: #bfdbfe; --level-bg: #eff6ff; padding: 3px 10px; border-color: var(--level-border); background: var(--level-bg); color: var(--level-color); font-size: 12px; white-space: nowrap; }
+.admin-users button.admin-users__level-button[data-level="二级代理商"] { --level-color: #15803d; --level-border: #bbf7d0; --level-bg: #f0fdf4; }
+.admin-users button.admin-users__level-button[data-level="三级代理商"] { --level-color: #b45309; --level-border: #fde68a; --level-bg: #fffbeb; }
+.admin-users button.admin-users__level-button[data-level="四级代理商"] { --level-color: #be185d; --level-border: #fbcfe8; --level-bg: #fdf2f8; }
+.admin-users button.admin-users__level-button[data-level="自营"] { --level-color: #7e22ce; --level-border: #e9d5ff; --level-bg: #faf5ff; }
+.admin-users button.admin-users__level-button[data-level="携程代理商"] { --level-color: #0e7490; --level-border: #a5f3fc; --level-bg: #ecfeff; }
+.admin-users button.admin-users__level-button:hover { border-color: var(--level-color); background: var(--level-color); color: white; }
+.admin-users .green { color: #67c23a; }
+.admin-users .orange { color: #e6a23c; }
+.admin-users .red { color: #f56c6c; }
+.admin-users__actions { display: flex; gap: 12px; }
+.admin-users .admin-users__empty { text-align: center; color: #909399; padding: 48px 20px; }
+.admin-users__pagination { display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; padding-top: 24px; font-size: 13px; }
+.admin-users__pagination button { padding: 4px 10px; border: 0; background: #f4f4f5; }
+.admin-users__pagination button.selected { background: #1890ff; color: white; }
+.admin-users__pagination select { height: 32px; }
+.admin-users__pagination input { width: 56px; height: 32px; text-align: center; padding: 0 4px; }
+.admin-users__dialog { margin: auto; width: min(540px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; border: 0; border-radius: 8px; color: #303133; box-shadow: 0 12px 48px #0003; }
+.admin-users__dialog::backdrop { background: #0006; }
+.admin-users__dialog-content { padding: 24px; }
+.admin-users__dialog header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.admin-users__dialog h2 { font-size: 18px; font-weight: 600; }
+.admin-users__dialog header button { border: 0; font-size: 24px; padding: 0 6px; }
+.admin-users__dialog form { display: grid; gap: 16px; }
+.admin-users__dialog form label { display: block; font-size: 14px; }
+.admin-users__dialog form input, .admin-users__dialog form select { display: block; width: 100%; margin-top: 6px; }
+.admin-users__dialog em { color: #f56c6c; }
+.admin-users__dialog footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.admin-users button.danger { color: white; background: #f56c6c; border-color: #f56c6c; }
+.admin-users__balance { font-size: 32px; margin: 18px 0; color: #409eff; }
+@media (max-width: 768px) { .admin-users { padding: 0 12px 20px; } .admin-users__card { padding: 16px; } .admin-users__filters { display: grid; } .admin-users__filters > input, .admin-users__filters label input, .admin-users__filters select { width: 100%; } .admin-users__filters label { display: grid; gap: 6px; } .admin-users__pagination { justify-content: flex-start; } }

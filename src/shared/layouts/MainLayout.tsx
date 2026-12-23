@@ -15,25 +15,43 @@ interface MainLayoutProps {
 const SIDEBAR_COLLAPSED_STORAGE_KEY = 'meika-sidebar-collapsed';
 
 const findActivePathKeys = (items: MenuItem[], pathname: string, ancestors: string[] = []): string[] => {
+  let bestMatch: string[] = [];
+  let bestPathLength = -1;
+
   for (const item of items) {
     const nextAncestors = [...ancestors, item.key];
     const matchesPath =
       !!item.path && (pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path)));
 
     if (matchesPath) {
-      return nextAncestors;
+      if (item.path!.length > bestPathLength) {
+        bestMatch = nextAncestors;
+        bestPathLength = item.path!.length;
+      }
     }
 
     if (item.children) {
       const childPath = findActivePathKeys(item.children, pathname, nextAncestors);
       if (childPath.length > 0) {
-        return childPath;
+        const childPathLength = findMenuPathLength(item.children, pathname);
+        if (childPathLength > bestPathLength) {
+          bestMatch = childPath;
+          bestPathLength = childPathLength;
+        }
       }
     }
   }
 
-  return [];
+  return bestMatch;
 };
+
+const findMenuPathLength = (items: MenuItem[], pathname: string): number =>
+  items.reduce((best, item) => {
+    const itemMatch = item.path && (pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path)))
+      ? item.path.length
+      : -1;
+    return Math.max(best, itemMatch, item.children ? findMenuPathLength(item.children, pathname) : -1);
+  }, -1);
 
 const getExpandedKeysForPath = (pathname: string) => findActivePathKeys(menuConfig, pathname).slice(0, -1);
 
@@ -54,6 +72,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
 
   const activePathKeys = useMemo(() => findActivePathKeys(menuConfig, location.pathname), [location.pathname]);
   const currentActiveKey = activePathKeys[activePathKeys.length - 1] || '';
+  const visibleMenuItems = location.pathname.startsWith('/business-platform')
+    ? menuConfig.filter(item => item.key === 'business-platform')
+    : menuConfig;
 
   const displayName = currentUser?.displayName || '管理员';
   const displayRole = currentUser?.role || '运营人员';
@@ -134,10 +155,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
   };
 
   const isActive = (item: MenuItem): boolean => {
-    if (item.path && location.pathname === item.path) return true;
-    if (item.path && location.pathname.startsWith(item.path) && item.path !== '/') return true;
-    if (item.children) return item.children.some(child => isActive(child));
-    return false;
+    return activePathKeys.includes(item.key);
   };
 
   const handleLogoutClick = () => {
@@ -161,6 +179,16 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
   const handleSwitchProductionClick = () => {
     setIsUserMenuOpen(false);
     navigate('/license-officer/orders/chinese-translation');
+  };
+
+  const handleSwitchBusinessPlatformClick = () => {
+    setIsUserMenuOpen(false);
+    navigate('/business-platform/dashboard');
+  };
+
+  const handleSwitchAdminClick = () => {
+    setIsUserMenuOpen(false);
+    navigate('/');
   };
 
   const renderFlyoutItems = (items: MenuItem[], depth = 0): React.ReactNode =>
@@ -342,7 +370,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
           </button>
         </div>
 
-        <nav className="sidebar-nav">{menuConfig.map(item => renderMenuItem(item))}</nav>
+        <nav className="sidebar-nav">{visibleMenuItems.map(item => renderMenuItem(item))}</nav>
 
         <div className="sidebar-footer">
           <div
@@ -390,6 +418,25 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
                 >
                   切换生产端
                 </button>
+                {location.pathname.startsWith('/business-platform') ? (
+                  <button
+                    type="button"
+                    className="sidebar-user-dropdown__item"
+                    onClick={handleSwitchAdminClick}
+                    role="menuitem"
+                  >
+                    切换管理端
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="sidebar-user-dropdown__item"
+                    onClick={handleSwitchBusinessPlatformClick}
+                    role="menuitem"
+                  >
+                    切换中台系统
+                  </button>
+                )}
                 <button
                   type="button"
                   className="sidebar-user-dropdown__item sidebar-user-dropdown__item--danger"

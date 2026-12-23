@@ -1245,6 +1245,128 @@
   object-fit: contain;
 }
 
+.agent-license-modal--translation {
+  width: min(100%, 1040px);
+  height: auto;
+  max-height: calc(100dvh - 48px);
+  border-radius: 16px;
+}
+
+.agent-license-modal--translation .agent-modal__header {
+  padding: 24px 28px 20px;
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.agent-license-modal--translation .agent-modal__header h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.agent-license-modal__subtitle {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.agent-license-modal--translation .agent-modal__content {
+  display: block;
+  min-height: 0;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.agent-license-modal--translation .agent-modal__header,
+.agent-license-modal--translation .agent-modal__footer {
+  flex-shrink: 0;
+}
+
+.agent-license-modal--translation .agent-license-modal__layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.agent-license-modal--translation .agent-license-modal__panel {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  overflow: visible;
+}
+
+.agent-license-modal--translation .agent-license-modal__panel h3 {
+  margin-bottom: 20px;
+}
+
+.agent-license-modal--translation .agent-license-modal__fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agent-license-modal--translation .agent-license-modal__fields div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.agent-license-modal--translation .agent-license-modal__fields span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.agent-license-modal--translation .agent-license-modal__fields strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.agent-license-modal--translation .agent-license-modal__photos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agent-license-modal--translation .agent-license-modal__photo {
+  gap: 12px;
+}
+
+.agent-license-modal--translation .agent-license-modal__photo figcaption {
+  text-align: left;
+  color: #475569;
+}
+
+.agent-license-modal--translation .agent-license-modal__photo div {
+  height: 220px;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.agent-license-modal--translation .agent-license-modal__photo img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+.agent-license-modal--translation .agent-modal__footer {
+  padding: 16px 28px;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 640px) {
+  .agent-license-modal--translation .agent-modal__header,
+  .agent-license-modal--translation .agent-modal__content,
+  .agent-license-modal--translation .agent-modal__footer {
+    padding: 16px;
+  }
+
+  .agent-license-modal--translation .agent-license-modal__fields,
+  .agent-license-modal--translation .agent-license-modal__photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .agent-order-main {
   display: flex;
   flex-direction: column;
@@ -1896,6 +2018,65 @@
   font-weight: 500;
 }
 
+.agent-image-notice {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid #f6c86f;
+  border-radius: 6px;
+  background: #fff8e6;
+  color: #5f430d;
+}
+
+.agent-image-notice__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.agent-image-notice__content p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.agent-image-notice__icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.agent-image-notice__confirmation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: #4b350d;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agent-image-notice__confirmation input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #d97706;
+  cursor: pointer;
+}
+
 .agent-checkout-submit {
   display: grid;
   gap: 16px;
@@ -1928,6 +2109,12 @@
 
 .agent-checkout-action:hover {
   filter: brightness(0.97);
+}
+
+.agent-checkout-action:disabled {
+  cursor: not-allowed;
+  filter: none;
+  opacity: 0.5;
 }
 
 .agent-checkout-action span {

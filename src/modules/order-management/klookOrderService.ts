@@ -46,6 +46,7 @@ export interface KlookOrder {
 
 const STORAGE_KEY = 'meika-klook-orders';
 const HELLO_STORAGE_KEY = 'meika-hello-orders';
+const CTRIP_STORAGE_KEY = 'meika-ctrip-orders';
 export const API_ORDER_DATA_CHANGED_EVENT = 'meika-api-orders-changed';
 const DEFAULT_LOCKED_PRICE = 289;
 const PRODUCTION_OPERATOR = '生产端';
@@ -638,6 +639,21 @@ const loadHelloOrders = (): KlookOrder[] => {
 
 let _klookOrders = loadKlookOrders();
 let _helloOrders = loadHelloOrders();
+const DEFAULT_CTRIP_ORDERS: KlookOrder[] = [
+  { orderId: 'CT202612020001', createdAt: '2026-12-02 10:20:00', updatedAt: '2026-12-02 10:20:00', productName: '驾照翻译国际认证件（小白本）', processType: '正常办理-普通配送', agentName: '携程', driverName: '张晓宁', driverNameLatin: 'ZHANGXIAONING', licenseNumber: '310101199208162345', licenseType: 'C1', recipientName: '张晓宁', recipientPhone: '13800001234', deliveryAddress: '上海市静安区', status: 'pending_review', lockedPrice: 289, logs: [] },
+  { orderId: 'CT202612010008', createdAt: '2026-12-01 16:35:12', updatedAt: '2026-12-01 16:35:12', productName: '驾照翻译国际认证件（小白本）', processType: '加急办理-顺丰配送', agentName: '携程', driverName: '陈一帆', driverNameLatin: 'CHENYIFAN', licenseNumber: '320501198710203456', licenseType: 'C2', recipientName: '陈一帆', recipientPhone: '13900005678', deliveryAddress: '江苏省苏州市工业园区', status: 'pending_production', lockedPrice: 329, logs: [] },
+  { orderId: 'CT202611300003', createdAt: '2026-11-30 09:18:43', updatedAt: '2026-11-30 15:02:11', productName: '驾照翻译国际认证件（小白本）', processType: '正常办理-普通配送', agentName: '携程', driverName: '林佳', driverNameLatin: 'LINJIA', licenseNumber: '440101199512014567', licenseType: 'C1', recipientName: '林佳', recipientPhone: '13700009876', deliveryAddress: '广东省广州市天河区', status: 'shipped', logisticsCompany: '顺丰速运', trackingNumber: 'SF202611300003', lockedPrice: 289, logs: [] },
+];
+const loadCtripOrders = () => {
+  try {
+    const raw = localStorage.getItem(CTRIP_STORAGE_KEY);
+    const orders = raw ? JSON.parse(raw) as KlookOrder[] : DEFAULT_CTRIP_ORDERS;
+    return orders.map(normalizeKlookOrder);
+  } catch {
+    return DEFAULT_CTRIP_ORDERS.map(cloneKlookOrder);
+  }
+};
+let _ctripOrders = loadCtripOrders();
 
 export const getKlookOrders = () => _klookOrders.map(cloneKlookOrder);
 
@@ -683,4 +699,14 @@ export const updateHelloOrder = (id: string, updates: Partial<KlookOrder>) => {
   });
 
   persistHelloOrders(_helloOrders);
+};
+
+export const getCtripOrders = () => _ctripOrders.map(cloneKlookOrder);
+export const getCtripOrderById = (id: string) => {
+  const order = _ctripOrders.find((item) => item.orderId === id);
+  return order ? cloneKlookOrder(order) : undefined;
+};
+export const updateCtripOrder = (id: string, updates: Partial<KlookOrder>) => {
+  _ctripOrders = _ctripOrders.map((order) => order.orderId === id ? normalizeKlookOrder({ ...order, ...updates, logs: updates.logs ? updates.logs.map(cloneKlookOrderLog) : order.logs.map(cloneKlookOrderLog) }) : order);
+  localStorage.setItem(CTRIP_STORAGE_KEY, JSON.stringify(_ctripOrders));
 };

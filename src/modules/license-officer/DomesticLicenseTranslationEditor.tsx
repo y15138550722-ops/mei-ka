@@ -13,6 +13,8 @@ import { formatBeijingTimestamp } from '../../shared/utils/dateTime';
 import { createProductionLog } from './productionActivity';
 import { resolveLocalImageSource } from '../../shared/utils/localImageStore';
 import { isProductionVisibleChineseTranslationOrder } from './productionOrderVisibility';
+import frenchLicenseTemplateUrl from '../../assets/domestic-license/france.docx?url';
+import { fillFrenchLicensePreview, isFrenchLicenseTranslation } from './frenchLicenseTranslation';
 import './ChineseTranslationOrders.css';
 
 type DocxPreviewStatus = 'loading' | 'ready' | 'error' | 'unavailable';
@@ -1044,11 +1046,14 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
   const [searchParams] = useSearchParams();
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [order] = useState(() => getOrderById(decodeURIComponent(orderId)));
+  const isFrenchOrder = isFrenchLicenseTranslation(order);
+  const templateSourceName = isFrenchOrder ? '法国.docx' : DOMESTIC_LICENSE_TEMPLATE_SOURCE_NAME;
   const isProductionVisibleOrder = Boolean(order && isProductionVisibleChineseTranslationOrder(order));
   const [previewStatus, setPreviewStatus] = useState<DocxPreviewStatus>(
     isProductionVisibleOrder ? 'loading' : 'unavailable',
   );
   const [previewHtml, setPreviewHtml] = useState('');
+  const [previewError, setPreviewError] = useState('');
   const [isEditing, setIsEditing] = useState(false);
 
   const handleBackToList = () => {
@@ -1074,10 +1079,19 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
 
     try {
       setPreviewStatus('loading');
+      setPreviewError('');
       setIsEditing(false);
-      const nextHtml = await buildDocxPreviewHtmlFromUrl(DOMESTIC_LICENSE_TEMPLATE_DOCX, {
-        title: DOMESTIC_LICENSE_TEMPLATE_SOURCE_NAME,
+      const nextHtml = await buildDocxPreviewHtmlFromUrl(isFrenchOrder ? frenchLicenseTemplateUrl : DOMESTIC_LICENSE_TEMPLATE_DOCX, {
+        title: templateSourceName,
+        preserveVerticalMerges: isFrenchOrder,
       });
+      if (isFrenchOrder && order) {
+        const translatedHtml = await fillFrenchLicensePreview(nextHtml, order);
+        if (cancelledRef?.cancelled) return;
+        setPreviewHtml(translatedHtml);
+        setPreviewStatus('ready');
+        return;
+      }
       const frontImageSource =
         (await resolveLocalImageSource(order?.domesticLicenseInfo?.frontPhoto)) ||
         DOMESTIC_LICENSE_MEDIA_TEMPLATE_IMAGE ||
@@ -1118,6 +1132,7 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
       }
 
       setPreviewHtml('');
+      setPreviewError(error instanceof Error ? error.message : '文档加载失败');
       setPreviewStatus('error');
       setIsEditing(false);
     }
@@ -1183,12 +1198,12 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
     pageClone.style.outlineOffset = '';
 
     return {
-      html: `<style>${styles}\n${PDF_EXPORT_BORDER_OVERRIDE}</style>${serializeElementAsXhtml(pageClone)}`,
+      html: `<style>${styles}\n${isFrenchOrder ? '.docx-export-pdf { box-shadow: none !important; }' : PDF_EXPORT_BORDER_OVERRIDE}</style>${serializeElementAsXhtml(pageClone)}`,
       height,
       name,
       width,
     };
-  }, [order]);
+  }, [order, isFrenchOrder]);
 
   const saveEditedPreview = useCallback(() => {
     const currentHtml = getCurrentPreviewHtml();
@@ -1318,8 +1333,8 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
       return (
         <div className="license-translation-docx-state" aria-live="polite">
           <div className="license-translation-docx-state__icon">WAIT</div>
-          <strong>订单尚未推送到生产端</strong>
-          <span>管理端审核通过后，生产端才会显示订单并开放导出操作。</span>
+          <strong>{order ? '订单尚未推送到生产端' : '当前浏览器未找到该订单'}</strong>
+          <span>{order ? '管理端审核通过后，生产端才会显示订单并开放导出操作。' : '订单保存在浏览器本地，请使用创建该订单的浏览器打开。'}</span>
         </div>
       );
     }
@@ -1329,7 +1344,7 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
         <div className="license-translation-docx-state" aria-live="polite">
           <div className="license-translation-docx-state__icon">DOCX</div>
           <strong>正在加载 Word 文档</strong>
-          <span>{DOMESTIC_LICENSE_TEMPLATE_SOURCE_NAME}</span>
+          <span>{templateSourceName}</span>
         </div>
       );
     }
@@ -1339,7 +1354,7 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
         <div className="license-translation-docx-state" aria-live="polite">
           <div className="license-translation-docx-state__icon">DOCX</div>
           <strong>文档加载失败</strong>
-          <span>请检查模板文件是否存在，或稍后重新加载。</span>
+          <span>{previewError || '请检查模板文件是否存在，或稍后重新加载。'}</span>
           <button type="button" className="license-translation-button license-translation-button--primary" onClick={() => loadDocxPreview()}>
             重新加载
           </button>
@@ -1350,7 +1365,7 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
     return (
       <iframe
         ref={iframeRef}
-        title={`${DOMESTIC_LICENSE_TEMPLATE_SOURCE_NAME} 预览`}
+        title={`${templateSourceName} 预览`}
         className="license-translation-docx-frame"
         srcDoc={previewHtml}
         onLoad={handlePreviewLoad}
@@ -1362,7 +1377,7 @@ const DomesticLicenseTranslationEditor: React.FC = () => {
     <main className="license-translation-export-modal license-translation-export-page" aria-label="导出订单文档页面">
       <header className="license-translation-export-modal__header">
         <div>
-          <strong>导出订单</strong>
+          <strong>导出订单 · {orderId}{isFrenchOrder ? ' · 法国驾照翻译件' : ''}</strong>
         </div>
       </header>
 

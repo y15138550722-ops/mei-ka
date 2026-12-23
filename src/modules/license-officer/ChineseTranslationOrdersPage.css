@@ -1,0 +1,489 @@
+/* Scoped to the domestic-license production list; shared pages keep their styles. */
+.license-translation-page--chinese-orders {
+  padding: 24px 28px 32px;
+  background: #f6f8fc;
+}
+
+.license-translation-page--chinese-orders .license-translation-topbar {
+  min-height: 60px;
+  margin-bottom: 20px;
+}
+
+.chinese-orders-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.chinese-orders-title h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.chinese-orders-title > span {
+  padding: 3px 9px;
+  border: 1px solid #dce6f8;
+  border-radius: 5px;
+  background: #edf3ff;
+  color: #4a6b9f;
+  font-size: 12px;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter,
+.license-translation-page--chinese-orders .license-translation-card {
+  border-color: #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(30, 50, 80, 0.025);
+}
+
+.license-translation-page--chinese-orders .license-translation-filter {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px 20px;
+  padding: 20px 22px 22px;
+  margin-bottom: 20px;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter label > span {
+  color: #526075;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter input,
+.license-translation-page--chinese-orders .license-translation-filter select {
+  height: 40px;
+  border-color: #dce3ed;
+  border-radius: 7px;
+  color: #25354c;
+  font-size: 13px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter input:hover,
+.license-translation-page--chinese-orders .license-translation-filter select:hover:not(:disabled) {
+  border-color: #9db9df;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter input:focus-visible,
+.license-translation-page--chinese-orders .license-translation-filter select:focus-visible {
+  outline: none;
+  border-color: #5488ed;
+  box-shadow: 0 0 0 3px #eaf1ff;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter select:disabled {
+  background: #f6f8fb;
+  color: #9aa5b5;
+  cursor: not-allowed;
+}
+
+.license-translation-page--chinese-orders .license-translation-filter__actions {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.license-translation-page--chinese-orders .license-translation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.license-translation-page--chinese-orders .license-translation-button:hover:not(:disabled) {
+  border-color: #98b7e6;
+  background: #f3f7ff;
+}
+
+.license-translation-page--chinese-orders .license-translation-button--primary {
+  min-width: 88px;
+  box-shadow: 0 2px 4px #2563eb1a;
+}
+
+.license-translation-page--chinese-orders .license-translation-button--primary:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs {
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom-color: #e9eef5;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__list {
+  gap: 6px;
+  padding: 2px;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__item {
+  flex-shrink: 0;
+  height: 36px;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  color: #657289;
+  font-size: 13px;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__item:hover {
+  background: #f4f7fc;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__item strong {
+  min-width: 22px;
+  height: 20px;
+  margin: 0;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #edf1f6;
+  color: #748197;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__item--active {
+  background: #edf3ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__item--active strong {
+  background: #dbe8ff;
+  color: #2563eb;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-tabs__export {
+  height: 34px;
+  margin: 0;
+  border-color: #dce3ed;
+  background: #ffffff;
+  color: #4d607a;
+}
+
+.license-translation-page--chinese-orders .license-translation-table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f4f7fb;
+}
+
+.chinese-orders-scroll-hint {
+  display: none;
+  padding: 9px 16px;
+  border-bottom: 1px solid #eef2f7;
+  background: #fbfcfe;
+  color: #7b899d;
+  font-size: 12px;
+}
+
+.license-translation-page--chinese-orders .license-translation-table-wrap:focus-visible {
+  outline: 2px solid #8aaff4;
+  outline-offset: -2px;
+}
+
+.license-translation-page--chinese-orders .license-translation-table {
+  min-width: 980px;
+}
+
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(1) { width: 4.5%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(2) { width: 14%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(3) { width: 15%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(4) { width: 19.5%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(5) { width: 20%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(6) { width: 12%; }
+.license-translation-page--chinese-orders .license-translation-table th:nth-child(7) { width: 15%; }
+
+.license-translation-page--chinese-orders .license-translation-table th {
+  height: 44px;
+  padding: 0 12px;
+  background: #f7f9fc;
+  color: #748197;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.license-translation-page--chinese-orders .license-translation-table td {
+  padding: 16px 12px;
+  border-top-color: #eef2f7;
+  background: #ffffff;
+  font-size: 13px;
+  line-height: 1.6;
+  transition: background 120ms ease;
+}
+
+.license-translation-page--chinese-orders .license-translation-table tbody tr:hover td {
+  background: #f9fbff;
+}
+
+.license-translation-page--chinese-orders .license-translation-table th:first-child,
+.license-translation-page--chinese-orders .license-translation-table td:first-child {
+  color: #94a3b8;
+  text-align: center;
+}
+
+.license-translation-page--chinese-orders .license-translation-table th:last-child,
+.license-translation-page--chinese-orders .license-translation-table td:last-child:not([colspan]) {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  box-shadow: -5px 0 8px -6px #91a3bf66;
+}
+
+.license-translation-page--chinese-orders .license-translation-info {
+  gap: 7px;
+}
+
+.chinese-order-number {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.chinese-order-number > span {
+  color: #7b899d;
+  font-size: 12px;
+}
+
+.chinese-order-number .license-translation-order-id {
+  color: #315b94;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chinese-order-number__time-label {
+  margin-top: 8px;
+}
+
+.chinese-order-number time {
+  color: #748197;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.license-translation-page--chinese-orders .license-translation-order-product > span {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.license-translation-page--chinese-orders .license-translation-process-pill {
+  height: auto;
+  min-height: 23px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.chinese-order-info-item {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  line-height: 1.65;
+}
+
+.chinese-order-info-item__label {
+  color: #7b899d;
+  font-size: 12px;
+}
+
+.chinese-order-info-item__value {
+  color: #4b5b72;
+  overflow-wrap: anywhere;
+}
+
+.chinese-order-info-item--primary .chinese-order-info-item__value {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chinese-order-info-item--email {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+}
+
+.license-translation-page--chinese-orders .license-translation-status {
+  width: auto;
+  min-width: 64px;
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-row {
+  gap: 5px;
+}
+
+.license-translation-page--chinese-orders .license-translation-status-info-button {
+  width: 17px;
+  height: 17px;
+  background: #edf1f7;
+  color: #75849b;
+  box-shadow: none;
+  font-size: 10px;
+}
+
+.license-translation-page--chinese-orders .license-translation-flow-popover {
+  left: auto;
+  right: -20px;
+  padding: 14px 16px;
+  border-color: #dce5f3;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px #22375524;
+}
+
+.license-translation-page--chinese-orders .license-translation-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button {
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 2px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--view,
+.license-translation-page--chinese-orders .license-translation-action-button--reship,
+.license-translation-page--chinese-orders .license-translation-action-button--danger {
+  grid-column: 1 / -1;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--view {
+  background: #f0f4fa;
+  color: #526b8c;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--orange {
+  background: #edf3ff;
+  color: #2563eb;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--orange:only-of-type,
+.license-translation-page--chinese-orders .license-translation-action-button--view + .license-translation-action-button--orange:nth-last-child(2) {
+  grid-column: 1 / -1;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--danger {
+  color: #b96969;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button:hover {
+  background: #e2ebfc;
+  opacity: 1;
+}
+
+.license-translation-page--chinese-orders .license-translation-action-button--danger:hover {
+  background: #fff0f0;
+  color: #dc2626;
+}
+
+.license-translation-page--chinese-orders .license-translation-card .pagination {
+  min-height: 64px;
+  padding: 14px 20px;
+  background: #fbfcfe;
+}
+
+.chinese-orders-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 16px;
+}
+
+.chinese-orders-empty strong {
+  color: #526075;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chinese-orders-empty > span {
+  color: #8a96a9;
+  font-size: 12px;
+}
+
+@media (max-width: 1270px) {
+  .chinese-orders-scroll-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 1100px) {
+  .license-translation-page--chinese-orders {
+    padding: 20px;
+  }
+
+  .license-translation-page--chinese-orders .license-translation-status-tabs {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .license-translation-page--chinese-orders .license-translation-status-tabs__item {
+    gap: 5px;
+    padding: 0 8px;
+  }
+
+  .license-translation-page--chinese-orders .license-translation-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .license-translation-page--chinese-orders .license-translation-card .pagination {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .license-translation-page--chinese-orders .pagination__controls {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .license-translation-page--chinese-orders {
+    padding: 16px 12px;
+  }
+
+  .license-translation-page--chinese-orders .license-translation-breadcrumb {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+
+  .chinese-orders-title h1 {
+    font-size: 21px;
+  }
+
+  .license-translation-page--chinese-orders .license-translation-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .license-translation-page--chinese-orders .license-translation-filter__actions > button {
+    flex: 1;
+  }
+}

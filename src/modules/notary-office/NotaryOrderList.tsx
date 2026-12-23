@@ -6,6 +6,8 @@ import { useTranslation } from '../../shared/i18n/config';
 import {
   getNotaryOfficeOrders,
   syncNotaryOfficeCompletionToManagement,
+  syncNotaryOfficeRejectionToExternalOrder,
+  syncNotaryOfficeRejectionToManagement,
   updateNotaryOfficeOrder,
 } from '../../services/notaryOfficeOrderService';
 import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagination';
@@ -14,6 +16,7 @@ import { formatBeijingTimestamp } from '../../shared/utils/dateTime';
 import { resolveLocalImageSource } from '../../shared/utils/localImageStore';
 import { getLanguageOptionsForProduct } from '../../shared/utils/notaryLanguageOptions';
 import { getProcessTypeTone } from '../../shared/utils/productProcessType';
+import './NotaryOrderList.css';
 
 const NOTARY_SOURCE_STATUSES: OrderStatus[] = [
   'pending_review',
@@ -28,6 +31,14 @@ const NOTARY_VISIBLE_STATUSES: OrderStatus[] = [
   'in_production',
   'completed',
   'rejected',
+];
+
+const NOTARY_STATUS_LABELS: Array<{ label: string; value: OrderStatus | '' }> = [
+  { label: '全部', value: '' },
+  { label: '待审核', value: 'pending_review' },
+  { label: '认证中', value: 'in_production' },
+  { label: '已办结', value: 'completed' },
+  { label: '已驳回', value: 'rejected' },
 ];
 
 const NOTARY_PRODUCT_OPTIONS = ['公证单号', '公证双号', '公证海牙单号', '公证海牙双号'];
@@ -69,20 +80,6 @@ const NOTARY_PRIORITY_LABELS: Record<ProcessType, string> = {
   priority: '优先办理',
   normal: '正常办理',
 };
-
-const NOTARY_PRIORITY_TAG_CLASSES: Record<ProcessType, string> = {
-  urgent: 'tag tag--warning',
-  priority: 'tag tag--processing',
-  normal: 'tag tag--inactive',
-};
-
-const NOTARY_PRIORITY_SORT_ORDER: Record<ProcessType, number> = {
-  urgent: 0,
-  priority: 1,
-  normal: 2,
-};
-
-const NOTARY_PRODUCTION_DOWNLOAD_PATTERN = /下载制作文件|制作并下载/;
 
 const getCurrentTimestamp = () => formatBeijingTimestamp();
 
@@ -218,19 +215,19 @@ const getNotaryOrderPriority = (order: Order): ProcessType => getProcessTypeTone
 
 const getNotaryOrderPriorityLabel = (order: Order) => NOTARY_PRIORITY_LABELS[getNotaryOrderPriority(order)];
 
-const getNotaryOrderPriorityTagClass = (order: Order) =>
-  NOTARY_PRIORITY_TAG_CLASSES[getNotaryOrderPriority(order)] || 'tag tag--inactive';
-
 const getNotaryOrderPushTimeValue = (order: Order) => {
   const submissionLog = order.logs.find((log) => /送审至|公证处已接收|推送至/.test(log.action) && log.time?.trim());
 
   return submissionLog?.time?.trim() || order.createdAt?.trim() || order.updatedAt?.trim() || '';
 };
 
-const getNotaryOrderSortValue = (order: Order) => ({
-  priorityValue: NOTARY_PRIORITY_SORT_ORDER[getNotaryOrderPriority(order)],
-  pushTimeValue: getNotaryOrderPushTimeValue(order),
-});
+const getNotaryOrderDestination = (order: Order) =>
+  order.useCountry?.trim() ||
+  order.domesticLicenseInfo?.foreignCountry?.trim() ||
+  (order.language ? NOTARY_LANGUAGE_COUNTRY_MAP[order.language] : '') ||
+  '';
+
+const getNotaryOrderPushDate = (order: Order) => getNotaryOrderPushTimeValue(order).slice(0, 10);
 
 const getNotaryStatusTagClass = (status: OrderStatus) => {
   const map: Record<OrderStatus, string> = {
@@ -266,9 +263,6 @@ const getRejectReason = (order: Order) => {
   return parts.length > 1 ? parts.slice(1).join('：').trim() || rejectLog.action : rejectLog.action;
 };
 
-const hasDownloadedProductionFile = (order: Order) =>
-  order.logs.some((log) => NOTARY_PRODUCTION_DOWNLOAD_PATTERN.test(log.action));
-
 const NotaryOrderList: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -279,15 +273,24 @@ const NotaryOrderList: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<OrderStatus | ''>(currentQueryStatus);
   const [filterProduct, setFilterProduct] = useState('');
   const [filterLanguage, setFilterLanguage] = useState('');
+  const [filterDestination, setFilterDestination] = useState('');
+  const [filterPushDateFrom, setFilterPushDateFrom] = useState('');
+  const [filterPushDateTo, setFilterPushDateTo] = useState('');
   const [filterPriority, setFilterPriority] = useState<ProcessType | ''>('');
   const [filterName, setFilterName] = useState('');
   const [appliedFilterProduct, setAppliedFilterProduct] = useState('');
   const [appliedFilterLanguage, setAppliedFilterLanguage] = useState('');
+  const [appliedFilterDestination, setAppliedFilterDestination] = useState('');
+  const [appliedFilterPushDateFrom, setAppliedFilterPushDateFrom] = useState('');
+  const [appliedFilterPushDateTo, setAppliedFilterPushDateTo] = useState('');
   const [appliedFilterPriority, setAppliedFilterPriority] = useState<ProcessType | ''>('');
   const [appliedFilterName, setAppliedFilterName] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [selectedOrderIds, setSelectedOrderIds] = useState<string[]>([]);
+  const [rejectingOrderId, setRejectingOrderId] = useState('');
+  const [rejectReason, setRejectReason] = useState('');
+  const [dateRangeError, setDateRangeError] = useState('');
 
   const selectAllCheckboxRef = useRef<HTMLInputElement | null>(null);
 
@@ -298,9 +301,7 @@ const NotaryOrderList: React.FC = () => {
 
   const notaryOrders = useMemo(
     () =>
-      allOrders.filter(
-        (order) => order.productCategory === 'notary' && NOTARY_SOURCE_STATUSES.includes(order.status),
-      ),
+      allOrders.filter((order) => order.productCategory === 'notary' && NOTARY_SOURCE_STATUSES.includes(order.status)),
     [allOrders],
   );
   const languageOptions = useMemo(
@@ -321,7 +322,11 @@ const NotaryOrderList: React.FC = () => {
       if (filterStatus && getNotaryVisibleStatus(order.status) !== filterStatus) return false;
       if (appliedFilterProduct && order.productName !== appliedFilterProduct) return false;
       if (appliedFilterProduct && appliedFilterLanguage && order.language !== appliedFilterLanguage) return false;
+      if (appliedFilterDestination && getNotaryOrderDestination(order) !== appliedFilterDestination) return false;
       if (appliedFilterPriority && getNotaryOrderPriority(order) !== appliedFilterPriority) return false;
+      const pushDate = getNotaryOrderPushDate(order);
+      if (appliedFilterPushDateFrom && (!pushDate || pushDate < appliedFilterPushDateFrom)) return false;
+      if (appliedFilterPushDateTo && (!pushDate || pushDate > appliedFilterPushDateTo)) return false;
 
       if (trimmedName) {
         const searchableKeyword = [
@@ -343,24 +348,18 @@ const NotaryOrderList: React.FC = () => {
     });
 
     return [...nextOrders].sort((left, right) => {
-      const leftSortValue = getNotaryOrderSortValue(left);
-      const rightSortValue = getNotaryOrderSortValue(right);
-
-      if (leftSortValue.priorityValue !== rightSortValue.priorityValue) {
-        return leftSortValue.priorityValue - rightSortValue.priorityValue;
-      }
-
-      if (leftSortValue.pushTimeValue !== rightSortValue.pushTimeValue) {
-        if (!leftSortValue.pushTimeValue) return 1;
-        if (!rightSortValue.pushTimeValue) return -1;
-        return leftSortValue.pushTimeValue.localeCompare(rightSortValue.pushTimeValue);
-      }
-
-      return left.orderId.localeCompare(right.orderId);
+      const leftPushTime = getNotaryOrderPushTimeValue(left);
+      const rightPushTime = getNotaryOrderPushTimeValue(right);
+      if (!leftPushTime) return rightPushTime ? 1 : right.orderId.localeCompare(left.orderId);
+      if (!rightPushTime) return -1;
+      return rightPushTime.localeCompare(leftPushTime) || right.orderId.localeCompare(left.orderId);
     });
   }, [
     appliedFilterLanguage,
     appliedFilterName,
+    appliedFilterDestination,
+    appliedFilterPushDateFrom,
+    appliedFilterPushDateTo,
     appliedFilterPriority,
     appliedFilterProduct,
     filterStatus,
@@ -422,7 +421,7 @@ const NotaryOrderList: React.FC = () => {
   }, [activeBatchStatus, allOrders]);
 
   const showRejectReasonColumn = filterStatus === 'rejected';
-  const orderTableColumnCount = 7 + (showRejectReasonColumn ? 1 : 0) + (showBatchSelection ? 1 : 0);
+  const orderTableColumnCount = 6 + (showRejectReasonColumn ? 1 : 0) + (showBatchSelection ? 1 : 0);
 
   const applyOrderPatches = (patches: Record<string, Partial<Order>>) => {
     const failedUpdates: string[] = [];
@@ -597,23 +596,67 @@ const NotaryOrderList: React.FC = () => {
   };
 
   const handleSearch = () => {
+    if (filterPushDateFrom && filterPushDateTo && filterPushDateFrom > filterPushDateTo) {
+      setDateRangeError('开始日期不能晚于结束日期');
+      return;
+    }
+    setDateRangeError('');
     setAppliedFilterProduct(filterProduct);
     setAppliedFilterLanguage(filterProduct ? filterLanguage : '');
+    setAppliedFilterDestination(filterDestination);
+    setAppliedFilterPushDateFrom(filterPushDateFrom);
+    setAppliedFilterPushDateTo(filterPushDateTo);
     setAppliedFilterPriority(filterPriority);
     setAppliedFilterName(filterName);
     setCurrentPage(1);
   };
 
   const handleReset = () => {
+    setDateRangeError('');
     setFilterProduct('');
     setFilterLanguage('');
+    setFilterDestination('');
+    setFilterPushDateFrom('');
+    setFilterPushDateTo('');
     setFilterPriority('');
     setFilterName('');
     setAppliedFilterProduct('');
     setAppliedFilterLanguage('');
+    setAppliedFilterDestination('');
+    setAppliedFilterPushDateFrom('');
+    setAppliedFilterPushDateTo('');
     setAppliedFilterPriority('');
     setAppliedFilterName('');
     setCurrentPage(1);
+  };
+
+  const removeAppliedFilter = (key: 'product' | 'language' | 'priority' | 'destination' | 'keyword' | 'date') => {
+    if (key === 'product') {
+      setFilterProduct('');
+      setFilterLanguage('');
+      setAppliedFilterProduct('');
+      setAppliedFilterLanguage('');
+    } else if (key === 'language') {
+      setFilterLanguage('');
+      setAppliedFilterLanguage('');
+    } else if (key === 'priority') {
+      setFilterPriority('');
+      setAppliedFilterPriority('');
+    } else if (key === 'destination') {
+      setFilterDestination('');
+      setAppliedFilterDestination('');
+    } else if (key === 'keyword') {
+      setFilterName('');
+      setAppliedFilterName('');
+    } else {
+      setFilterPushDateFrom('');
+      setFilterPushDateTo('');
+      setAppliedFilterPushDateFrom('');
+      setAppliedFilterPushDateTo('');
+    }
+    setCurrentPage(1);
+    setSelectedOrderIds([]);
+    setDateRangeError('');
   };
 
   const handleProduceAndDownload = async (orderId: string) => {
@@ -660,6 +703,44 @@ const NotaryOrderList: React.FC = () => {
         completedAt,
       },
     );
+  };
+
+  const handleRejectOrder = () => {
+    const targetOrder = allOrders.find((order) => order.orderId === rejectingOrderId);
+    const reason = rejectReason.trim();
+    if (!targetOrder || !reason) return;
+
+    const rejectedAt = getCurrentTimestamp();
+    const rejectedPatch: Partial<Order> = {
+      status: 'rejected',
+      rejectReason: reason,
+      remark: reason,
+      updatedAt: rejectedAt,
+      logs: [
+        ...targetOrder.logs,
+        {
+          time: rejectedAt,
+          operator: '公证专员',
+          action: `公证处审核驳回：${reason}`,
+        },
+      ],
+    };
+    const rejectedOrder = { ...targetOrder, ...rejectedPatch } as Order;
+
+    applyOrderPatches({ [targetOrder.orderId]: rejectedPatch });
+    syncNotaryOfficeRejectionToManagement(rejectedOrder, {
+      rejectReason: reason,
+      operator: '公证专员',
+      rejectedAt,
+    });
+    syncNotaryOfficeRejectionToExternalOrder(rejectedOrder, {
+      rejectReason: reason,
+      operator: '公证专员',
+      rejectedAt,
+    });
+    setSelectedOrderIds((prev) => prev.filter((orderId) => orderId !== targetOrder.orderId));
+    setRejectingOrderId('');
+    setRejectReason('');
   };
 
   const handleToggleOrderSelection = (orderId: string) => {
@@ -760,11 +841,7 @@ const NotaryOrderList: React.FC = () => {
   }, [notaryOrders]);
 
   const statusTabs: Array<{ label: string; value: OrderStatus | '' }> = [
-    { label: t('common.all'), value: '' },
-    { label: t('order.status.pending_review'), value: 'pending_review' },
-    { label: t('order.status.in_production'), value: 'in_production' },
-    { label: t('order.status.completed'), value: 'completed' },
-    { label: t('order.status.rejected'), value: 'rejected' },
+    ...NOTARY_STATUS_LABELS,
   ];
 
   const activeFilterCount = [
@@ -772,7 +849,28 @@ const NotaryOrderList: React.FC = () => {
     appliedFilterProduct ? appliedFilterLanguage : '',
     appliedFilterPriority,
     appliedFilterName.trim(),
+    appliedFilterDestination,
+    appliedFilterPushDateFrom,
+    appliedFilterPushDateTo,
   ].filter(Boolean).length;
+
+  const appliedFilterChips = [
+    ...(appliedFilterProduct ? [{ key: 'product' as const, label: `产品：${appliedFilterProduct}` }] : []),
+    ...(appliedFilterLanguage ? [{ key: 'language' as const, label: `语言：${appliedFilterLanguage}` }] : []),
+    ...(appliedFilterPriority ? [{ key: 'priority' as const, label: `优先级：${NOTARY_PRIORITY_LABELS[appliedFilterPriority]}` }] : []),
+    ...(appliedFilterDestination ? [{ key: 'destination' as const, label: `目的地：${appliedFilterDestination}` }] : []),
+    ...(appliedFilterName.trim() ? [{ key: 'keyword' as const, label: `关键字：${appliedFilterName.trim()}` }] : []),
+    ...(appliedFilterPushDateFrom || appliedFilterPushDateTo
+      ? [{ key: 'date' as const, label: `送审日期：${appliedFilterPushDateFrom || '不限'} 至 ${appliedFilterPushDateTo || '不限'}` }]
+      : []),
+  ];
+
+  const hasAppliedFilters = appliedFilterChips.length > 0;
+
+  const destinationOptions = useMemo(
+    () => Array.from(new Set(notaryOrders.map(getNotaryOrderDestination).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'zh-CN')),
+    [notaryOrders],
+  );
 
   return (
     <div className="app-main animate-fadeIn order-list-page notary-order-list-page">
@@ -796,12 +894,31 @@ const NotaryOrderList: React.FC = () => {
             </div>
             <div className="order-filter-panel__summary">
               <span className="order-filter-panel__summary-main">共 {filteredOrders.length} 条结果</span>
-              <span>{activeFilterCount > 0 ? `已启用 ${activeFilterCount} 项筛选` : '当前未启用筛选条件'}</span>
+              <span>{filterStatus ? `当前状态：${NOTARY_STATUS_LABELS.find((item) => item.value === filterStatus)?.label || ''}` : '当前状态：全部'}</span>
+              <span>{hasAppliedFilters ? `已生效 ${activeFilterCount} 项筛选` : '当前未启用筛选条件'}</span>
             </div>
           </div>
 
-          <div className="order-filter-grid">
-            <div className="form-group order-filter-field">
+          {appliedFilterChips.length > 0 && (
+            <div className="notary-order-filter-chips" aria-label="已生效筛选条件">
+              {appliedFilterChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className="notary-order-filter-chip"
+                  aria-label={`移除${chip.label}`}
+                  onClick={() => removeAppliedFilter(chip.key)}
+                >
+                  <span>{chip.label}</span>
+                  <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              <button type="button" className="notary-order-filter-clear" onClick={handleReset}>清除全部筛选</button>
+            </div>
+          )}
+
+          <div className="order-filter-grid notary-order-filter-grid">
+            <div className="form-group order-filter-field notary-filter-field--product">
               <label className="form-label">产品</label>
               <select className="form-select" value={filterProduct} onChange={(event) => setFilterProduct(event.target.value)}>
                 <option value="">{t('common.all')}</option>
@@ -813,7 +930,31 @@ const NotaryOrderList: React.FC = () => {
               </select>
             </div>
 
-            <div className="form-group order-filter-field">
+            <div className="form-group order-filter-field notary-filter-field--priority">
+              <label className="form-label">优先级</label>
+              <select
+                className="form-select"
+                value={filterPriority}
+                onChange={(event) => setFilterPriority(event.target.value as ProcessType | '')}
+              >
+                <option value="">{t('common.all')}</option>
+                {NOTARY_PRIORITY_OPTIONS.map((priority) => (
+                  <option key={priority.value} value={priority.value}>
+                    {priority.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group order-filter-field notary-filter-field--destination">
+              <label className="form-label">目的地国家</label>
+              <select className="form-select" value={filterDestination} onChange={(event) => setFilterDestination(event.target.value)}>
+                <option value="">{t('common.all')}</option>
+                {destinationOptions.map((country) => <option key={country} value={country}>{country}</option>)}
+              </select>
+            </div>
+
+            <div className="form-group order-filter-field notary-filter-field--language">
               <label className="form-label">语言</label>
               <select
                 className="form-select"
@@ -830,33 +971,29 @@ const NotaryOrderList: React.FC = () => {
               </select>
             </div>
 
-            <div className="form-group order-filter-field">
-              <label className="form-label">优先级</label>
-              <select
-                className="form-select"
-                value={filterPriority}
-                onChange={(event) => setFilterPriority(event.target.value as ProcessType | '')}
-              >
-                <option value="">{t('common.all')}</option>
-                {NOTARY_PRIORITY_OPTIONS.map((priority) => (
-                  <option key={priority.value} value={priority.value}>
-                    {priority.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="form-group order-filter-field notary-order-list__name-filter">
+            <div className="form-group order-filter-field notary-order-list__name-filter notary-filter-field--keyword">
               <label className="form-label">关键字</label>
               <input
                 className="form-input"
                 value={filterName}
                 placeholder="请输入姓名、身份证号、手机号"
                 onChange={(event) => setFilterName(event.target.value)}
+                onKeyDown={(event) => { if (event.key === 'Enter') handleSearch(); }}
+                aria-label="按姓名、证件号或手机号搜索"
               />
             </div>
 
-            <div className="order-filter-actions order-filter-actions--inline notary-order-list__filter-actions">
+            <div className="order-filter-field order-filter-field--span-2 notary-filter-field--date">
+              <label className="form-label">送审日期</label>
+              <div className="order-filter-range">
+                <input className="form-input" type="date" aria-label="送审开始日期" value={filterPushDateFrom} onChange={(event) => { setFilterPushDateFrom(event.target.value); setDateRangeError(''); }} />
+                <span>至</span>
+                <input className="form-input" type="date" aria-label="送审结束日期" value={filterPushDateTo} onChange={(event) => { setFilterPushDateTo(event.target.value); setDateRangeError(''); }} />
+              </div>
+              {dateRangeError && <span className="notary-order-filter-error" role="alert">{dateRangeError}</span>}
+            </div>
+
+            <div className="order-filter-actions order-filter-actions--inline notary-order-list__filter-actions notary-filter-field--actions">
               <button type="button" className="btn btn--primary" onClick={handleSearch}>
                 搜索
               </button>
@@ -871,21 +1008,24 @@ const NotaryOrderList: React.FC = () => {
           <div className="order-list-card__tabs-row">
             <div className="tabs order-list-tabs">
               {statusTabs.map((tab) => (
-                <div
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={filterStatus === tab.value}
                   key={tab.value || 'all'}
                   className={`tabs__item ${filterStatus === tab.value ? 'tabs__item--active' : ''}`}
                   onClick={() => handleStatusChange(tab.value)}
                 >
                   {tab.label}
                   <span className="order-list-tabs__count">{statusCounts[tab.value || ''] || 0}</span>
-                </div>
+                </button>
               ))}
             </div>
 
             {filterStatus === 'in_production' && (
               <div className="order-list-tabs__action notary-order-list__batch-action">
                 <span className="notary-order-list__batch-summary">
-                  已选择 <strong>{selectedOrders.length}</strong> 条制作中订单
+                  已选择 <strong>{selectedOrders.length}</strong> 条认证中订单
                 </span>
                 <button
                   type="button"
@@ -893,7 +1033,7 @@ const NotaryOrderList: React.FC = () => {
                   disabled={selectedOrders.length === 0}
                   onClick={handleBatchMarkCompleted}
                 >
-                  批量制作完成
+                  批量办结
                 </button>
               </div>
             )}
@@ -903,11 +1043,10 @@ const NotaryOrderList: React.FC = () => {
             <table className="data-table order-list-table notary-order-list-table">
               <colgroup>
                 {showBatchSelection && <col className="notary-order-list-table__col--selection" />}
-                <col className="notary-order-list-table__col--sequence" />
-                <col className="notary-order-list-table__col--product" />
-                <col className="notary-order-list-table__col--license" />
-                <col className="notary-order-list-table__col--delivery" />
-                <col className="notary-order-list-table__col--priority" />
+                <col className="notary-office-list-table__col--order" />
+                <col className="notary-office-list-table__col--date" />
+                <col className="notary-office-list-table__col--type" />
+                <col className="notary-office-list-table__col--country" />
                 {showRejectReasonColumn && <col className="notary-order-list-table__col--reject" />}
                 <col className="notary-order-list-table__col--status" />
                 <col className="notary-order-list-table__col--actions" />
@@ -926,11 +1065,10 @@ const NotaryOrderList: React.FC = () => {
                       />
                     </th>
                   )}
-                  <th style={{ width: 60 }}>序号</th>
-                  <th>产品</th>
-                  <th>{t('notary.field.licenseInfo')}</th>
-                  <th>收货信息</th>
-                  <th>优先级</th>
+                  <th>订单信息</th>
+                  <th>送审日期</th>
+                  <th>认证类型</th>
+                  <th>目的地国家</th>
                   {showRejectReasonColumn && <th style={{ minWidth: '240px' }}>驳回原因</th>}
                   <th>{t('order.field.status')}</th>
                   <th>{t('common.operate')}</th>
@@ -941,12 +1079,20 @@ const NotaryOrderList: React.FC = () => {
                 {paginatedOrders.length === 0 ? (
                   <tr>
                     <td colSpan={orderTableColumnCount} className="empty-state">
-                      <div className="empty-state__icon">暂无</div>
-                      <div className="empty-state__text">{t('common.noData')}</div>
+                      <div className="notary-order-empty-state">
+                        <div className="notary-order-empty-state__icon" aria-hidden="true">⌕</div>
+                        <h3>{hasAppliedFilters ? '没有找到符合条件的订单' : `${NOTARY_STATUS_LABELS.find((item) => item.value === filterStatus)?.label || '当前状态'}暂无订单`}</h3>
+                        <p>{hasAppliedFilters ? '请调整筛选条件，或清除筛选后重试。' : '切换订单状态或公证类型后可查看其他订单。'}</p>
+                        {hasAppliedFilters ? (
+                          <button type="button" className="btn btn--secondary" onClick={handleReset}>重置筛选</button>
+                        ) : (
+                          <button type="button" className="btn btn--secondary" onClick={() => handleStatusChange('')}>查看全部订单</button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ) : (
-                  paginatedOrders.map((order, index) => {
+                  paginatedOrders.map((order) => {
                     const visibleStatus = getNotaryVisibleStatus(order.status);
 
                     return (
@@ -962,79 +1108,29 @@ const NotaryOrderList: React.FC = () => {
                           </td>
                         )}
 
-                        <td>{(currentPage - 1) * pageSize + index + 1}</td>
+                        <td>
+                          <div className="notary-order-list__order-id" title={order.orderId}>{order.orderId}</div>
+                        </td>
 
                         <td>
-                          <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-primary)' }}>
-                            {order.productName}
-                          </div>
-                          <div
-                            style={{
-                              fontSize: '12px',
-                              color: 'var(--color-text-secondary)',
-                              marginTop: '6px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              flexWrap: 'wrap',
-                            }}
-                          >
-                            <button
-                              type="button"
-                              className="btn btn--warning btn--sm"
-                              disabled
-                              style={{
-                                minHeight: '26px',
-                                padding: '2px 10px',
-                                fontSize: '12px',
-                                cursor: 'default',
-                                boxShadow: 'none',
-                                opacity: 1,
-                                pointerEvents: 'none',
-                              }}
-                            >
-                              {order.language || '-'}
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn--sm"
-                              disabled
-                              style={{
-                                minHeight: '26px',
-                                padding: '2px 10px',
-                                border: '1px solid rgba(59, 130, 246, 0.2)',
-                                background: 'rgba(59, 130, 246, 0.1)',
-                                color: '#1d4ed8',
-                                fontSize: '12px',
-                                cursor: 'default',
-                                boxShadow: 'none',
-                                opacity: 1,
-                                pointerEvents: 'none',
-                              }}
-                            >
-                              {getNotaryCountryLabel(order)}
-                            </button>
+                          <span className="notary-order-list__date">{getNotaryOrderPushDate(order) || '—'}</span>
+                        </td>
+
+                        <td>
+                          <div className="notary-order-list__certification">
+                            <div className="notary-order-list__applicant">
+                              <strong>{order.licenseName || order.customerName || '—'}</strong>
+                              <span className={`notary-order-list__priority-dot notary-order-list__priority-dot--${getNotaryOrderPriority(order)}`} aria-hidden="true" />
+                              <span className="notary-order-list__priority-label">{getNotaryOrderPriorityLabel(order)}</span>
+                            </div>
+                            <div className="notary-order-list__license-no">{order.licenseNo || order.customerPassport || '—'}</div>
+                            <div className="notary-order-list__product-name">{order.productName || '—'}</div>
+                            <span className="notary-order-list__language-tag">{order.language || '—'}</span>
                           </div>
                         </td>
 
                         <td>
-                          <div style={{ fontSize: '13px', lineHeight: '1.6' }}>
-                            <div>姓名：{order.licenseName || order.customerName}</div>
-                            <div>驾照号：{order.licenseNo || '-'}</div>
-                            <div>准驾车型：{order.licenseCategory || '-'}</div>
-                          </div>
-                        </td>
-
-                        <td>
-                          <div style={{ fontSize: '13px', lineHeight: '1.6' }}>
-                            <div>收货人：{order.customerName}</div>
-                            <div>手机号：{order.customerPhone}</div>
-                            <div>收货地址：{order.deliveryAddress}</div>
-                          </div>
-                        </td>
-
-                        <td>
-                          <span className={getNotaryOrderPriorityTagClass(order)}>{getNotaryOrderPriorityLabel(order)}</span>
+                          <span className="notary-order-list__country-tag">{getNotaryOrderDestination(order) || '国家未设置'}</span>
                         </td>
 
                         {showRejectReasonColumn && (
@@ -1046,8 +1142,12 @@ const NotaryOrderList: React.FC = () => {
                         )}
 
                         <td>
-                          <span className={getNotaryStatusTagClass(visibleStatus)}>
-                            {t(`order.status.${visibleStatus}`)}
+                          <span className={`${getNotaryStatusTagClass(visibleStatus)} notary-order-list__status-tag notary-order-list__status-tag--${visibleStatus}`}>
+                            {visibleStatus === 'completed'
+                              ? '已办结'
+                              : visibleStatus === 'in_production'
+                                ? '认证中'
+                                : t(`order.status.${visibleStatus}`)}
                           </span>
                         </td>
 
@@ -1059,28 +1159,35 @@ const NotaryOrderList: React.FC = () => {
                                 className="btn btn--warning btn--sm"
                                 onClick={() => navigate(`/notary/orders/${order.orderId}/preview`)}
                               >
-                                {t('order.action.preview')}
+                                预览审核
                               </button>
                             )}
 
-                            {visibleStatus === 'in_production' &&
-                              (hasDownloadedProductionFile(order) ? (
-                                <button
-                                  type="button"
-                                  className="btn btn--primary btn--sm"
-                                  onClick={() => handleMarkCompleted(order.orderId)}
-                                >
-                                  制作完成
-                                </button>
-                              ) : (
+                            {visibleStatus === 'in_production' && (
+                              <>
                                 <button
                                   type="button"
                                   className="btn btn--warning btn--sm"
                                   onClick={() => void handleProduceAndDownload(order.orderId)}
                                 >
-                                  {t('order.action.produceAndDownload')}
+                                  下载资料
                                 </button>
-                              ))}
+                                <button
+                                  type="button"
+                                  className="btn btn--primary btn--sm"
+                                  onClick={() => handleMarkCompleted(order.orderId)}
+                                >
+                                  已办结
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn--danger btn--sm"
+                                  onClick={() => { setRejectingOrderId(order.orderId); setRejectReason(''); }}
+                                >
+                                  驳回
+                                </button>
+                              </>
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -1105,6 +1212,32 @@ const NotaryOrderList: React.FC = () => {
           </div>
         </div>
       </div>
+      {rejectingOrderId && (
+        <div className="modal-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setRejectingOrderId(''); }}>
+          <section className="modal" role="dialog" aria-modal="true" aria-labelledby="notary-reject-title">
+            <header className="modal__header">
+              <h2 id="notary-reject-title" className="modal__title">驳回订单</h2>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setRejectingOrderId('')}>关闭</button>
+            </header>
+            <div className="modal__body">
+              <p>请填写驳回原因，提交后会同步给相关同事。</p>
+              <label className="form-label form-label--required" htmlFor="notary-reject-reason">驳回原因</label>
+              <textarea
+                id="notary-reject-reason"
+                className="form-textarea"
+                rows={5}
+                value={rejectReason}
+                onChange={(event) => setRejectReason(event.target.value)}
+                placeholder="请填写需要补充或修改的资料"
+              />
+            </div>
+            <footer className="modal__footer">
+              <button type="button" className="btn btn--secondary" onClick={() => setRejectingOrderId('')}>取消</button>
+              <button type="button" className="btn btn--danger" disabled={!rejectReason.trim()} onClick={handleRejectOrder}>确认驳回</button>
+            </footer>
+          </section>
+        </div>
+      )}
     </div>
   );
 };

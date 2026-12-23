@@ -2,6 +2,18 @@
    Form Experience Styles (FORM_BASE_V1)
    ============================================ */
 
+.form-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* ── Form Page ── */
 .form-page {
   display: flex;
@@ -365,6 +377,32 @@
 .translation-order-filter-grid {
   min-width: 0;
 }
+.translation-order-panel-heading { padding: 0 20px; }
+.translation-order-panel-heading h1 { margin: 0; padding: 0 0 16px; color: #263244; border-bottom: 1px solid #e8edf2; font-size: 22px; font-weight: 650; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-layout { grid-template-columns: minmax(0,1fr); padding: 14px 20px 18px; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid { grid-template-columns: repeat(4,minmax(0,1fr)); column-gap: 18px; row-gap: 14px; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field:nth-child(3) { grid-area: 3 / 1 / 4 / 2; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field:nth-child(4) { grid-area: 2 / 1 / 3 / 3; }
+.order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field--keyword { grid-area: 3 / 2 / 4 / 4; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-filter-panel { overflow: hidden; background: #fff; border: 1px solid #e7edf3; border-radius: 9px; box-shadow: 0 2px 8px rgba(26,48,78,.035); }
+.order-list-page:not(.hong-kong-notary-order-page) .order-filter-panel .form-input,
+.order-list-page:not(.hong-kong-notary-order-page) .order-filter-panel .form-select { height: 36px; border-radius: 4px; font-size: 13px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-filter-actions--inline { justify-content: flex-end; gap: 10px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-card { overflow: hidden; border: 1px solid #e7edf3; border-radius: 9px; background: #fff; box-shadow: 0 2px 8px rgba(26,48,78,.035); }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-card .order-list-table { min-width: 1420px; table-layout: fixed; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th { padding: 12px 14px; background: #f7f8fa; color: #596579; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table td { padding: 16px 14px; font-size: 12px; line-height: 1.6; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(1) { width: 110px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(2) { width: 150px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(3) { width: 230px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(4) { width: 180px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(5) { width: 210px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(6) { width: 270px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(7) { width: 130px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(8) { width: 240px; }
+.order-list-page:not(.hong-kong-notary-order-page) .order-list-table th:nth-child(9) { width: 170px; }
 .order-filter-range__divider {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
@@ -539,6 +577,28 @@
 .notary-order-list__batch-summary strong {
   color: var(--color-text-primary);
 }
+.notary-office-list-table__col--order { width: 250px; }
+.notary-office-list-table__col--date { width: 140px; }
+.notary-office-list-table__col--type { width: 240px; }
+.notary-office-list-table__col--country { width: 180px; }
+.notary-order-list__order-id {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+.notary-order-list__type {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+.notary-order-list__muted {
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.notary-order-list-page .notary-office-list-table__col--order { width: 280px; }
+.notary-order-list-page .notary-office-list-table__col--date { width: 145px; }
+.notary-order-list-page .notary-office-list-table__col--type { width: 250px; }
+.notary-order-list-page .notary-office-list-table__col--country { width: 190px; }
 .notary-order-list-table {
   table-layout: fixed;
   min-width: 1060px;
@@ -898,6 +958,48 @@
 .notary-order-management-page .app-topbar__title {
   display: none;
 }
+.notary-order-management-page .app-topbar { height: 60px; flex: 0 0 60px; padding: 0 22px; box-shadow: none; border-bottom-color: #e7edf4; }
+.notary-order-management-page .order-list-topbar { width: 100%; display: flex; align-items: center; gap: 20px; }
+.notary-order-management-page .order-list-topbar__accent { display: none; }
+.notary-order-management-page .order-filter-panel,
+.notary-order-management-page .order-list-card { overflow: hidden; border: 1px solid #e8edf3; border-radius: 9px; box-shadow: 0 2px 8px rgba(26,48,78,.035); }
+.notary-order-management-page .notary-order-panel-heading { padding: 16px 20px 0; }
+.notary-order-management-page .notary-order-panel-heading h1 { margin: 0; padding: 0 0 14px; border-bottom: 1px solid #e8edf2; color: #283547; font-size: 21px; font-weight: 650; }
+.notary-order-management-page .order-filter-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 18px; padding: 16px 20px 18px; }
+.notary-order-management-page .order-filter-field { min-width: 0; }
+.notary-order-management-page .order-filter-field--span-2 { grid-column: span 1; }
+.notary-order-management-page .form-input,
+.notary-order-management-page .form-select { width: 100%; height: 36px; border-radius: 4px; font-size: 13px; }
+.notary-order-management-page .order-filter-range { display: flex; align-items: center; gap: 8px; }
+.notary-order-management-page .order-filter-actions--inline { grid-column: 1 / -1; justify-content: flex-end; gap: 10px; }
+.notary-order-management-page .order-list-card__tabs-row { min-height: 64px; padding: 0 18px; }
+.notary-order-management-page .order-list-tabs .tabs__item { min-height: 62px; padding: 0 14px; color: #697486; font-size: 13px; }
+.notary-order-management-page .order-list-tabs .tabs__item--active { color: #368fe0; }
+.notary-order-management-page .table-wrapper { overflow-x: auto; }
+.notary-order-management-page .order-list-table { width: 100%; min-width: 1700px; table-layout: fixed; }
+.notary-order-management-page .order-list-table th { padding: 12px 11px; background: #f7f8fa; color: #667184; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.notary-order-management-page .order-list-table td { padding: 13px 11px; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.notary-order-management-page .order-list-table th:nth-child(1) { width: 110px; }
+.notary-order-management-page .order-list-table th:nth-child(2) { width: 150px; }
+.notary-order-management-page .order-list-table th:nth-child(3) { width: 220px; }
+.notary-order-management-page .order-list-table th:nth-child(4) { width: 170px; }
+.notary-order-management-page .order-list-table th:nth-child(5) { width: 205px; }
+.notary-order-management-page .order-list-table th:nth-child(6) { width: 250px; }
+.notary-order-management-page .order-list-table th:nth-child(7) { width: 145px; }
+.notary-order-management-page .order-list-table th:nth-child(8) { width: 155px; }
+.notary-order-management-page .order-list-table th:nth-child(9) { width: 225px; }
+.notary-order-management-page .order-list-table th:nth-child(10) { width: 180px; }
+.notary-order-management-page .order-list-table th:nth-child(11) { width: 155px; }
+.notary-order-management-page .order-list-table th:nth-child(12) { width: 160px; }
+.notary-order-management-page .order-list-table th:nth-child(13) { width: 155px; }
+.notary-order-management-page:not(.notary-order-management-page--new) .order-list-table { min-width: 1600px; }
+.notary-order-management-page:not(.notary-order-management-page--new) .order-list-table th:nth-child(7) { width: 145px; }
+.notary-order-management-page:not(.notary-order-management-page--new) .order-list-table th:nth-child(8) { width: 155px; }
+.notary-order-management-page:not(.notary-order-management-page--new) .order-list-table th:nth-child(9) { width: 225px; }
+.notary-order-management-page:not(.notary-order-management-page--new) .order-list-table th:nth-child(10) { width: 170px; }
+.notary-order-management-page--new .order-list-table { min-width: 1850px; }
+@media (max-width: 900px) { .notary-order-management-page .order-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .notary-order-management-page .order-filter-actions--inline { grid-column: 1 / -1; } }
+@media (max-width: 1050px) { .order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field { grid-area: auto !important; } .order-list-page:not(.hong-kong-notary-order-page) .translation-order-filter-grid > .order-filter-field--span-2 { grid-column: span 2; } }
 .notary-order-management-search-field {
   grid-column: span 2;
 }
@@ -1655,6 +1757,18 @@
   .notary-order-list__filter-actions {
     grid-column: span 1;
     grid-row: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .reference-admin-main .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .reference-admin-main .form-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 

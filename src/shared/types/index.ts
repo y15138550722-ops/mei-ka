@@ -15,6 +15,7 @@ export type ProductStatus = 'active' | 'inactive';
 export type ProcessType = 'normal' | 'priority' | 'urgent';
 export type PushTimeliness = 'instant' | 'within_2h' | 'same_day' | 'next_day';
 export type AgentLevel = 'self' | 'l1' | 'l2' | 'l3';
+export type PricingAgentLevel = AgentLevel | 'l4' | 'ctrip';
 export type Channel = 'ctrip' | 'fliggy' | 'private' | 'offline';
 /** Original acquisition channel, retained independently of the legacy broad channel. */
 export type OrderSourceChannel =
@@ -113,6 +114,10 @@ export interface Order {
   flightNumber?: string;
   remark: string;
   rejectReason?: string;
+  /** Materials need correction or supplementation while the order awaits review. */
+  materialsIssue?: boolean;
+  materialsIssueReason?: string;
+  materialsIssueMarkedAt?: string;
   /** Customer requirements supplied with API standard orders; an explicit “无” means none. */
   notarizationRequirement?: string;
   licenseSupplementRecord?: string;
@@ -178,6 +183,8 @@ export interface Product {
   category: ProductCategory;
   description: string;
   coverImage?: string;
+  /** Category label retained from the imported catalog. */
+  sourceCategory?: string;
   defaultPrice?: number;
   weight: number;
   status: ProductStatus;
@@ -187,6 +194,7 @@ export interface Product {
 }
 
 export interface ProductProcessType {
+  defaultPrice?: number;
   typeId: string;
   name: string;
   description: string;
@@ -196,6 +204,6 @@ export interface ProductProcessType {
 }
 
 export interface PriceTier {
-  agentLevel: AgentLevel;
+  agentLevel: PricingAgentLevel;
   price: number;
 }

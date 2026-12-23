@@ -59,6 +59,10 @@
   min-width: 0;
 }
 
+.license-translation-filter--chinese-orders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .license-translation-filter label > span,
 .license-translation-filter__field > span {
   color: #334155;
@@ -1233,6 +1237,22 @@
 
 .license-translation-table th:nth-child(8) {
   width: 132px;
+}
+
+.license-translation-table--chinese-orders th:nth-child(2) {
+  width: 240px;
+}
+
+.license-translation-table--chinese-orders th:nth-child(4) {
+  width: 240px;
+}
+
+.license-translation-table--chinese-orders th:nth-child(5) {
+  width: 260px;
+}
+
+.license-translation-table--chinese-orders th:nth-child(6) {
+  width: 200px;
 }
 
 .ctrip-standard-table {

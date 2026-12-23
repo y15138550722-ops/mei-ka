@@ -12,6 +12,7 @@ export type SidebarMenuIconName =
   | 'klook'
   | 'hello'
   | 'products'
+  | 'users'
   | 'reports'
   | 'file-preview';
 
@@ -20,6 +21,7 @@ interface SidebarMenuIconProps extends SVGProps<SVGSVGElement> {
 }
 
 const paths: Record<SidebarMenuIconName, ReactNode> = {
+  users: <><circle cx="9" cy="8" r="3" /><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-4-5.65" /></>,
   dashboard: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
   orders: <><path d="M7 3h10l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M17 3v5h5M9 12h6M9 16h6" /></>,
   translation: <><path d="M4 5h8M8 3v2c0 5-2.1 8-5 10M5 11c1.3 1.8 3 3.1 5 4" /><path d="m14 19 3.5-10L21 19M15.2 16h4.6" /></>,

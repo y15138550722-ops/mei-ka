@@ -1,0 +1,59 @@
+.reference-attachment-rules.app-main { min-height: calc(100vh - 60px); width: 100%; min-width: 0; padding: 24px; background: #f6f8fb; color: #334155; }
+.reference-attachment-rules .page-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 0 0 20px; }
+.reference-attachment-rules .page-header__eyebrow { margin-bottom: 7px; color: #94a3b8; font-size: 12px; }
+.reference-attachment-rules .page-header h1 { margin: 0 0 7px; color: #1e293b; font-size: 22px; font-weight: 650; }
+.reference-attachment-rules .page-header p { margin: 0; color: #8491a4; font-size: 12px; line-height: 1.7; }
+.reference-attachment-rules .card { overflow: hidden; border: 1px solid #e4e9f1; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px #1e325004; }
+.reference-attachment-rules .btn { min-height: 34px; padding: 7px 13px; border-radius: 6px; font-size: 12px; font-weight: 500; box-shadow: none; white-space: nowrap; }
+.reference-attachment-rules .btn:disabled { opacity: .45; cursor: not-allowed; }
+.reference-attachment-rules button:focus-visible { outline: 2px solid #a79aef; outline-offset: 2px; }
+.reference-attachment-rules .form-field { display: flex; flex-direction: column; min-width: 0; gap: 6px; color: #7d899a; font-size: 11px; }
+.reference-attachment-rules .form-input { width: 100%; min-width: 0; height: 34px; min-height: 34px; padding: 0 10px; border: 1px solid #dfe5ee; border-radius: 6px; background: #fff; color: #475569; font-size: 12px; }
+.reference-attachment-rules .form-input:focus { outline: none; border-color: #a79aef; box-shadow: 0 0 0 3px #f2efff; }
+.reference-attachment-rules .form-input:disabled { background: #f7f9fc; color: #a1abba; }
+.reference-attachment-rules input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: #7867ce; vertical-align: middle; }
+.reference-attachment-rules .text-secondary { color: #94a3b8; }
+.reference-attachment-rules h2 { margin: 0; color: #334155; font-weight: 600; }
+.reference-attachment-rules .attachment-rules-summary .card-body { display: grid !important; grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 0 !important; padding: 18px 0; }
+.attachment-rules-summary .card-body > div { min-width: 0; padding: 0 22px; border-right: 1px solid #edf0f5; }
+.attachment-rules-summary .card-body > div:last-child { border-right: 0; }
+.attachment-rules-summary small { font-size: 11px; font-weight: 400; }
+.attachment-rules-summary .card-body > div > div { margin-top: 7px; line-height: 1.3; color: #475569; }
+.attachment-rules-summary .card-body > div:last-child > div { color: #47997c; }
+.attachment-rules-filters { padding: 18px 20px 0; }
+.attachment-rules-filter-grid { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(240px, 1.6fr) minmax(160px, 1fr); gap: 16px; }
+.attachment-rules-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; padding-bottom: 14px; }
+.attachment-rules-tab { min-height: 30px; padding: 5px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #8491a4; font-size: 12px; cursor: pointer; }
+.attachment-rules-tab:hover { background: #f6f7fb; }
+.attachment-rules-tab--active { background: #f0edff; color: #7965c6; }
+.attachment-rules-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid #edf0f5; }
+.attachment-rules-bulk strong { margin-right: 5px; font-size: 12px; font-weight: 500; color: #64748b; }
+.attachment-rules-bulk .btn { min-height: 30px; padding: 5px 10px; background: #fff; border: 1px solid #e2e7ef; color: #64748b; }
+.attachment-rules-bulk > span { font-size: 11px; }
+.attachment-rules-list { padding: 0 20px 20px; }
+.attachment-rules-list > h2 { display: none; }
+.attachment-rules-group { margin-top: 8px; }
+.attachment-rules-group h3 { display: flex; gap: 10px; align-items: center; margin: 0; padding: 12px 14px; border: 1px solid #e9edf3; border-bottom: 0; border-radius: 7px 7px 0 0; background: #f7f9fc; color: #64748b; font-size: 12px !important; font-weight: 600; }
+.attachment-rules-group h3 small { font-size: 11px; font-weight: 400; }
+.attachment-rules-rows { border: 1px solid #e9edf3; border-radius: 0 0 7px 7px; overflow: hidden; }
+.attachment-rules-row { display: grid; grid-template-columns: minmax(200px, 1.5fr) 64px 64px 68px 68px minmax(140px, 1fr); gap: 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #edf0f5; }
+.attachment-rules-row:last-child { border-bottom: 0; }
+.attachment-rules-row:hover { background: #fbfcff; }
+.attachment-rules-row > div:first-child strong { color: #475569; font-size: 12px; font-weight: 500; }
+.attachment-rules-row > div:first-child .text-secondary { margin-top: 4px; font-size: 10px !important; overflow-wrap: anywhere; }
+.attachment-rules-row > label:not(.form-field) { display: flex; align-items: center; gap: 6px; color: #64748b; font-size: 11px; white-space: nowrap; }
+.attachment-rules-row .form-field { gap: 4px; font-size: 10px; }
+.attachment-rules-row .form-input { height: 30px; min-height: 30px; }
+.attachment-rules-row--disabled { background: #fcfdfe; }
+@media (max-width: 1150px) {
+  .attachment-rules-row { grid-template-columns: minmax(160px, 1fr) 58px 58px 58px 58px minmax(100px, .8fr); gap: 10px; }
+  .attachment-rules-summary .card-body > div { padding: 0 14px; }
+}
+@media (max-width: 850px) {
+  .reference-attachment-rules.app-main { padding: 16px; }
+  .reference-attachment-rules .page-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .reference-attachment-rules .attachment-rules-summary .card-body { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 0 !important; }
+  .attachment-rules-filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .attachment-rules-rows { overflow-x: auto; }
+  .attachment-rules-row { min-width: 680px; }
+}

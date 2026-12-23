@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { getOrderById, getOrders, updateOrder } from '../../services/mockDataService';
+import { getOrderById, getOrders, getProducts, updateOrder } from '../../services/mockDataService';
 import ResolvedImage from '../../shared/components/ResolvedImage';
 import { orderPreviewAssets } from '../../shared/config/orderPreviewAssets';
 import ListUnifiedPagination from '../../shared/components/list/ListUnifiedPagination';
@@ -31,7 +31,9 @@ import {
 } from './productionOrderVisibility';
 import idpPassportFrontDefault from '../order-management/assets/idp-passport-front.png';
 import idpWhitePhotoDefault from '../order-management/assets/idp-white-photo.png';
+import { isFrenchLicenseTranslation } from './frenchLicenseTranslation';
 import './ChineseTranslationOrders.css';
+import './ChineseTranslationOrdersPage.css';
 
 type ProductionOrderStatus = 'untranslated' | 'unmade' | 'unshipped' | 'shipped' | 'cancelled';
 type OcrCompareStatus = 'loading' | 'ready' | 'error';
@@ -61,6 +63,14 @@ const PRODUCTION_STATUS_OPTIONS: Array<{ value: ProductionOrderStatus | ''; labe
 ];
 
 const DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE = '陪同换证';
+const DOMESTIC_LICENSE_PRODUCT_OPTIONS = [
+  `${CHINESE_TRANSLATION_PRODUCT_TITLE}-卡式-常用语种`,
+  `${CHINESE_TRANSLATION_PRODUCT_TITLE}-卡式-小语种`,
+  `${CHINESE_TRANSLATION_PRODUCT_TITLE}--纸质驾照`,
+  DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE,
+];
+const getFilterProductTitle = (title: string) =>
+  title.trim() === CHINESE_TRANSLATION_PRODUCT_TITLE ? DOMESTIC_LICENSE_PRODUCT_OPTIONS[0] : title.trim();
 const TRANSLATED_ACTION = '已翻译';
 const MADE_ACTION = '已制作';
 const SHIPPED_ACTION = '已发货';
@@ -95,6 +105,7 @@ const requestDomesticLicenseOcrRows = async (order: Order) => {
       backPhoto,
       frontPhoto,
       orderId: order.orderId,
+      country: isFrenchLicenseTranslation(order) ? '法国' : info?.foreignCountry,
     }),
   });
   const result = (await response.json().catch(() => ({}))) as {
@@ -192,8 +203,35 @@ const getDisplayValue = (value?: string | number | null) => {
   return normalizedValue || '--';
 };
 
+const OrderInfoItem: React.FC<{ label: string; value?: string; primary?: boolean }> = ({ label, value, primary }) => (
+  <div className={`chinese-order-info-item${primary ? ' chinese-order-info-item--primary' : ''}${label === '联系邮箱' ? ' chinese-order-info-item--email' : ''}`}>
+    <span className="chinese-order-info-item__label">{label}</span>
+    <span className="chinese-order-info-item__value">{getDisplayValue(value)}</span>
+  </div>
+);
+
 const isCompanionLicenseOrder = (order: Order) =>
   order.productName.trim() === DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE;
+
+const getHelloOrderId = (order: Order) =>
+  order.sourceChannel === 'hello_api' ? order.channelOrderId : undefined;
+
+const getExchangeCity = (order: Order) =>
+  order.domesticLicenseInfo?.exchangeCity?.trim() || order.licenseIssuingRegion?.trim() || '';
+
+const getSupplementaryItems = (order: Order) => isCompanionLicenseOrder(order)
+  ? [
+      ['联系人', order.customerName],
+      ['到达城市', order.arrivalCity],
+      ['预约地点', order.arrivalAirport],
+      ['预约时间', order.arrivalDateTime],
+      ['航班号', order.flightNumber],
+    ] as const
+  : [
+      ['收货人', order.customerName],
+      ['手机号', order.customerPhone],
+      ['收货地址', order.deliveryAddress],
+    ] as const;
 
 const getShippingInfo = (order: Order) => [
   `物流公司：${order.logisticsCompany || '--'}`,
@@ -245,6 +283,7 @@ const ChineseTranslationOrders: React.FC = () => {
   const [filterProcessType, setFilterProcessType] = useState('');
   const [filterForeignCountry, setFilterForeignCountry] = useState('');
   const [filterForeignCity, setFilterForeignCity] = useState('');
+  const [filterExchangeCity, setFilterExchangeCity] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [toast, setToast] = useState<string | null>(null);
@@ -253,6 +292,7 @@ const ChineseTranslationOrders: React.FC = () => {
   const [shippingOrder, setShippingOrder] = useState<Order | null>(null);
   const [shippingCompany, setShippingCompany] = useState('');
   const [shippingTrackingNumber, setShippingTrackingNumber] = useState('');
+  const isReshipping = shippingOrder !== null && normalizeProductionStatus(shippingOrder) === 'shipped';
   const [isExporting, setIsExporting] = useState(false);
   const [ocrCompare, setOcrCompare] = useState<OcrCompareState | null>(null);
   const [activeProductionFlowOrderId, setActiveProductionFlowOrderId] = useState<string | null>(null);
@@ -267,13 +307,21 @@ const ChineseTranslationOrders: React.FC = () => {
     setCurrentPage(1);
   }, [searchParams]);
 
-  const processTypeOptions = useMemo(
-    () =>
-      Array.from(new Set(allOrders.map((order) => order.processType).filter(Boolean) as string[]))
-        .map((value) => ({ value, label: getProductProcessTypeLabel(value, t) }))
-        .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN')),
-    [allOrders, t],
-  );
+  const processTypeOptions = useMemo(() => {
+    const configuredTypes = getProducts()
+      .filter((product) =>
+        DOMESTIC_LICENSE_PRODUCT_OPTIONS.includes(getFilterProductTitle(product.title)) &&
+        (!filterProduct || getFilterProductTitle(product.title) === filterProduct),
+      )
+      .flatMap((product) => product.processTypes.map((processType) => processType.name));
+    const existingTypes = allOrders
+      .filter((order) => !filterProduct || getFilterProductTitle(order.productName) === filterProduct)
+      .map((order) => order.processType);
+
+    return Array.from(new Set([...configuredTypes, ...existingTypes].filter(Boolean) as string[]))
+      .map((value) => ({ value, label: getProductProcessTypeLabel(value, t) }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
+  }, [allOrders, filterProduct, t]);
   const foreignCountryOptions = useMemo(
     () =>
       Array.from(
@@ -301,21 +349,32 @@ const ChineseTranslationOrders: React.FC = () => {
     [allOrders, filterForeignCountry],
   );
 
+  const exchangeCityOptions = useMemo(
+    () => Array.from(new Set(allOrders.map(getExchangeCity).filter(Boolean)))
+      .sort((a, b) => a.localeCompare(b, 'zh-CN')),
+    [allOrders],
+  );
+
   const filteredOrders = useMemo(() => {
     const keyword = filterKeyword.trim().toLowerCase();
+    const exchangeCity = filterExchangeCity.trim().toLowerCase();
 
     return allOrders.filter((order) => {
       const productionStatus = normalizeProductionStatus(order);
       if (filterStatus && productionStatus !== filterStatus) return false;
-      if (filterProduct && order.productName.trim() !== filterProduct) return false;
+      if (filterProduct && getFilterProductTitle(order.productName) !== filterProduct) return false;
       if (filterProcessType && order.processType !== filterProcessType) return false;
       const foreignCountry = order.domesticLicenseInfo?.foreignCountry?.trim() || getOrderCountry(order);
       const foreignCity = order.domesticLicenseInfo?.foreignCity?.trim() || '';
       if (filterForeignCountry && foreignCountry !== filterForeignCountry) return false;
       if (filterForeignCity && foreignCity !== filterForeignCity) return false;
+      if (exchangeCity && !getExchangeCity(order).toLowerCase().includes(exchangeCity)) return false;
 
       if (keyword) {
         const searchableText = [
+          order.orderId,
+          getHelloOrderId(order),
+          order.domesticLicenseInfo?.chineseName,
           order.customerName,
           order.licenseName,
           order.licenseNo,
@@ -331,21 +390,26 @@ const ChineseTranslationOrders: React.FC = () => {
 
       return true;
     });
-  }, [allOrders, filterForeignCity, filterForeignCountry, filterKeyword, filterProcessType, filterProduct, filterStatus]);
+  }, [allOrders, filterExchangeCity, filterForeignCity, filterForeignCountry, filterKeyword, filterProcessType, filterProduct, filterStatus]);
 
   const statusCountBaseOrders = useMemo(() => {
     const keyword = filterKeyword.trim().toLowerCase();
+    const exchangeCity = filterExchangeCity.trim().toLowerCase();
 
     return allOrders.filter((order) => {
-      if (filterProduct && order.productName.trim() !== filterProduct) return false;
+      if (filterProduct && getFilterProductTitle(order.productName) !== filterProduct) return false;
       if (filterProcessType && order.processType !== filterProcessType) return false;
       const foreignCountry = order.domesticLicenseInfo?.foreignCountry?.trim() || getOrderCountry(order);
       const foreignCity = order.domesticLicenseInfo?.foreignCity?.trim() || '';
       if (filterForeignCountry && foreignCountry !== filterForeignCountry) return false;
       if (filterForeignCity && foreignCity !== filterForeignCity) return false;
+      if (exchangeCity && !getExchangeCity(order).toLowerCase().includes(exchangeCity)) return false;
 
       if (keyword) {
         const searchableText = [
+          order.orderId,
+          getHelloOrderId(order),
+          order.domesticLicenseInfo?.chineseName,
           order.customerName,
           order.licenseName,
           order.licenseNo,
@@ -361,7 +425,7 @@ const ChineseTranslationOrders: React.FC = () => {
 
       return true;
     });
-  }, [allOrders, filterForeignCity, filterForeignCountry, filterKeyword, filterProcessType, filterProduct]);
+  }, [allOrders, filterExchangeCity, filterForeignCity, filterForeignCountry, filterKeyword, filterProcessType, filterProduct]);
 
   const statusCounts = useMemo(() => {
     const counts: Record<ProductionOrderStatus | '', number> = {
@@ -393,12 +457,14 @@ const ChineseTranslationOrders: React.FC = () => {
   const handleSearch = () => setCurrentPage(1);
 
   const handleReset = () => {
+    setSearchParams({});
     setFilterStatus('');
     setFilterProduct('');
     setFilterKeyword('');
     setFilterProcessType('');
     setFilterForeignCountry('');
     setFilterForeignCity('');
+    setFilterExchangeCity('');
     setCurrentPage(1);
   };
 
@@ -429,7 +495,7 @@ const ChineseTranslationOrders: React.FC = () => {
             primaryAccount: '',
           };
         }),
-        getOrderListExportFileName('中文翻译件订单列表'),
+        getOrderListExportFileName('换国内驾照翻译件订单列表'),
       );
 
       showToast('导出成功');
@@ -560,12 +626,23 @@ const ChineseTranslationOrders: React.FC = () => {
         ? order.logisticsCompany
         : '',
     );
-    setShippingTrackingNumber(order.trackingNumber || '');
+    setShippingTrackingNumber(normalizeProductionStatus(order) === 'shipped' ? '' : order.trackingNumber || '');
   };
 
   const handleConfirmShipping = () => {
     if (!shippingOrder) return;
 
+    const latestOrder = getOrderById(shippingOrder.orderId);
+    if (!latestOrder) {
+      showToast('订单不存在，请刷新后重试');
+      return;
+    }
+    const latestStatus = normalizeProductionStatus(latestOrder);
+    if (latestStatus !== 'unshipped' && latestStatus !== 'shipped') {
+      showToast('订单状态已变更，当前不可发货');
+      return;
+    }
+    const reshipping = latestStatus === 'shipped';
     const logisticsCompany = shippingCompany.trim();
     const trackingNumber = shippingTrackingNumber.trim();
 
@@ -575,43 +652,38 @@ const ChineseTranslationOrders: React.FC = () => {
     }
 
     const timestamp = formatBeijingTimestamp();
-    const shippingLogAction = `物流发货：${logisticsCompany} ${trackingNumber}`;
-    const nextLogs = hasProductionAction(shippingOrder, SHIPPED_ACTION)
+    const shippingLogAction = reshipping
+      ? `物流补发货：${logisticsCompany} ${trackingNumber}；原物流：${latestOrder.logisticsCompany || '--'} ${latestOrder.trackingNumber || '--'}`
+      : `物流发货：${logisticsCompany} ${trackingNumber}`;
+    const nextLogs = reshipping || hasProductionAction(latestOrder, SHIPPED_ACTION)
       ? [
-          ...shippingOrder.logs,
-          {
-            time: timestamp,
-            operator: PRODUCTION_OPERATOR,
-            action: shippingLogAction,
-          },
+          ...latestOrder.logs,
+          createProductionLog(shippingLogAction, timestamp),
         ]
       : [
-          ...shippingOrder.logs,
-          {
-            time: timestamp,
-            operator: PRODUCTION_OPERATOR,
-            action: SHIPPED_ACTION,
-          },
-          {
-            time: timestamp,
-            operator: PRODUCTION_OPERATOR,
-            action: shippingLogAction,
-          },
+          ...latestOrder.logs,
+          createProductionLog(SHIPPED_ACTION, timestamp),
+          createProductionLog(shippingLogAction, timestamp),
         ];
 
-    updateOrder(shippingOrder.orderId, {
-      status: 'shipped',
-      logisticsCompany,
-      trackingNumber,
-      shippedAt: timestamp,
-      updatedAt: timestamp,
-      logs: nextLogs,
-    });
+    try {
+      updateOrder(shippingOrder.orderId, {
+        status: reshipping ? latestOrder.status : 'shipped',
+        logisticsCompany,
+        trackingNumber,
+        shippedAt: timestamp,
+        updatedAt: timestamp,
+        logs: nextLogs,
+      });
+    } catch {
+      showToast(reshipping ? '补发货保存失败，请重试' : '发货保存失败，请重试');
+      return;
+    }
     setOrderVersion((version) => version + 1);
     setShippingOrder(null);
     setShippingCompany('');
     setShippingTrackingNumber('');
-    showToast(`订单 ${shippingOrder.orderId} 已发货`);
+    showToast(`订单 ${shippingOrder.orderId} ${reshipping ? '已补发货' : '已发货'}`);
   };
 
   const handleCancelOrder = (order: Order) => {
@@ -691,7 +763,7 @@ const ChineseTranslationOrders: React.FC = () => {
             className="license-translation-action-button license-translation-action-button--orange"
             onClick={() => handleOpenExportOrder(order)}
           >
-            导出订单
+            导出翻译件
           </button>
         )}
         {status === 'unshipped' && (
@@ -714,6 +786,15 @@ const ChineseTranslationOrders: React.FC = () => {
               发货
             </button>
           </>
+        )}
+        {status === 'shipped' && (
+          <button
+            type="button"
+            className="license-translation-action-button license-translation-action-button--orange license-translation-action-button--reship"
+            onClick={() => openShippingDialog(order)}
+          >
+            补发货
+          </button>
         )}
         {(status === 'untranslated' || status === 'unmade' || status === 'unshipped') && (
           <button
@@ -907,19 +988,7 @@ const ChineseTranslationOrders: React.FC = () => {
           ['换证城市', orderInfo.exchangeLocation],
           ['驾照签发地', orderInfo.foreignLocation],
         ];
-    const supplementaryItems = companionOrder
-      ? [
-          ['联系人', order.customerName],
-          ['到达城市', order.arrivalCity],
-          ['预约地点', order.arrivalAirport],
-          ['预约时间', order.arrivalDateTime],
-          ['航班号', order.flightNumber],
-        ]
-      : [
-          ['收货人', order.customerName],
-          ['手机号', order.customerPhone],
-          ['收货地址', order.deliveryAddress],
-        ];
+    const supplementaryItems = getSupplementaryItems(order);
     const attachmentItems = domesticInfo
       ? companionOrder
         ? [
@@ -1048,7 +1117,7 @@ const ChineseTranslationOrders: React.FC = () => {
 
 
   return (
-    <div className="license-translation-page animate-fadeIn">
+    <div className="license-translation-page license-translation-page--chinese-orders animate-fadeIn">
       {toast && (
         <div className="toast-container">
           <div className="toast toast--success">{toast}</div>
@@ -1083,11 +1152,11 @@ const ChineseTranslationOrders: React.FC = () => {
             className="license-translation-shipping-modal"
             role="dialog"
             aria-modal="true"
-            aria-label="确认发货"
+            aria-label={isReshipping ? '确认补发货' : '确认发货'}
             onMouseDown={(event) => event.stopPropagation()}
           >
             <div className="license-translation-shipping-modal__header">
-              <strong>确认发货</strong>
+              <strong>{isReshipping ? '确认补发货' : '确认发货'}</strong>
               <button type="button" onClick={() => setShippingOrder(null)} aria-label="关闭">
                 ×
               </button>
@@ -1122,7 +1191,7 @@ const ChineseTranslationOrders: React.FC = () => {
                 className="license-translation-button license-translation-button--primary"
                 onClick={handleConfirmShipping}
               >
-                确认发货
+                {isReshipping ? '确认补发货' : '确认发货'}
               </button>
             </div>
           </div>
@@ -1136,34 +1205,51 @@ const ChineseTranslationOrders: React.FC = () => {
             <span>/</span>
             非标宣誓公证件
             <span>/</span>
-            中文翻译件
+            换国内驾照翻译件
           </div>
-          <h1>中文翻译件</h1>
+          <div className="chinese-orders-title">
+            <h1>换国内驾照翻译件</h1>
+            <span>生产工作台</span>
+          </div>
         </div>
       </header>
 
-      <section className="license-translation-filter">
-        <label>
-          <span>产品类型</span>
-          <select value={filterProduct} onChange={(event) => setFilterProduct(event.target.value)}>
-            <option value="">全部产品类型</option>
-            <option value={CHINESE_TRANSLATION_PRODUCT_TITLE}>{CHINESE_TRANSLATION_PRODUCT_TITLE}</option>
-            <option value={DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE}>{DOMESTIC_LICENSE_COMPANION_PRODUCT_TITLE}</option>
-          </select>
-        </label>
-
+      <section className="license-translation-filter license-translation-filter--chinese-orders">
         <label>
           <span>综合搜索</span>
           <input
             value={filterKeyword}
-            onChange={(event) => setFilterKeyword(event.target.value)}
-            placeholder="请输入中文姓名、驾驶证编号、手机号..."
+            onChange={(event) => {
+              setFilterKeyword(event.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder="请输入订单号、中文姓名或联系电话"
           />
         </label>
 
         <label>
+          <span>产品类型</span>
+          <select
+            value={filterProduct}
+            onChange={(event) => {
+              setFilterProduct(event.target.value);
+              setFilterProcessType('');
+              setCurrentPage(1);
+            }}
+          >
+            <option value="">全部产品类型</option>
+            {DOMESTIC_LICENSE_PRODUCT_OPTIONS.map((product) => (
+              <option key={product} value={product}>{product}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
           <span>办理类型</span>
-          <select value={filterProcessType} onChange={(event) => setFilterProcessType(event.target.value)}>
+          <select value={filterProcessType} onChange={(event) => {
+            setFilterProcessType(event.target.value);
+            setCurrentPage(1);
+          }}>
             <option value="">全部办理类型</option>
             {processTypeOptions.map((processType) => (
               <option key={processType.value} value={processType.value}>
@@ -1205,6 +1291,24 @@ const ChineseTranslationOrders: React.FC = () => {
           </div>
         </label>
 
+        <label>
+          <span>换证城市</span>
+          <input
+            list="chinese-translation-exchange-cities"
+            value={filterExchangeCity}
+            onChange={(event) => {
+              setFilterExchangeCity(event.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder="请输入或选择换证城市"
+          />
+          <datalist id="chinese-translation-exchange-cities">
+            {exchangeCityOptions.map((city) => (
+              <option key={city} value={city} />
+            ))}
+          </datalist>
+        </label>
+
         <div className="license-translation-filter__actions">
           <button type="button" className="license-translation-button license-translation-button--primary" onClick={handleSearch}>
             搜索
@@ -1223,6 +1327,8 @@ const ChineseTranslationOrders: React.FC = () => {
                 key={item.value || 'all'}
                 type="button"
                 className={`license-translation-status-tabs__item ${filterStatus === item.value ? 'license-translation-status-tabs__item--active' : ''}`}
+                aria-pressed={filterStatus === item.value}
+                aria-label={`${item.label}（${statusCounts[item.value]}）`}
                 onClick={() => {
                   setFilterStatus(item.value);
                   setCurrentPage(1);
@@ -1233,7 +1339,8 @@ const ChineseTranslationOrders: React.FC = () => {
                   }
                 }}
               >
-                <span>{`${item.label}（${statusCounts[item.value]}）`}</span>
+                <span>{item.label}</span>
+                <strong>{statusCounts[item.value]}</strong>
               </button>
             ))}
           </div>
@@ -1243,19 +1350,23 @@ const ChineseTranslationOrders: React.FC = () => {
             disabled={isExporting || filteredOrders.length === 0}
             onClick={handleExport}
           >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" />
+            </svg>
             {isExporting ? '导出中...' : '导出'}
           </button>
         </div>
 
-        <div className="license-translation-table-wrap">
-          <table className="license-translation-table">
+        <div className="chinese-orders-scroll-hint">可左右滑动查看完整订单信息，右侧操作栏已固定</div>
+        <div className="license-translation-table-wrap" role="region" aria-label="订单列表" tabIndex={0}>
+          <table className="license-translation-table license-translation-table--chinese-orders">
             <thead>
               <tr>
                 <th>序号</th>
                 <th>订单号</th>
                 <th>产品及办理类型</th>
-                <th>发起时间</th>
                 <th>基本信息</th>
+                <th>补充信息</th>
                 <th>订单状态</th>
                 <th>操作</th>
               </tr>
@@ -1264,7 +1375,11 @@ const ChineseTranslationOrders: React.FC = () => {
               {paginatedOrders.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="license-translation-empty">
-                    当前筛选条件下没有订单
+                    <div className="chinese-orders-empty">
+                      <strong>未找到匹配的订单</strong>
+                      <span>请尝试调整筛选条件，或重置后查看全部订单</span>
+                      <button type="button" className="license-translation-button" onClick={handleReset}>重置筛选</button>
+                    </div>
                   </td>
                 </tr>
               ) : (
@@ -1275,7 +1390,12 @@ const ChineseTranslationOrders: React.FC = () => {
                     <tr key={order.orderId}>
                       <td>{(currentPage - 1) * pageSize + index + 1}</td>
                       <td>
-                        <strong className="license-translation-order-id">{order.orderId}</strong>
+                        <div className="chinese-order-number">
+                          <span>美卡订单号</span>
+                          <strong className="license-translation-order-id">{order.orderId}</strong>
+                          <span className="chinese-order-number__time-label">下单时间</span>
+                          <time dateTime={order.createdAt}>{getDisplayValue(order.createdAt.replace('T', ' ').slice(0, 19))}</time>
+                        </div>
                       </td>
                       <td>
                         <div className="license-translation-order-product">
@@ -1291,7 +1411,6 @@ const ChineseTranslationOrders: React.FC = () => {
                           </button>
                         </div>
                       </td>
-                      <td>{order.createdAt}</td>
                       <td>
                         <div className="license-translation-info">
                           {(() => {
@@ -1299,22 +1418,29 @@ const ChineseTranslationOrders: React.FC = () => {
 
                             return (
                               <>
-                                <span>{`中文姓名：${orderInfo.chineseName}`}</span>
+                                <OrderInfoItem label="中文姓名" value={orderInfo.chineseName} primary />
                                 {isCompanionLicenseOrder(order) ? (
                                   <>
-                                    <span>{`联系电话：${order.customerPhone || '--'}`}</span>
-                                    <span>{`联系邮箱：${order.customerEmail || '--'}`}</span>
+                                    <OrderInfoItem label="联系电话" value={order.customerPhone} />
+                                    <OrderInfoItem label="联系邮箱" value={order.customerEmail} />
                                   </>
                                 ) : (
                                   <>
-                                    <span>{`联系邮箱：${order.customerEmail || '--'}`}</span>
-                                    <span>{`换证城市：${orderInfo.exchangeLocation || '--'}`}</span>
+                                    <OrderInfoItem label="联系邮箱" value={order.customerEmail} />
+                                    <OrderInfoItem label="换证城市" value={orderInfo.exchangeLocation} />
                                   </>
                                 )}
-                                <span>{`驾照签发地：${orderInfo.foreignLocation}`}</span>
+                                <OrderInfoItem label="驾照签发地" value={orderInfo.foreignLocation} />
                               </>
                             );
                           })()}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="license-translation-info">
+                          {getSupplementaryItems(order).map(([label, value]) => (
+                            <OrderInfoItem key={label} label={label} value={value} />
+                          ))}
                         </div>
                       </td>
                       <td>
